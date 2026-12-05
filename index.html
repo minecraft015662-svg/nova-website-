@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nova Cloud — High-Speed VPS &amp; GPU Cloud Infrastructure</title>
-    <link id="browser-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Cpath d='M18 42V22l14 12 14-12v20' fill='none' stroke='%23050810' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -42,12 +41,12 @@
             --nova-accent: #10b981;
             --nova-accent-2: #06b6d4;
             --nova-glow: rgba(16, 185, 129, 0.22);
-            --nova-bg-blur: 0px;
+            --nova-bg-blur: 2px;
             --nova-bg-showthrough: 14%;
             --nova-card-alpha: 86%;
         }
 
-        *, *::before, *::after {
+        * {
             box-sizing: border-box;
         }
 
@@ -71,7 +70,6 @@
             color: #0f172a;
         }
 
-        /* Subtle Ambient Infrastructure Grid */
         .nova-grid-bg {
             background-image:
                 radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--nova-accent) 12%, transparent), transparent 42%),
@@ -90,31 +88,19 @@
             background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
         }
 
-        /* Optional Admin Custom Background Layer */
         #custom-bg-layer {
             position: fixed;
             inset: 0;
-            z-index: 1;
+            z-index: 0;
             pointer-events: none;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             opacity: 0;
-            transform: scale(1.03);
             filter: blur(var(--nova-bg-blur, 0px));
             transition: opacity 0.35s ease, filter 0.25s ease;
         }
 
-        /* Keep modal backdrops translucent so the custom background shows behind Login & Modals */
-        #auth-modal,
-        #social-provider-modal,
-        #buy-modal,
-        #ticket-modal {
-            background-color: rgba(3, 7, 18, 0.52) !important;
-            backdrop-filter: blur(4px);
-        }
-
-        /* Glassmorphic Cloud Cards */
         .nova-card {
             background: color-mix(in srgb, #0a0f1c calc(100% - var(--nova-bg-showthrough, 14%)), transparent);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -155,38 +141,11 @@
             color: transparent;
         }
 
-        .loc-banner-art {
-            position: relative;
-            height: 112px;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 12px 14px;
-        }
-
-        .loc-banner-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-            background-size: 20px 20px;
-            pointer-events: none;
-        }
-
-        /* Light Theme Overrides */
         html:not(.dark) .nova-card,
         html:not(.dark) .nova-card-flat {
-            background: color-mix(in srgb, #ffffff calc(100% - var(--nova-bg-showthrough, 14%)), transparent);
+            background: color-mix(in srgb, #ffffff calc(var(--nova-card-alpha, 86%) + 8%), transparent);
             border: 1px solid rgba(15, 23, 42, 0.1);
             box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-        }
-
-        html:not(.dark) .nova-card:hover {
-            border-color: color-mix(in srgb, var(--nova-accent) 55%, transparent);
         }
 
         html:not(.dark) .bg-surface-950 { background-color: #f8fafc !important; }
@@ -197,13 +156,6 @@
         html:not(.dark) .text-slate-200,
         html:not(.dark) .text-slate-300 { color: #334155 !important; }
         html:not(.dark) .text-slate-400 { color: #64748b !important; }
-        html:not(.dark) .border-white\/10,
-        html:not(.dark) .border-white\/15,
-        html:not(.dark) .border-white\/\[0\.08\],
-        html:not(.dark) .border-white\/\[0\.07\],
-        html:not(.dark) .border-white\/\[0\.06\] {
-            border-color: rgba(15, 23, 42, 0.12) !important;
-        }
         html:not(.dark) input,
         html:not(.dark) select,
         html:not(.dark) textarea {
@@ -212,35 +164,6 @@
             border-color: rgba(15, 23, 42, 0.18) !important;
         }
 
-        /* Opening Splash Screen */
-        #nova-opening-loader {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: radial-gradient(circle at center, #0d1a30 0%, #04070f 78%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-        }
-
-        #nova-opening-loader.hidden-loader {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        @keyframes pulseRing {
-            0% { transform: scale(0.92); opacity: 0.75; }
-            50% { transform: scale(1.09); opacity: 0.22; }
-            100% { transform: scale(0.92); opacity: 0.75; }
-        }
-
-        .loader-ring {
-            animation: pulseRing 2s infinite ease-in-out;
-        }
-
-        /* Smooth Continuous Review Carousel */
         @keyframes marqueeSlide {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -249,128 +172,102 @@
         .review-track {
             display: flex;
             width: max-content;
-            animation: marqueeSlide 34s linear infinite;
+            animation: marqueeSlide 32s linear infinite;
         }
 
         .review-track:hover {
             animation-play-state: paused;
         }
 
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--nova-accent); }
+        .card-media-thumb {
+            width: 100%;
+            height: 118px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #070c17;
+        }
     </style>
 </head>
 <body class="nova-grid-bg min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
-
-    <!-- Optional Custom Background Layer -->
+    <!-- Custom Background Layer -->
     <div id="custom-bg-layer"></div>
-
-    <!-- Opening Animation Loader -->
-    <div id="nova-opening-loader" onclick="dismissOpeningLoader()" title="Click anywhere to enter immediately">
-        <div class="text-center space-y-5 px-6 max-w-sm">
-            <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
-                <div class="loader-ring absolute inset-0 rounded-3xl border-2 border-emerald-400/50"></div>
-                <div id="loader-logo-badge" class="w-16 h-16 rounded-2xl accent-btn flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/30 overflow-hidden">
-                    <i class="fa-solid fa-cloud-bolt"></i>
-                </div>
-            </div>
-            <div class="space-y-1">
-                <div id="loader-brand-title" class="font-display text-2xl font-bold tracking-tight text-white">NOVA CLOUD</div>
-                <p id="loader-status-text" class="font-mono text-xs accent-text">Initializing NVMe &amp; GPU Fabric...</p>
-            </div>
-            <div class="w-56 h-1.5 bg-white/10 rounded-full mx-auto overflow-hidden">
-                <div id="loader-progress-bar" class="h-full w-1/4 accent-btn transition-all duration-300"></div>
-            </div>
-            <p class="text-[11px] text-slate-400">Click anywhere to skip</p>
-        </div>
-    </div>
 
     <!-- Toast Notifications -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-[120] flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- ==================== TOP NAVIGATION BAR ==================== -->
-    <header id="main-navbar" class="sticky top-0 z-40 backdrop-blur-xl bg-surface-950/85 border-b border-white/[0.08]">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-surface-950/85 border-b border-white/[0.08]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-3">
-                <!-- Brand -->
-                <button onclick="switchView('home')" class="flex items-center gap-2.5 shrink-0 text-left group">
+                <button type="button" onclick="switchView('home')" class="flex items-center gap-2.5 shrink-0 text-left group">
                     <div id="brand-logo-box" class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center shadow-md overflow-hidden transition group-hover:scale-105">
                         <i class="fa-solid fa-server text-sm"></i>
                     </div>
                     <div class="leading-tight">
                         <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
-                            <span id="brand-name-label">Nova Cloud</span>
+                            <span>Nova Cloud</span>
                             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 accent-text border border-white/10">CLOUD</span>
                         </div>
                     </div>
                 </button>
 
-                <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center gap-1 text-sm">
-                    <button onclick="switchView('home')" id="nav-home" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-semibold bg-white/[0.07] text-white transition">
+                    <button type="button" onclick="switchView('home')" id="nav-home" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-semibold bg-white/[0.07] text-white transition">
                         VPS &amp; GPU
                     </button>
-                    <button onclick="switchView('home', 'locations-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('home', 'locations-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         Locations
                     </button>
-                    <button onclick="switchView('home', 'calculator-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('home', 'calculator-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         Estimator
                     </button>
-                    <button onclick="switchView('home', 'reviews-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('home', 'reviews-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         Reviews
                     </button>
-                    <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         My Panel
                     </button>
-                    <button onclick="switchView('admin')" id="nav-admin" class="nav-btn hidden whitespace-nowrap px-3 py-2 rounded-xl font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 transition">
+                    <button type="button" onclick="switchView('admin')" id="nav-admin" class="nav-btn hidden whitespace-nowrap px-3 py-2 rounded-xl font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 transition">
                         <i class="fa-solid fa-shield-halved mr-1 text-xs"></i>Admin
                     </button>
                 </nav>
 
-                <!-- Right Actions -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Dark / Bright Theme" class="w-9 h-9 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center text-amber-300 transition shrink-0">
+                    <a id="header-discord-link" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 transition">
+                        <i class="fa-brands fa-discord"></i>Discord
+                    </a>
+                    <button type="button" onclick="openTicketModal('General Support')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 accent-text border border-white/10 transition">
+                        <i class="fa-solid fa-ticket mr-1"></i>Ticket
+                    </button>
+                    <button type="button" onclick="toggleTheme()" title="Toggle Theme" class="w-9 h-9 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center text-amber-300 transition shrink-0">
                         <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
                     </button>
 
                     <div id="auth-buttons" class="flex items-center gap-1.5">
-                        <button onclick="openAuthModal('login')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition">
+                        <button type="button" onclick="openAuthModal('login')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition">
                             Log in
                         </button>
-                        <button onclick="openAuthModal('register')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold accent-btn transition">
+                        <button type="button" onclick="openAuthModal('register')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold accent-btn transition">
                             Register
                         </button>
                     </div>
 
                     <div id="user-pill" class="hidden items-center gap-2 bg-surface-850 border border-white/10 rounded-xl px-2.5 py-1.5">
                         <span id="user-pill-name" class="text-xs font-semibold accent-text max-w-[135px] truncate"></span>
-                        <button onclick="logoutUser()" title="Logout" class="text-xs text-slate-400 hover:text-rose-400 transition">
+                        <button type="button" onclick="logoutUser()" title="Logout" class="text-xs text-slate-400 hover:text-rose-400 transition">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
-
-                    <button onclick="openTicketModal('General VPS & GPU Support')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 accent-text border border-white/10 transition">
-                        <i class="fa-solid fa-ticket mr-1"></i>Ticket
-                    </button>
                 </div>
-            </div>
-
-            <!-- Mobile Sub-Bar -->
-            <div class="flex md:hidden items-center justify-between py-2 border-t border-white/[0.06] gap-1.5 text-xs">
-                <button onclick="switchView('home')" class="flex-1 py-2 rounded-lg font-semibold bg-white/[0.07] text-white">VPS Plans</button>
-                <button onclick="switchView('dashboard')" class="flex-1 py-2 rounded-lg font-medium text-slate-400">My Panel</button>
-                <button id="mobile-nav-admin" onclick="switchView('admin')" class="hidden flex-1 py-2 rounded-lg font-medium text-amber-300">Admin</button>
             </div>
         </div>
     </header>
 
-    <!-- ==================== MAIN CONTAINER ==================== -->
-    <main id="main-content-wrap" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-
-        <!-- Today's Special Banner -->
-        <div id="special-offer-banner" class="nova-card-flat rounded-2xl p-4 sm:px-6 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+        <!-- Special Offer Banner -->
+        <div class="nova-card-flat rounded-2xl p-4 sm:px-6 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-lg accent-btn font-mono text-[11px] font-extrabold uppercase shrink-0">
                     Today's Special
@@ -380,123 +277,36 @@
                     <p id="special-offer-desc" class="text-xs text-slate-400">DDR5 RAM, high-speed NVMe SSD, Dedicated IPv4 &amp; rapid deployment.</p>
                 </div>
             </div>
-            <button id="special-offer-btn" onclick="selectLocationAndScroll('india-ryzen')" class="whitespace-nowrap px-4 py-2 rounded-xl accent-btn font-bold text-xs transition shrink-0">
+            <button type="button" onclick="selectLocationAndScroll('india-ryzen')" class="whitespace-nowrap px-4 py-2 rounded-xl accent-btn font-bold text-xs transition shrink-0">
                 View Offer <i class="fa-solid fa-arrow-right ml-1"></i>
             </button>
         </div>
 
-        <!-- ==================== VIEW 1: STOREFRONT ==================== -->
+        <!-- Home Storefront View -->
         <section id="view-home" class="space-y-16">
-
-            <!-- Hero Section -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 accent-text text-xs font-medium">
-                        <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--nova-accent);"></span>
-                        <span>Frankfurt • Taipei • Delhi • Mumbai • Noida • USA NVIDIA GPU</span>
-                    </div>
-
-                    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-                        Next-Gen <span class="accent-gradient-text">VPS &amp; GPU Cloud</span> Engineered for Speed
-                    </h1>
-
-                    <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-                        Choose your preferred region, compare transparent monthly or hourly pricing, place orders in seconds, and manage active servers, expiry dates, and support tickets inside your private client panel.
-                    </p>
-
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <button onclick="scrollToElement('locations-section')" class="px-5 py-3 rounded-xl accent-btn font-bold text-sm transition shadow-lg">
-                            Explore Locations <i class="fa-solid fa-arrow-down ml-1.5 text-xs"></i>
-                        </button>
-                        <button onclick="scrollToElement('calculator-section')" class="px-5 py-3 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-white font-semibold text-sm transition">
-                            <i class="fa-solid fa-sliders mr-1.5 accent-text"></i>Cost Estimator
-                        </button>
-                        <button onclick="openTicketModal('Custom VPS / GPU Quote')" class="px-5 py-3 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-slate-200 font-semibold text-sm transition">
-                            Open Ticket
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-2xl">
-                        <div class="nova-card rounded-xl p-3">
-                            <div class="text-lg font-bold text-white font-mono">99.9%</div>
-                            <div class="text-[11px] text-slate-400">Uptime SLA Target</div>
-                        </div>
-                        <div class="nova-card rounded-xl p-3">
-                            <div class="text-lg font-bold accent-text font-mono">NVMe</div>
-                            <div class="text-[11px] text-slate-400">All-Flash Storage</div>
-                        </div>
-                        <div class="nova-card rounded-xl p-3">
-                            <div class="text-lg font-bold text-cyan-400 font-mono">5 Gbps</div>
-                            <div class="text-[11px] text-slate-400">Peak Node Uplinks</div>
-                        </div>
-                        <div class="nova-card rounded-xl p-3">
-                            <div class="text-lg font-bold text-amber-300 font-mono">24/7</div>
-                            <div class="text-[11px] text-slate-400">Tickets &amp; AI Help</div>
-                        </div>
-                    </div>
+            <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 accent-text text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--nova-accent);"></span>
+                    <span>Frankfurt • Delhi • Mumbai • Noida • USA NVIDIA GPU</span>
                 </div>
-
-                <!-- Interactive Region Spec & Network Inspector -->
-                <div class="lg:col-span-5">
-                    <div class="nova-card-flat rounded-3xl p-6 space-y-4 border border-white/10 shadow-xl">
-                        <div class="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
-                            <div>
-                                <div class="text-[11px] font-mono uppercase tracking-wider accent-text">Region Architecture Inspector</div>
-                                <div id="preview-node-title" class="font-bold text-base text-white">🇮🇳 India Noida — Ryzen 9 9950X</div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/10 accent-text border border-white/10">
-                                <i class="fa-solid fa-circle text-[7px] mr-1"></i>READY
-                            </span>
-                        </div>
-
-                        <div class="flex gap-1.5 overflow-x-auto pb-1">
-                            <button onclick="setPreviewNode('noida')" id="prev-btn-noida" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/10 accent-text border border-white/15">Noida</button>
-                            <button onclick="setPreviewNode('mumbai')" id="prev-btn-mumbai" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-950 text-slate-400 hover:text-white border border-white/10">Mumbai</button>
-                            <button onclick="setPreviewNode('germany')" id="prev-btn-germany" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-950 text-slate-400 hover:text-white border border-white/10">Germany</button>
-                            <button onclick="setPreviewNode('gpu')" id="prev-btn-gpu" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-950 text-slate-400 hover:text-white border border-white/10">USA GPU</button>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-2.5 text-center">
-                            <div class="bg-surface-950 rounded-xl p-3 border border-white/[0.06]">
-                                <div class="text-[10px] text-slate-400 uppercase">Uplink</div>
-                                <div id="preview-cpu" class="font-mono text-sm font-bold text-white mt-0.5">5 Gbps</div>
-                            </div>
-                            <div class="bg-surface-950 rounded-xl p-3 border border-white/[0.06]">
-                                <div class="text-[10px] text-slate-400 uppercase">Disks</div>
-                                <div id="preview-storage" class="font-mono text-sm font-bold accent-text mt-0.5">NVMe SSD</div>
-                            </div>
-                            <div class="bg-surface-950 rounded-xl p-3 border border-white/[0.06]">
-                                <div class="text-[10px] text-slate-400 uppercase">Protection</div>
-                                <div id="preview-shield" class="font-mono text-sm font-bold text-cyan-400 mt-0.5">OVH DDoS</div>
-                            </div>
-                        </div>
-
-                        <div class="bg-surface-950 rounded-xl p-3.5 border border-white/[0.06] font-mono text-xs text-slate-300 space-y-1.5">
-                            <div class="accent-text">$ novacloud profile --zone=<span id="preview-region-code">in-noid</span></div>
-                            <div id="preview-spec-line" class="text-slate-400 text-[11px]">AMD Ryzen 9 9950X • DDR5 Memory • Dedicated IPv4 • Full Root</div>
-                        </div>
-
-                        <button id="preview-select-btn" onclick="selectLocationAndScroll('india-ryzen')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-white transition">
-                            Browse <span id="preview-btn-label">India Ryzen 9 9950X</span> Plans →
-                        </button>
-                    </div>
-                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12] max-w-4xl">
+                    Next-Gen <span class="accent-gradient-text">VPS &amp; GPU Cloud</span> Engineered for Speed
+                </h1>
+                <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
+                    Select any region below to explore NVMe VPS and NVIDIA GPU plans, estimate multi-month costs, or manage orders and support tickets.
+                </p>
             </div>
 
-            <!-- STEP 1: LOCATION SELECTOR -->
-            <div id="locations-section" class="space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Step 01 • Select Region</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Global VPS &amp; GPU Locations</h2>
-                        <p class="text-xs sm:text-sm text-slate-400">Select any data center location below to load its live pricing tiers and hardware specifications.</p>
-                    </div>
+            <!-- Locations Grid -->
+            <div id="locations-section" class="space-y-5">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest accent-text">Step 01 • Select Region</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Global VPS &amp; GPU Locations</h2>
                 </div>
-
                 <div id="location-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
 
-            <!-- STEP 2: PLANS GRID FOR SELECTED LOCATION -->
+            <!-- Plans Grid -->
             <div id="pricing-section" class="space-y-5 pt-2">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
                     <div>
@@ -507,6 +317,9 @@
 
                     <div class="flex flex-wrap items-center gap-2">
                         <input type="text" id="plan-search-input" oninput="renderPlansGrid()" placeholder="Filter RAM, vCore, GPU..." class="px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white w-48 focus:outline-none">
+                        <button type="button" onclick="quickFilterPlans('NVMe')" class="px-2.5 py-2 rounded-xl bg-surface-900 hover:bg-surface-800 border border-white/10 text-[11px] font-mono text-slate-300 transition">NVMe</button>
+                        <button type="button" onclick="quickFilterPlans('DDR5')" class="px-2.5 py-2 rounded-xl bg-surface-900 hover:bg-surface-800 border border-white/10 text-[11px] font-mono text-slate-300 transition">DDR5</button>
+                        <button type="button" onclick="quickFilterPlans('GPU')" class="px-2.5 py-2 rounded-xl bg-surface-900 hover:bg-surface-800 border border-white/10 text-[11px] font-mono text-slate-300 transition">GPU</button>
                         <select id="plan-sort-select" onchange="renderPlansGrid()" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white focus:outline-none">
                             <option value="default">Default Order</option>
                             <option value="price-asc">Price: Low to High</option>
@@ -515,17 +328,14 @@
                     </div>
                 </div>
 
-                <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+                <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
 
-            <!-- INTERACTIVE BILLING & USAGE ESTIMATOR -->
-            <div id="calculator-section" class="nova-card-flat rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/[0.07] pb-4">
-                    <div>
-                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Interactive Planning Tool</span>
-                        <h2 class="font-display text-2xl font-bold text-white">Plan Cost &amp; Duration Estimator</h2>
-                        <p class="text-xs sm:text-sm text-slate-400">Calculate total cost across any catalog plan for multiple billing months or GPU hours.</p>
-                    </div>
+            <!-- Estimator -->
+            <div id="calculator-section" class="nova-card-flat rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest accent-text">Interactive Planning Tool</span>
+                    <h2 class="font-display text-2xl font-bold text-white">Plan Cost &amp; Duration Estimator</h2>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -547,11 +357,11 @@
                                 <span id="calc-units-value" class="font-mono font-bold accent-text">1 Month</span>
                             </div>
                             <input type="range" id="calc-units-range" min="1" max="24" value="1" oninput="updateCalculator()" class="w-full accent-emerald-500 cursor-pointer">
-                            <div class="flex justify-between text-[10px] font-mono text-slate-500">
-                                <span>1</span>
-                                <span>6</span>
-                                <span>12</span>
-                                <span id="calc-max-label">24</span>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                <button type="button" onclick="setEstimatorPreset(1)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">1x</button>
+                                <button type="button" onclick="setEstimatorPreset(6)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">6x</button>
+                                <button type="button" onclick="setEstimatorPreset(12)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">12x</button>
+                                <button type="button" onclick="setEstimatorPreset(24)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">24x</button>
                             </div>
                         </div>
                     </div>
@@ -565,545 +375,237 @@
                             <span>Base Rate</span>
                             <span id="calc-summary-rate" class="font-mono text-cyan-400">—</span>
                         </div>
-                        <div class="flex items-center justify-between text-xs text-slate-400">
-                            <span>Simulated Edge Latency</span>
-                            <span id="calc-summary-ping" class="font-mono text-emerald-400">—</span>
+                        <div class="flex items-center justify-between text-xs text-emerald-300">
+                            <span>Promo Savings</span>
+                            <span id="calc-summary-savings" class="font-mono font-semibold">0</span>
                         </div>
                         <div class="border-t border-white/[0.07] pt-3 flex items-baseline justify-between">
-                            <div>
-                                <span class="text-xs font-semibold text-slate-300">Estimated Total</span>
-                                <span id="calc-discount-badge" class="hidden ml-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></span>
-                            </div>
-                            <span id="calc-summary-total" class="font-mono text-2xl font-extrabold accent-text">₹0</span>
+                            <span class="text-xs font-semibold text-slate-300">Estimated Total</span>
+                            <span id="calc-total" class="font-mono text-2xl font-extrabold accent-text">₹699</span>
                         </div>
-                        <div id="calc-quick-presets" class="flex flex-wrap gap-1.5 pt-1"></div>
-                        <button id="calc-order-btn" onclick="orderFromCalculator()" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold transition">
-                            Order This Plan Now →
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews -->
+            <div id="reviews-section" class="space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Verified Customers</span>
+                        <h2 class="font-display text-2xl font-bold text-white">What Clients Say About Nova Cloud</h2>
+                    </div>
+                    <form id="review-form" onsubmit="handleAddReview(event)" class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="rev-name" required placeholder="Your name" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white w-36">
+                        <input type="text" id="rev-role" placeholder="Role (e.g. DevOps)" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white w-32">
+                        <input type="text" id="rev-text" required placeholder="Share your experience..." class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white w-52">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl accent-btn text-xs font-bold">Post Review</button>
+                    </form>
+                </div>
+                <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-900/50 py-4">
+                    <div id="reviews-track" class="review-track gap-4 px-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Panel View -->
+        <section id="view-dashboard" class="hidden space-y-6">
+            <div class="nova-card-flat rounded-2xl p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-white">Client Panel</h2>
+                        <p id="dashboard-status-msg" class="text-sm text-slate-400">Sign in to view your active VPS orders and support tickets.</p>
+                    </div>
+                    <button type="button" onclick="openTicketModal('Order / Server Management')" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold">
+                        + New Support Ticket
+                    </button>
+                </div>
+                <div id="dashboard-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"></div>
+                <div id="dashboard-tickets-list" class="space-y-2 pt-2"></div>
+            </div>
+        </section>
+
+        <!-- Admin Panel View -->
+        <section id="view-admin" class="hidden space-y-6">
+            <div id="admin-locked-box" class="nova-card-flat rounded-2xl p-6 space-y-3 border border-amber-400/25">
+                <div class="font-display text-lg font-bold text-amber-300">
+                    <i class="fa-solid fa-lock mr-2"></i>Restricted Admin Console
+                </div>
+                <p class="text-xs text-slate-400">
+                    This section is hidden until an administrator signs in with a valid Admin ID and password.
+                </p>
+                <button type="button" onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold">
+                    Sign In with Admin ID
+                </button>
+            </div>
+
+            <div id="admin-controls-box" class="hidden nova-card-flat rounded-2xl p-6 space-y-4">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white">Admin Branding &amp; Store Controls</h2>
+                    <p class="text-xs text-slate-400">Customize logo, Discord invite link, background server photo/GIF, blur, show-through, and promo discount.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs text-slate-400">Logo URL</label>
+                        <input type="text" id="adm-logo-url" placeholder="https://.../logo.png" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Discord Server Invite Link</label>
+                        <input type="text" id="adm-discord-url" placeholder="https://discord.gg/your-invite" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Background Photo / GIF URL</label>
+                        <input type="text" id="adm-bg-url" placeholder="https://.../server-bg.jpg" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Accent Color</label>
+                        <input type="color" id="adm-accent-color" value="#10b981" class="w-full mt-1 h-10 px-2 py-1 rounded-xl bg-surface-950 border border-white/10 cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Today's Special Title</label>
+                        <input type="text" id="adm-special-title" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Estimator Promo Discount (%)</label>
+                        <input type="number" id="adm-promo-discount" min="0" max="50" value="0" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Background Blur (px)</label>
+                        <input type="number" id="adm-bg-blur" min="0" max="20" value="2" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Card Show-Through (%)</label>
+                        <input type="number" id="adm-bg-showthrough" min="0" max="60" value="14" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-xs text-slate-400">Live Announcement Note (Optional)</label>
+                        <input type="text" id="adm-announcement-text" placeholder="e.g. Instant NVMe provisioning active across Noida & Frankfurt" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    </div>
+                    <div class="md:col-span-2 flex flex-wrap gap-2">
+                        <button type="button" onclick="applyAdminCustomization(true)" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold">
+                            Save &amp; Apply Settings
+                        </button>
+                        <button type="button" onclick="presetServerPhoto()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">
+                            Use Sample Server BG
+                        </button>
+                        <button type="button" onclick="resetAdminCustomization()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-300 border border-rose-500/25 transition">
+                            Reset Defaults
                         </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- CUSTOMER REVIEWS & FEEDBACK -->
-            <div id="reviews-section" class="space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Customer Feedback</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Client Reviews</h2>
-                        <p class="text-xs sm:text-sm text-slate-400">Share your experience deploying VPS or GPU workloads on Nova Cloud.</p>
+                <!-- Added Feature: Add Custom Plan to Selected Location -->
+                <div class="pt-4 border-t border-white/[0.08] space-y-3">
+                    <h3 class="font-display text-base font-bold text-white">Add Custom Plan to Selected Location</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                        <input type="text" id="adm-new-plan-name" placeholder="Plan Name (e.g. Ryzen - 32)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <input type="text" id="adm-new-plan-ram" placeholder="RAM (e.g. 64 GB DDR5)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <input type="text" id="adm-new-plan-cpu" placeholder="CPU (e.g. 12 vCore Ryzen 9)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <input type="number" step="0.01" id="adm-new-plan-price" placeholder="Price (e.g. 3999)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <button type="button" onclick="addCustomPlanFromAdmin()" class="px-3.5 py-2 rounded-xl accent-btn text-xs font-bold">
+                            + Add Plan
+                        </button>
                     </div>
-                </div>
-
-                <div class="overflow-hidden rounded-2xl border border-white/[0.07] bg-surface-900/40 py-3">
-                    <div id="review-marquee-track" class="review-track gap-4 px-4"></div>
-                </div>
-
-                <form onsubmit="submitReview(event)" class="nova-card-flat rounded-2xl p-5 border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-3">
-                    <input type="text" id="rev-name" required placeholder="Your Name" class="md:col-span-3 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                    <select id="rev-rating" class="md:col-span-2 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                        <option value="5">★★★★★ (5.0)</option>
-                        <option value="4">★★★★☆ (4.0)</option>
-                        <option value="3">★★★☆☆ (3.0)</option>
-                    </select>
-                    <input type="text" id="rev-comment" required placeholder="Write your review about speed, uptime, or support..." class="md:col-span-5 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                    <button type="submit" class="md:col-span-2 py-2.5 rounded-xl accent-btn text-xs font-extrabold transition">
-                        Post Review
-                    </button>
-                </form>
-            </div>
-        </section>
-
-        <!-- ==================== VIEW 2: CLIENT DASHBOARD ==================== -->
-        <section id="view-dashboard" class="hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-widest accent-text">Client Control Panel</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">My Servers, Orders &amp; Tickets</h2>
-                    <p id="dashboard-subtitle" class="text-xs sm:text-sm text-slate-400">Sign in to view your active instances, expiry timers, and support tickets.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="switchView('home')" class="px-4 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold text-white">
-                        + New Order
-                    </button>
-                    <button onclick="openTicketModal('Client Panel Support')" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold">
-                        Open Ticket
-                    </button>
-                </div>
-            </div>
-
-            <div id="dashboard-guest-card" class="nova-card-flat rounded-2xl p-8 text-center space-y-4 border border-white/10">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 accent-text mx-auto flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h3 class="font-display text-lg font-bold text-white">Sign In Required</h3>
-                <p class="text-xs text-slate-400 max-w-md mx-auto">Log in or register to view your ordered VPS &amp; GPU servers, renew expiry days, inspect provisioning notes, and manage support tickets.</p>
-                <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-extrabold">
-                    Log In / Register
-                </button>
-            </div>
-
-            <div id="dashboard-content" class="hidden space-y-8">
-                <div class="space-y-4">
-                    <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-server accent-text text-sm"></i> Your Ordered Servers &amp; Services
-                    </h3>
-                    <div id="user-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-                </div>
-
-                <div class="space-y-4">
-                    <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-headset text-cyan-400 text-sm"></i> Your Support Tickets
-                    </h3>
-                    <div id="user-tickets-list" class="space-y-3"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== VIEW 3: RESTRICTED ADMIN PANEL ==================== -->
-        <section id="view-admin" class="hidden space-y-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-amber-300">Restricted Administrator Console</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Nova Cloud Admin Management</h2>
-                    <p class="text-xs sm:text-sm text-slate-400">Manage plans, today's special, orders &amp; VPS notes, tickets, logo/GIF/blur/show-through/colors, Discord &amp; Google auth, AI assistant, and JSON backups.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="exportAdminBackup()" class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold text-white">
-                        <i class="fa-solid fa-download mr-1 accent-text"></i>Export JSON
-                    </button>
-                    <label class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold text-white cursor-pointer">
-                        <i class="fa-solid fa-upload mr-1 text-cyan-400"></i>Import JSON
-                        <input type="file" accept=".json,application/json" onchange="importAdminBackup(event)" class="hidden">
-                    </label>
-                </div>
-            </div>
-
-            <div id="admin-locked-card" class="nova-card-flat rounded-2xl p-8 text-center space-y-4 border border-amber-500/20">
-                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-300 mx-auto flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-user-shield"></i>
-                </div>
-                <h3 class="font-display text-lg font-bold text-white">Admin Authentication Required</h3>
-                <p class="text-xs text-slate-400 max-w-md mx-auto">Sign in with an administrator account to access the Admin Console.</p>
-                <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-extrabold">
-                    Admin Sign In
-                </button>
-            </div>
-
-            <div id="admin-panel-body" class="hidden space-y-6">
-                <!-- Admin Stats -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="nova-card-flat rounded-2xl p-4 border border-white/10">
-                        <div class="text-xs text-slate-400">Active Plans</div>
-                        <div id="adm-stat-plans" class="text-2xl font-bold font-mono text-white mt-1">0</div>
-                    </div>
-                    <div class="nova-card-flat rounded-2xl p-4 border border-white/10">
-                        <div class="text-xs text-slate-400">Total Orders</div>
-                        <div id="adm-stat-orders" class="text-2xl font-bold font-mono accent-text mt-1">0</div>
-                    </div>
-                    <div class="nova-card-flat rounded-2xl p-4 border border-white/10">
-                        <div class="text-xs text-slate-400">Open Tickets</div>
-                        <div id="adm-stat-tickets" class="text-2xl font-bold font-mono text-amber-300 mt-1">0</div>
-                    </div>
-                    <div class="nova-card-flat rounded-2xl p-4 border border-white/10">
-                        <div class="text-xs text-slate-400">Customer Reviews</div>
-                        <div id="adm-stat-reviews" class="text-2xl font-bold font-mono text-cyan-400 mt-1">0</div>
-                    </div>
-                </div>
-
-                <!-- Admin Sub-Tabs -->
-                <div class="flex gap-2 overflow-x-auto pb-1">
-                    <button onclick="switchAdminTab('plans')" data-admtab="plans" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-bold accent-btn shrink-0">Plans &amp; Special</button>
-                    <button onclick="switchAdminTab('orders')" data-admtab="orders" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Orders &amp; VPS Notes</button>
-                    <button onclick="switchAdminTab('tickets')" data-admtab="tickets" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Tickets</button>
-                    <button onclick="switchAdminTab('branding')" data-admtab="branding" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Logo, GIF, Blur &amp; Colors</button>
-                    <button onclick="switchAdminTab('oauth')" data-admtab="oauth" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Discord &amp; Google Auth</button>
-                    <button onclick="switchAdminTab('promos')" data-admtab="promos" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Promos &amp; Nodes</button>
-                    <button onclick="switchAdminTab('ai')" data-admtab="ai" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Nova AI Settings</button>
-                </div>
-
-                <!-- TAB 1: PLANS & SPECIAL -->
-                <div id="adm-tab-plans" class="adm-tab-pane space-y-6">
-                    <form onsubmit="saveSpecialOffer(event)" class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3">
-                        <h3 class="font-display font-bold text-base text-white">Today's Special Offer Banner</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <input type="text" id="adm-special-title" required placeholder="Offer Headline" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <input type="text" id="adm-special-desc" required placeholder="Offer Description" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <button type="submit" class="px-4 py-2 rounded-xl accent-btn text-xs font-extrabold">Save Special Offer</button>
-                        </div>
-                    </form>
-
-                    <form onsubmit="addAdminPlan(event)" class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
-                        <h3 class="font-display font-bold text-base text-white">Add New Server Plan</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                            <select id="adm-plan-loc" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white"></select>
-                            <input type="text" id="adm-plan-name" required placeholder="Plan Name (e.g., Plan 5)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <input type="text" id="adm-plan-ram" required placeholder="RAM (e.g., 16 GB DDR5)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <input type="text" id="adm-plan-cpu" required placeholder="CPU / GPU (e.g., 4 vCore Ryzen 9)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <input type="text" id="adm-plan-storage" required placeholder="Storage (e.g., 120 GB NVMe)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <input type="text" id="adm-plan-net" required placeholder="Network (e.g., 5 Gbps • OVH Shield)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <input type="number" step="0.01" id="adm-plan-price" required placeholder="Price (e.g., 1299)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <select id="adm-plan-unit" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                <option value="/mo">/mo</option>
-                                <option value="/hr">/hr</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-extrabold">+ Add Plan to Catalog</button>
-                    </form>
-
-                    <div id="adm-plans-list" class="space-y-2.5"></div>
-                </div>
-
-                <!-- TAB 2: ORDERS & VPS NOTES -->
-                <div id="adm-tab-orders" class="adm-tab-pane hidden space-y-3">
-                    <div id="adm-orders-list" class="space-y-3"></div>
-                </div>
-
-                <!-- TAB 3: TICKETS -->
-                <div id="adm-tab-tickets" class="adm-tab-pane hidden space-y-3">
-                    <div id="adm-tickets-list" class="space-y-3"></div>
-                </div>
-
-                <!-- TAB 4: LOGO, GIF, BLUR, SHOW-THROUGH & COLORS -->
-                <div id="adm-tab-branding" class="adm-tab-pane hidden">
-                    <form onsubmit="saveBrandingSettings(event)" class="nova-card-flat rounded-2xl p-6 border border-white/10 space-y-5">
-                        <h3 class="font-display font-bold text-base text-white">Logo, Background GIF/Image, Blur, Show-Through &amp; Theme Colors</h3>
-                        <p class="text-xs text-slate-400">Website accent colors and background controls are managed exclusively here inside the Admin Console.</p>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="text-xs text-slate-400">Brand Name</label>
-                                <input type="text" id="adm-brand-name" required class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            </div>
-                            <div>
-                                <label class="text-xs text-slate-400">Primary Theme Color &amp; Presets</label>
-                                <div class="flex items-center gap-2 mt-1">
-                                    <input type="color" id="adm-accent-color" value="#10b981" oninput="previewAdminBranding()" class="h-9 w-14 rounded-lg bg-surface-950 border border-white/10 cursor-pointer">
-                                    <button type="button" onclick="applyPresetTheme('#10b981', '#06b6d4')" class="px-2.5 py-1.5 rounded-lg text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Emerald</button>
-                                    <button type="button" onclick="applyPresetTheme('#6366f1', '#06b6d4')" class="px-2.5 py-1.5 rounded-lg text-[11px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Indigo</button>
-                                    <button type="button" onclick="applyPresetTheme('#f59e0b', '#ef4444')" class="px-2.5 py-1.5 rounded-lg text-[11px] bg-amber-500/20 text-amber-300 border border-amber-500/30">Amber</button>
-                                    <button type="button" onclick="applyPresetTheme('#ec4899', '#8b5cf6')" class="px-2.5 py-1.5 rounded-lg text-[11px] bg-pink-500/20 text-pink-300 border border-pink-500/30">Neon Pink</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-surface-950 rounded-xl p-4 border border-white/[0.07] space-y-2.5">
-                                <label class="text-xs font-semibold text-white">Custom Logo (URL or File Upload)</label>
-                                <input type="text" id="adm-logo-url" placeholder="https://example.com/logo.png" class="w-full px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                                <input type="file" accept="image/*" onchange="handleBrandingFile(event, 'logo')" class="block w-full text-xs text-slate-400">
-                            </div>
-
-                            <div class="bg-surface-950 rounded-xl p-4 border border-white/[0.07] space-y-2.5">
-                                <label class="text-xs font-semibold text-white">Background GIF or Image (URL or File Upload)</label>
-                                <input type="text" id="adm-bg-url" placeholder="https://example.com/background.gif" class="w-full px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                                <input type="file" accept="image/*" onchange="handleBrandingFile(event, 'bg')" class="block w-full text-xs text-slate-400">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-surface-950 rounded-xl p-4 border border-white/[0.07] space-y-2">
-                                <div class="flex justify-between text-xs">
-                                    <span class="font-semibold text-white">Background Blur Amount</span>
-                                    <span id="adm-blur-readout" class="font-mono accent-text">0px</span>
-                                </div>
-                                <input type="range" id="adm-bg-blur" min="0" max="24" step="1" value="0" oninput="previewAdminBranding()" class="w-full accent-emerald-500">
-                                <p class="text-[11px] text-slate-400">Blurs the background GIF/image behind the site and login modal.</p>
-                            </div>
-
-                            <div class="bg-surface-950 rounded-xl p-4 border border-white/[0.07] space-y-2">
-                                <div class="flex justify-between text-xs">
-                                    <span class="font-semibold text-white">Home &amp; Cards Background Show-Through</span>
-                                    <span id="adm-showthrough-readout" class="font-mono accent-text">14%</span>
-                                </div>
-                                <input type="range" id="adm-bg-showthrough" min="0" max="75" step="2" value="14" oninput="previewAdminBranding()" class="w-full accent-emerald-500">
-                                <p class="text-[11px] text-slate-400">Controls how much of the background shows through Home sections &amp; cards.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2">
-                            <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-extrabold">Save Branding &amp; Colors</button>
-                            <button type="button" onclick="resetBrandingDefaults()" class="px-4 py-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold text-slate-300">Reset Defaults</button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- TAB 5: DISCORD & GOOGLE OAUTH -->
-                <div id="adm-tab-oauth" class="adm-tab-pane hidden">
-                    <form onsubmit="saveOAuthSettings(event)" class="nova-card-flat rounded-2xl p-6 border border-white/10 space-y-5">
-                        <h3 class="font-display font-bold text-base text-white">Discord &amp; Google Sign-In Configuration</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-surface-950 rounded-xl p-4 border border-white/[0.07] space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-sm font-bold text-white"><i class="fa-brands fa-discord mr-1.5 text-[#5865F2]"></i>Discord OAuth</span>
-                                    <label class="text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer">
-                                        <input type="checkbox" id="adm-oauth-discord-enabled" class="accent-emerald-500"> Enabled
-                                    </label>
-                                </div>
-                                <input type="text" id="adm-oauth-discord-id" placeholder="Discord Client ID" class="w-full px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                                <input type="text" id="adm-oauth-discord-redirect" placeholder="Redirect URI (e.g., https://yourdomain.com/auth/discord)" class="w-full px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                            </div>
-
-                            <div class="bg-surface-950 rounded-xl p-4 border border-white/[0.07] space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-sm font-bold text-white"><i class="fa-brands fa-google mr-1.5 text-rose-400"></i>Google OAuth</span>
-                                    <label class="text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer">
-                                        <input type="checkbox" id="adm-oauth-google-enabled" class="accent-emerald-500"> Enabled
-                                    </label>
-                                </div>
-                                <input type="text" id="adm-oauth-google-id" placeholder="Google Client ID" class="w-full px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                                <input type="text" id="adm-oauth-google-redirect" placeholder="Redirect URI (e.g., https://yourdomain.com/auth/google)" class="w-full px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                            </div>
-                        </div>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-extrabold">Save OAuth Settings</button>
-                    </form>
-                </div>
-
-                <!-- TAB: PROMOS & NODES -->
-                <div id="adm-tab-promos" class="adm-tab-pane hidden space-y-6">
-                    <form onsubmit="savePromoSettings(event)" class="nova-card-flat rounded-2xl p-6 border border-white/10 space-y-4">
-                        <h3 class="font-display font-bold text-base text-white">Promo Code &amp; Multi-Month Estimator Discount</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <input type="text" id="adm-promo-code" placeholder="Promo Code (e.g., NOVA15)" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <input type="number" min="0" max="80" id="adm-promo-discount" placeholder="Discount % (e.g., 15)" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <button type="submit" class="px-4 py-2 rounded-xl accent-btn text-xs font-extrabold">Save Promo Settings</button>
-                        </div>
-                    </form>
-
-                    <div class="nova-card-flat rounded-2xl p-6 border border-white/10 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h3 class="font-display font-bold text-base text-white">Region Status &amp; Ping Overrides</h3>
-                                <p class="text-xs text-slate-400">Adjust status labels and simulated latency per region.</p>
-                            </div>
-                            <button type="button" onclick="randomizeNodePings()" class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold accent-text">
-                                <i class="fa-solid fa-rotate mr-1"></i>Test Live Pings
-                            </button>
-                        </div>
-                        <div id="adm-nodes-list" class="space-y-2.5"></div>
-                    </div>
-                </div>
-
-                <!-- TAB 6: NOVA AI SETTINGS -->
-                <div id="adm-tab-ai" class="adm-tab-pane hidden">
-                    <form onsubmit="saveAiSettings(event)" class="nova-card-flat rounded-2xl p-6 border border-white/10 space-y-4">
-                        <h3 class="font-display font-bold text-base text-white">Nova AI Assistant (Gemini API)</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="text-xs text-slate-400">Gemini API Key</label>
-                                <input type="password" id="adm-ai-key" placeholder="AIza..." class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            </div>
-                            <div>
-                                <label class="text-xs text-slate-400">Gemini Model</label>
-                                <div class="flex gap-2 mt-1">
-                                    <select id="adm-ai-model" class="flex-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                                        <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-                                        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-                                    </select>
-                                    <button type="button" onclick="autoSelectAiModel()" class="px-3 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold accent-text">
-                                        Auto
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-extrabold">Save AI Settings</button>
-                    </form>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="relative z-10 border-t border-white/[0.08] bg-surface-950/90 backdrop-blur-xl mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <div class="flex items-center gap-2.5">
-                <div id="footer-logo-box" class="w-7 h-7 rounded-lg accent-btn flex items-center justify-center overflow-hidden">
-                    <i class="fa-solid fa-server text-xs"></i>
+    <!-- Floating Nova AI Assistant Button & Drawer -->
+    <button type="button" onclick="toggleAiDrawer()" title="Ask Nova AI" class="fixed bottom-5 right-5 z-[95] w-12 h-12 rounded-2xl accent-btn shadow-xl flex items-center justify-center text-lg transition hover:scale-105">
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <div id="ai-drawer" class="fixed bottom-20 right-5 z-[96] hidden w-[92vw] max-w-sm nova-card-flat rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between bg-surface-950/80">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-robot accent-text"></i>
+                <span class="font-display font-bold text-sm text-white">Nova Cloud AI Assistant</span>
+            </div>
+            <button type="button" onclick="toggleAiDrawer()" class="text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="ai-messages" class="p-3.5 space-y-2.5 max-h-64 overflow-y-auto text-xs">
+            <div class="bg-surface-950/90 border border-white/[0.06] rounded-xl p-2.5 text-slate-300">
+                Ask me about <span class="accent-text font-semibold">Ryzen 9950X</span> plans in Noida, <span class="text-cyan-400 font-semibold">Frankfurt</span> EPYC nodes, <span class="text-amber-300 font-semibold">USA GPU</span> hourly rates, or promo discounts!
+            </div>
+        </div>
+        <div class="px-3.5 pb-2 flex flex-wrap gap-1.5">
+            <button type="button" onclick="sendAiPrompt('Compare India Ryzen vs Frankfurt plans')" class="px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[10px] text-slate-300">India vs EU</button>
+            <button type="button" onclick="sendAiPrompt('Tell me about USA GPU hourly pricing')" class="px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[10px] text-slate-300">GPU Pricing</button>
+            <button type="button" onclick="sendAiPrompt('How do I renew an order?')" class="px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[10px] text-slate-300">Order Renewal</button>
+        </div>
+        <form onsubmit="handleAiFormSubmit(event)" class="p-3 border-t border-white/[0.08] flex gap-2 bg-surface-950/70">
+            <input type="text" id="ai-input" placeholder="Ask Nova AI..." class="flex-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white focus:outline-none">
+            <button type="submit" class="px-3 py-2 rounded-xl accent-btn text-xs font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <!-- Support Ticket Modal -->
+    <div id="ticket-modal" class="fixed inset-0 z-[105] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="nova-card-flat rounded-2xl max-w-md w-full p-6 space-y-4 border border-white/15">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-white">Open Support Ticket</h3>
+                <button type="button" onclick="closeTicketModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="handleTicketSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs text-slate-400">Subject</label>
+                    <input type="text" id="ticket-subject" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
                 </div>
-                <span class="font-semibold text-white">Nova Cloud</span>
-                <span>• NVMe VPS &amp; Dedicated GPU Compute</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <button onclick="switchView('home', 'locations-section')" class="hover:text-white transition">Locations</button>
-                <button onclick="switchView('home', 'calculator-section')" class="hover:text-white transition">Estimator</button>
-                <button onclick="switchView('dashboard')" class="hover:text-white transition">Client Panel</button>
-                <button onclick="openTicketModal('Support Inquiry')" class="hover:text-white transition">Support</button>
-            </div>
+                <div>
+                    <label class="text-xs text-slate-400">Message</label>
+                    <textarea id="ticket-message" rows="3" required placeholder="Describe your request..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-sm font-bold">Submit Ticket</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/[0.08] bg-surface-950/90 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <div>© <span id="footer-year">2026</span> Nova Cloud Infrastructure. All rights reserved.</div>
+            <div class="font-mono">NVMe • EPYC • Ryzen • NVIDIA GPU</div>
         </div>
     </footer>
 
-    <!-- ==================== FLOATING NOVA AI ASSISTANT ==================== -->
-    <div class="fixed bottom-5 right-5 z-50">
-        <button onclick="toggleAiDrawer()" class="flex items-center gap-2 px-4 py-3 rounded-2xl accent-btn text-xs font-extrabold shadow-xl transition">
-            <i class="fa-solid fa-robot"></i>
-            <span>Ask Nova AI</span>
-        </button>
-
-        <div id="ai-drawer" class="hidden mt-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-surface-900/95 border border-white/15 shadow-2xl overflow-hidden backdrop-blur-xl">
-            <div class="px-4 py-3 bg-surface-950 border-b border-white/10 flex items-center justify-between">
-                <div>
-                    <div class="text-xs font-bold text-white">Nova Cloud AI Advisor</div>
-                    <div id="ai-model-status" class="text-[10px] font-mono accent-text">Model: gemini-2.5-flash</div>
-                </div>
-                <button onclick="toggleAiDrawer()" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-white/5">✕</button>
-            </div>
-            <div id="ai-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs">
-                <div class="rounded-xl bg-surface-850 border border-white/[0.06] p-3 text-slate-200 leading-relaxed">
-                    Hello! Ask me about Nova Cloud regions (Noida, Mumbai, Delhi, Frankfurt, Taipei, USA GPU), pricing, or ordering.
-                </div>
-            </div>
-            <form onsubmit="sendAiMessage(event)" class="p-3 bg-surface-950 border-t border-white/10 flex gap-2">
-                <input type="text" id="ai-input" required placeholder="Ask about plans, GPU, uptime..." class="flex-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white focus:outline-none">
-                <button type="submit" class="px-3.5 py-2 rounded-xl accent-btn text-xs font-extrabold">Send</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== AUTH MODAL (LOGIN / REGISTER / DISCORD / GOOGLE) ==================== -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="nova-card-flat w-full max-w-md rounded-3xl border border-white/15 p-6 shadow-2xl space-y-5">
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="nova-card-flat rounded-2xl max-w-md w-full p-6 space-y-4 border border-white/15">
             <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div id="auth-modal-logo" class="w-10 h-10 rounded-xl accent-btn flex items-center justify-center overflow-hidden">
-                        <i class="fa-solid fa-cloud-bolt"></i>
-                    </div>
-                    <div>
-                        <h3 id="auth-modal-title" class="font-display text-lg font-bold text-white">Sign In to Nova Cloud</h3>
-                        <p class="text-xs text-slate-400">Manage servers, billing &amp; tickets</p>
-                    </div>
-                </div>
-                <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5">✕</button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-surface-950 border border-white/10">
-                <button type="button" id="auth-tab-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-bold accent-btn">Log In</button>
-                <button type="button" id="auth-tab-register" onclick="setAuthMode('register')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Register</button>
-            </div>
-
-            <!-- Discord & Google Buttons -->
-            <div id="oauth-buttons-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button type="button" id="oauth-btn-discord" onclick="openSocialProviderModal('Discord')" class="py-2.5 px-3 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <i class="fa-brands fa-discord"></i><span>Continue with Discord</span>
-                </button>
-                <button type="button" id="oauth-btn-google" onclick="openSocialProviderModal('Google')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <i class="fa-brands fa-google text-rose-500"></i><span>Continue with Google</span>
+                <h3 id="auth-modal-title" class="font-display text-lg font-bold text-white">Sign In to Nova Cloud</h3>
+                <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-
-            <form id="login-form" onsubmit="submitLogin(event)" class="space-y-3">
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3">
                 <div>
-                    <label class="text-xs text-slate-400">Email Address</label>
-                    <input type="email" id="login-email" required placeholder="you@example.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    <label class="text-xs text-slate-400">Email</label>
+                    <input type="email" id="auth-email" required placeholder="you@example.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
                 </div>
                 <div>
                     <label class="text-xs text-slate-400">Password</label>
-                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold">Sign In</button>
-            </form>
-
-            <form id="register-form" onsubmit="submitRegister(event)" class="hidden space-y-3">
-                <div>
-                    <label class="text-xs text-slate-400">Full Name</label>
-                    <input type="text" id="reg-name" required placeholder="Your Name" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                </div>
-                <div>
-                    <label class="text-xs text-slate-400">Email Address</label>
-                    <input type="email" id="reg-email" required placeholder="you@example.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                </div>
-                <div>
-                    <label class="text-xs text-slate-400">Password</label>
-                    <input type="password" id="reg-password" required minlength="6" placeholder="At least 6 characters" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold">Create Account</button>
+                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-sm font-bold">
+                    Continue
+                </button>
             </form>
         </div>
     </div>
 
-    <!-- ==================== SOCIAL PROVIDER MODAL ==================== -->
-    <div id="social-provider-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
-        <div class="nova-card-flat w-full max-w-sm rounded-3xl border border-white/15 p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 id="social-modal-title" class="font-display text-base font-bold text-white">Continue with Provider</h3>
-                <button onclick="closeSocialProviderModal()" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-            <p class="text-xs text-slate-400">Enter your display name or handle to authorize your Nova Cloud session.</p>
-            <form onsubmit="confirmSocialLogin(event)" class="space-y-3">
-                <input type="hidden" id="social-provider-name">
-                <input type="text" id="social-account-handle" required placeholder="Display Name or Username" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold">Authorize &amp; Continue</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== ORDER / BUY MODAL ==================== -->
-    <div id="buy-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="nova-card-flat w-full max-w-md rounded-3xl border border-white/15 p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div>
-                    <span class="text-[10px] font-mono uppercase accent-text">Instance Order</span>
-                    <h3 id="buy-modal-title" class="font-display text-lg font-bold text-white">Configure Server</h3>
-                </div>
-                <button onclick="closeBuyModal()" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-
-            <div id="buy-plan-summary" class="bg-surface-950 rounded-2xl p-4 border border-white/[0.07] space-y-1 text-xs"></div>
-
-            <form onsubmit="confirmOrderPlacement(event)" class="space-y-3">
-                <div>
-                    <label class="text-xs text-slate-400">Operating System</label>
-                    <select id="buy-os-select" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                        <option value="Ubuntu 24.04 LTS">Ubuntu 24.04 LTS</option>
-                        <option value="Debian 12 Bookworm">Debian 12 Bookworm</option>
-                        <option value="AlmaLinux 9">AlmaLinux 9</option>
-                        <option value="Windows Server 2022">Windows Server 2022</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-xs text-slate-400">Hostname / Workload Label</label>
-                    <input type="text" id="buy-hostname" required placeholder="e.g., prod-node-01" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold">Place Order Now</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== SUPPORT TICKET MODAL ==================== -->
-    <div id="ticket-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="nova-card-flat w-full max-w-md rounded-3xl border border-white/15 p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div>
-                    <span class="text-[10px] font-mono uppercase text-cyan-400">24/7 Support Desk</span>
-                    <h3 class="font-display text-lg font-bold text-white">Open Support Ticket</h3>
-                </div>
-                <button onclick="closeTicketModal()" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-
-            <form onsubmit="submitSupportTicket(event)" class="space-y-3">
-                <div>
-                    <label class="text-xs text-slate-400">Subject</label>
-                    <input type="text" id="ticket-subject-input" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                </div>
-                <div>
-                    <label class="text-xs text-slate-400">Priority</label>
-                    <select id="ticket-priority-input" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                        <option value="Normal">Normal</option>
-                        <option value="High">High</option>
-                        <option value="Urgent">Urgent</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-xs text-slate-400">Details</label>
-                    <textarea id="ticket-message-input" rows="3" required placeholder="Describe what you need help with..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white"></textarea>
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold">Submit Ticket</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
     <script>
-        const STORAGE_KEY = 'nova_cloud_platform_v2';
+        const SERVER_PHOTOS = {
+            ryzen: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=75',
+            mumbai: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=75',
+            delhi: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=900&q=75',
+            frankfurt: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=75',
+            gpu: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=75'
+        };
 
         const LOCATIONS = [
             {
@@ -1115,13 +617,12 @@
                 uplink: '5 Gbps',
                 storage: 'NVMe SSD',
                 shield: 'OVH DDoS',
+                photo: SERVER_PHOTOS.ryzen,
                 summary: 'High-clock Ryzen 9 9950X compute with DDR5 RAM, NVMe storage, and low Indian latency.',
-                gradient: 'linear-gradient(135deg, rgba(16,185,129,0.25), rgba(6,182,212,0.14))',
                 plans: [
-                    { id: 'inr-1', name: 'Plan 1', ram: '8 GB DDR5', cpu: '2 vCore Ryzen 9', storage: '40 GB NVMe', net: '5 Gbps • OVH Shield', price: 699, unit: '/mo' },
-                    { id: 'inr-2', name: 'Plan 2', ram: '16 GB DDR5', cpu: '4 vCore Ryzen 9', storage: '80 GB NVMe', net: '5 Gbps • OVH Shield', price: 1199, unit: '/mo' },
-                    { id: 'inr-3', name: 'Plan 3', ram: '32 GB DDR5', cpu: '6 vCore Ryzen 9', storage: '160 GB NVMe', net: '5 Gbps • OVH Shield', price: 2199, unit: '/mo' },
-                    { id: 'inr-4', name: 'Plan 4', ram: '64 GB DDR5', cpu: '8 vCore Ryzen 9', storage: '320 GB NVMe', net: '5 Gbps • OVH Shield', price: 3999, unit: '/mo' }
+                    { id: 'ryz-4', name: 'Ryzen - 4', ram: '8 GB DDR5', cpu: '4 vCore Ryzen 9', storage: '80 GB NVMe', net: '5 Gbps • OVH Shield', price: 699, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-8', name: 'Ryzen - 8', ram: '16 GB DDR5', cpu: '6 vCore Ryzen 9', storage: '160 GB NVMe', net: '5 Gbps • OVH Shield', price: 1299, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-16', name: 'Ryzen - 16', ram: '32 GB DDR5', cpu: '8 vCore Ryzen 9', storage: '320 GB NVMe', net: '5 Gbps • OVH Shield', price: 2399, unit: '/mo', photo: SERVER_PHOTOS.ryzen }
                 ]
             },
             {
@@ -1132,13 +633,12 @@
                 currency: '₹',
                 uplink: '4 Gbps',
                 storage: 'NVMe SSD',
-                shield: 'Anycast Shield',
+                shield: 'Edge DDoS Guard',
+                photo: SERVER_PHOTOS.mumbai,
                 summary: 'West coast Indian routing for fintech, APIs, game lobbies, and real-time web services.',
-                gradient: 'linear-gradient(135deg, rgba(6,182,212,0.24), rgba(59,130,246,0.14))',
                 plans: [
-                    { id: 'bom-1', name: 'Mumbai Starter', ram: '8 GB DDR4', cpu: '2 vCore EPYC', storage: '50 GB NVMe', net: '4 Gbps • Anycast', price: 649, unit: '/mo' },
-                    { id: 'bom-2', name: 'Mumbai Pro', ram: '16 GB DDR4', cpu: '4 vCore EPYC', storage: '100 GB NVMe', net: '4 Gbps • Anycast', price: 1099, unit: '/mo' },
-                    { id: 'bom-3', name: 'Mumbai Scale', ram: '32 GB DDR4', cpu: '8 vCore EPYC', storage: '200 GB NVMe', net: '4 Gbps • Anycast', price: 1999, unit: '/mo' }
+                    { id: 'bom-1', name: 'Mumbai Starter', ram: '4 GB RAM', cpu: '2 vCore Compute', storage: '50 GB NVMe', net: '4 Gbps • Edge Guard', price: 649, unit: '/mo', photo: SERVER_PHOTOS.mumbai },
+                    { id: 'bom-2', name: 'Mumbai Pro', ram: '12 GB RAM', cpu: '4 vCore Compute', storage: '120 GB NVMe', net: '4 Gbps • Edge Guard', price: 1199, unit: '/mo', photo: SERVER_PHOTOS.mumbai }
                 ]
             },
             {
@@ -1150,12 +650,11 @@
                 uplink: '3 Gbps',
                 storage: 'NVMe SSD',
                 shield: 'DDoS Scrubbing',
+                photo: SERVER_PHOTOS.delhi,
                 summary: 'Balanced North India cloud nodes for bots, microservices, staging clusters, and databases.',
-                gradient: 'linear-gradient(135deg, rgba(16,185,129,0.2), rgba(245,158,11,0.14))',
                 plans: [
-                    { id: 'del-1', name: 'Delhi Lite', ram: '4 GB RAM', cpu: '2 vCore High-Freq', storage: '40 GB NVMe', net: '3 Gbps • Scrubbed', price: 449, unit: '/mo' },
-                    { id: 'del-2', name: 'Delhi Plus', ram: '8 GB RAM', cpu: '4 vCore High-Freq', storage: '80 GB NVMe', net: '3 Gbps • Scrubbed', price: 799, unit: '/mo' },
-                    { id: 'del-3', name: 'Delhi Max', ram: '16 GB RAM', cpu: '6 vCore High-Freq', storage: '160 GB NVMe', net: '3 Gbps • Scrubbed', price: 1399, unit: '/mo' }
+                    { id: 'del-1', name: 'Delhi Lite', ram: '4 GB RAM', cpu: '2 vCore High-Freq', storage: '40 GB NVMe', net: '3 Gbps • Scrubbed', price: 449, unit: '/mo', photo: SERVER_PHOTOS.delhi },
+                    { id: 'del-2', name: 'Delhi Plus', ram: '8 GB RAM', cpu: '4 vCore High-Freq', storage: '80 GB NVMe', net: '3 Gbps • Scrubbed', price: 799, unit: '/mo', photo: SERVER_PHOTOS.delhi }
                 ]
             },
             {
@@ -1167,28 +666,11 @@
                 uplink: '10 Gbps',
                 storage: 'NVMe RAID',
                 shield: 'EU DDoS Guard',
+                photo: SERVER_PHOTOS.frankfurt,
                 summary: 'Central European peering hub with high bandwidth allowances and low latency across Europe.',
-                gradient: 'linear-gradient(135deg, rgba(99,102,241,0.24), rgba(6,182,212,0.14))',
                 plans: [
-                    { id: 'fra-1', name: 'FRA-2C', ram: '4 GB ECC', cpu: '2 vCore EPYC', storage: '60 GB NVMe', net: '10 Gbps • EU Guard', price: 7.99, unit: '/mo' },
-                    { id: 'fra-2', name: 'FRA-4C', ram: '8 GB ECC', cpu: '4 vCore EPYC', storage: '120 GB NVMe', net: '10 Gbps • EU Guard', price: 14.99, unit: '/mo' },
-                    { id: 'fra-3', name: 'FRA-8C', ram: '16 GB ECC', cpu: '8 vCore EPYC', storage: '240 GB NVMe', net: '10 Gbps • EU Guard', price: 26.99, unit: '/mo' }
-                ]
-            },
-            {
-                id: 'taipei-apac',
-                name: '🇹🇼 Taipei APAC Link',
-                city: 'Taipei, Taiwan',
-                code: 'tw-tpe',
-                currency: '$',
-                uplink: '5 Gbps',
-                storage: 'NVMe SSD',
-                shield: 'APAC Shield',
-                summary: 'Fast East & Southeast Asia connectivity for media delivery, game nodes, and regional apps.',
-                gradient: 'linear-gradient(135deg, rgba(236,72,153,0.2), rgba(6,182,212,0.14))',
-                plans: [
-                    { id: 'tpe-1', name: 'TPE-Start', ram: '4 GB DDR5', cpu: '2 vCore', storage: '50 GB NVMe', net: '5 Gbps • Shield', price: 9.50, unit: '/mo' },
-                    { id: 'tpe-2', name: 'TPE-Growth', ram: '12 GB DDR5', cpu: '4 vCore', storage: '120 GB NVMe', net: '5 Gbps • Shield', price: 19.50, unit: '/mo' }
+                    { id: 'fra-1', name: 'FRA-2C', ram: '4 GB ECC', cpu: '2 vCore EPYC', storage: '60 GB NVMe', net: '10 Gbps • EU Guard', price: 7.99, unit: '/mo', photo: SERVER_PHOTOS.frankfurt },
+                    { id: 'fra-2', name: 'FRA-4C', ram: '8 GB ECC', cpu: '4 vCore EPYC', storage: '120 GB NVMe', net: '10 Gbps • EU Guard', price: 14.99, unit: '/mo', photo: SERVER_PHOTOS.frankfurt }
                 ]
             },
             {
@@ -1198,1223 +680,659 @@
                 code: 'us-gpu',
                 currency: '$',
                 uplink: '10 Gbps',
-                storage: 'NVMe Gen4',
-                shield: 'Enterprise Guard',
+                storage: 'NVMe Scratch',
+                shield: 'Isolated Tenant',
+                photo: SERVER_PHOTOS.gpu,
                 summary: 'Dedicated GPU acceleration for AI model inference, rendering pipelines, and parallel compute.',
-                gradient: 'linear-gradient(135deg, rgba(168,85,247,0.25), rgba(16,185,129,0.15))',
                 plans: [
-                    { id: 'gpu-1', name: 'RTX 4090 Node', ram: '32 GB RAM • 24GB VRAM', cpu: '8 vCore + RTX 4090', storage: '250 GB NVMe', net: '10 Gbps • Guard', price: 1.45, unit: '/hr' },
-                    { id: 'gpu-2', name: 'A100 40GB Node', ram: '64 GB RAM • 40GB VRAM', cpu: '12 vCore + A100', storage: '500 GB NVMe', net: '10 Gbps • Guard', price: 2.85, unit: '/hr' }
+                    { id: 'gpu-1', name: 'RTX Node', ram: '24 GB VRAM', cpu: '8 vCore + GPU', storage: '200 GB NVMe', net: '10 Gbps • Dedicated', price: 1.45, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-2', name: 'Pro GPU Node', ram: '48 GB VRAM', cpu: '16 vCore + GPU', storage: '400 GB NVMe', net: '10 Gbps • Dedicated', price: 2.85, unit: '/hr', photo: SERVER_PHOTOS.gpu }
                 ]
             }
         ];
 
-        const PREVIEW_NODES = {
-            noida: {
-                locId: 'india-ryzen',
-                title: '🇮🇳 India Noida — Ryzen 9 9950X',
-                code: 'in-noid',
-                uplink: '5 Gbps',
-                storage: 'NVMe SSD',
-                shield: 'OVH DDoS',
-                spec: 'AMD Ryzen 9 9950X • DDR5 Memory • Dedicated IPv4 • Full Root',
-                btnLabel: 'India Ryzen 9 9950X'
-            },
-            mumbai: {
-                locId: 'india-mumbai',
-                title: '🇮🇳 India Mumbai — Edge NVMe',
-                code: 'in-bom',
-                uplink: '4 Gbps',
-                storage: 'NVMe SSD',
-                shield: 'Anycast',
-                spec: 'Mumbai Edge Peering • NVMe Storage • Low Latency Across India',
-                btnLabel: 'India Mumbai Edge'
-            },
-            germany: {
-                locId: 'germany-eu',
-                title: '🇩🇪 Germany Frankfurt — EU Core',
-                code: 'de-fra',
-                uplink: '10 Gbps',
-                storage: 'NVMe RAID',
-                shield: 'EU Guard',
-                spec: 'Frankfurt Central Hub • 10Gbps Uplink • ECC Memory • Full Root',
-                btnLabel: 'Germany Frankfurt'
-            },
-            gpu: {
-                locId: 'usa-gpu',
-                title: '🇺🇸 USA Cluster — NVIDIA GPU',
-                code: 'us-gpu',
-                uplink: '10 Gbps',
-                storage: 'NVMe Gen4',
-                shield: 'Ent Guard',
-                spec: 'Dedicated GPU Compute • High-Throughput NVMe • Hourly Billing',
-                btnLabel: 'USA NVIDIA GPU'
-            }
-        };
+        const REVIEWS = [
+            { name: 'Aarav Sharma', role: 'Game Server Host', rating: '★★★★★', text: 'Low ping across North India and super fast NVMe disk speeds on Ryzen nodes.' },
+            { name: 'Rohan Verma', role: 'Backend Engineer', rating: '★★★★★', text: 'Clean pricing, reliable uptime, and straightforward deployment for Docker workloads.' },
+            { name: 'Lukas Weber', role: 'EU DevOps Lead', rating: '★★★★★', text: 'Frankfurt nodes deliver consistent throughput across Germany and neighboring EU regions.' },
+            { name: 'Maya Patel', role: 'AI Researcher', rating: '★★★★★', text: 'USA GPU instances spin up quickly for model testing and fine-tuning runs.' }
+        ];
 
-        const DEFAULT_STATE = {
+        const ADMIN_CREDENTIALS = [
+            { email: 'admin@novacloud.io', password: 'admin123' },
+            { email: 'sarthak@gmail.com', password: 'vizion' }
+        ];
+
+        const state = {
+            selectedLocationId: 'india-ryzen',
             currentUser: null,
-            users: [
-                {
-                    id: 'adm-main',
-                    name: 'Nova Admin',
-                    email: 'admin@novacloud.io',
-                    password: 'admin123',
-                    role: 'admin'
-                }
+            orders: [
+                { id: 'ORD-1042', planName: 'Ryzen - 4', regionName: '🇮🇳 India AMD Ryzen 9 9950X', priceText: '₹699/mo', status: 'Active', daysLeft: 28 }
             ],
-            customPlans: [],
-            deletedPlanIds: [],
-            orders: [],
             tickets: [],
-            reviews: [],
-            specialOffer: {
-                title: '🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo',
-                desc: 'DDR5 RAM, high-speed NVMe SSD, Dedicated IPv4 & rapid deployment.',
-                locId: 'india-ryzen'
-            },
-            promo: {
-                code: 'NOVA10',
-                discountPercent: 10
-            },
-            nodeOverrides: {},
+            reviews: [...REVIEWS],
             branding: {
-                brandName: 'Nova Cloud',
-                accentColor: '#10b981',
-                accentColor2: '#06b6d4',
                 logoUrl: '',
+                discordUrl: 'https://discord.com',
                 bgUrl: '',
-                bgBlur: 0,
-                bgShowThrough: 14
-            },
-            oauth: {
-                discord: { enabled: true, clientId: '', redirectUri: '' },
-                google: { enabled: true, clientId: '', redirectUri: '' }
-            },
-            ai: {
-                apiKey: '',
-                model: 'gemini-2.5-flash'
+                accent: '#10b981',
+                specialTitle: '🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo',
+                announcementText: '',
+                promoDiscount: 0,
+                blur: 2,
+                showthrough: 14
             }
         };
-
-        let state = loadState();
-        let selectedLocationId = 'india-ryzen';
-        let pendingOrderPlan = null;
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return structuredClone(DEFAULT_STATE);
-                const parsed = JSON.parse(raw);
-                return {
-                    ...structuredClone(DEFAULT_STATE),
-                    ...parsed,
-                    specialOffer: { ...DEFAULT_STATE.specialOffer, ...(parsed.specialOffer || {}) },
-                    promo: { ...DEFAULT_STATE.promo, ...(parsed.promo || {}) },
-                    nodeOverrides: { ...DEFAULT_STATE.nodeOverrides, ...(parsed.nodeOverrides || {}) },
-                    branding: { ...DEFAULT_STATE.branding, ...(parsed.branding || {}) },
-                    oauth: {
-                        discord: { ...DEFAULT_STATE.oauth.discord, ...(parsed.oauth?.discord || {}) },
-                        google: { ...DEFAULT_STATE.oauth.google, ...(parsed.oauth?.google || {}) }
-                    },
-                    ai: { ...DEFAULT_STATE.ai, ...(parsed.ai || {}) }
-                };
-            } catch (e) {
-                console.error('Error reading state:', e);
-                return structuredClone(DEFAULT_STATE);
-            }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.error('Error writing state:', e);
-            }
-        }
 
         function esc(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
         }
 
-        function showToast(msg, type = 'info') {
-            const box = document.getElementById('toast-container');
-            if (!box) return;
-            const styles = {
-                info: 'border-cyan-400/40 text-slate-100',
-                success: 'border-emerald-400/50 text-emerald-200',
-                error: 'border-rose-400/50 text-rose-200'
-            };
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
             const el = document.createElement('div');
-            el.className = `bg-surface-900/95 backdrop-blur-xl border ${styles[type] || styles.info} rounded-2xl px-4 py-3 text-xs font-semibold shadow-2xl transition-all`;
-            el.textContent = msg;
-            box.appendChild(el);
-            setTimeout(() => {
-                el.classList.add('opacity-0');
-                setTimeout(() => el.remove(), 250);
-            }, 3200);
-        }
-
-        // ==================== LOADER & THEME ====================
-        function dismissOpeningLoader() {
-            document.getElementById('nova-opening-loader')?.classList.add('hidden-loader');
-        }
-
-        function runOpeningLoader() {
-            const bar = document.getElementById('loader-progress-bar');
-            const status = document.getElementById('loader-status-text');
-            setTimeout(() => {
-                if (bar) bar.style.width = '65%';
-                if (status) status.textContent = 'Syncing Edge Regions & Pricing...';
-            }, 220);
-            setTimeout(() => {
-                if (bar) bar.style.width = '100%';
-                if (status) status.textContent = 'Ready';
-            }, 520);
-            setTimeout(dismissOpeningLoader, 780);
+            el.className = 'nova-card-flat rounded-xl px-4 py-3 text-xs font-semibold text-white border border-emerald-500/30 shadow-lg';
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
         }
 
         function toggleTheme() {
             const html = document.documentElement;
-            html.classList.toggle('dark');
-            syncThemeIcon();
-        }
-
-        function syncThemeIcon() {
-            const isDark = document.documentElement.classList.contains('dark');
             const icon = document.getElementById('theme-icon');
-            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
-        }
-
-        // ==================== BRANDING, BLUR, SHOW-THROUGH & COLORS ====================
-        function applyBranding() {
-            try {
-                const b = state.branding || DEFAULT_STATE.branding;
-                const root = document.documentElement;
-                root.style.setProperty('--nova-accent', b.accentColor || '#10b981');
-                root.style.setProperty('--nova-accent-2', b.accentColor2 || '#06b6d4');
-
-                const blurPx = Number(b.bgBlur ?? 0);
-                const showPct = Number(b.bgShowThrough ?? 14);
-                root.style.setProperty('--nova-bg-blur', `${blurPx}px`);
-                root.style.setProperty('--nova-bg-showthrough', `${showPct}%`);
-
-                const blurReadout = document.getElementById('adm-blur-readout');
-                const showReadout = document.getElementById('adm-showthrough-readout');
-                if (blurReadout) blurReadout.textContent = `${blurPx}px`;
-                if (showReadout) showReadout.textContent = `${showPct}%`;
-
-                const brandName = b.brandName || 'Nova Cloud';
-                document.getElementById('brand-name-label').textContent = brandName;
-                document.getElementById('loader-brand-title').textContent = brandName.toUpperCase();
-                document.title = `${brandName} — High-Speed VPS & GPU Cloud Infrastructure`;
-
-                // Update Logos & Browser Tab Favicon
-                const logoBoxes = ['brand-logo-box', 'footer-logo-box', 'auth-modal-logo', 'loader-logo-badge'];
-                const favicon = document.getElementById('browser-favicon');
-
-                logoBoxes.forEach(id => {
-                    const box = document.getElementById(id);
-                    if (!box) return;
-                    if (b.logoUrl) {
-                        box.innerHTML = `<img src="${esc(b.logoUrl)}" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'">`;
-                    } else {
-                        box.innerHTML = `<i class="fa-solid fa-server text-xs"></i>`;
-                    }
-                });
-
-                if (favicon && b.logoUrl) {
-                    favicon.href = b.logoUrl;
-                }
-
-                // Update Background GIF / Image
-                const bgLayer = document.getElementById('custom-bg-layer');
-                if (bgLayer) {
-                    if (b.bgUrl) {
-                        bgLayer.style.backgroundImage = `url("${b.bgUrl.replace(/"/g, '%22')}")`;
-                        bgLayer.style.opacity = '1';
-                    } else {
-                        bgLayer.style.backgroundImage = '';
-                        bgLayer.style.opacity = '0';
-                    }
-                }
-
-                // Sync Admin Form Inputs if present
-                if (document.getElementById('adm-brand-name')) document.getElementById('adm-brand-name').value = brandName;
-                if (document.getElementById('adm-accent-color')) document.getElementById('adm-accent-color').value = b.accentColor || '#10b981';
-                if (document.getElementById('adm-logo-url')) document.getElementById('adm-logo-url').value = b.logoUrl && !b.logoUrl.startsWith('data:') ? b.logoUrl : '';
-                if (document.getElementById('adm-bg-url')) document.getElementById('adm-bg-url').value = b.bgUrl && !b.bgUrl.startsWith('data:') ? b.bgUrl : '';
-                if (document.getElementById('adm-bg-blur')) document.getElementById('adm-bg-blur').value = blurPx;
-                if (document.getElementById('adm-bg-showthrough')) document.getElementById('adm-bg-showthrough').value = showPct;
-            } catch (e) {
-                console.error('Branding apply error:', e);
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
             }
         }
 
-        function applyPresetTheme(c1, c2) {
-            state.branding.accentColor = c1;
-            state.branding.accentColor2 = c2;
-            applyBranding();
-        }
-
-        function previewAdminBranding() {
-            const color = document.getElementById('adm-accent-color')?.value || '#10b981';
-            const blur = Number(document.getElementById('adm-bg-blur')?.value ?? 0);
-            const show = Number(document.getElementById('adm-bg-showthrough')?.value ?? 14);
-            state.branding.accentColor = color;
-            state.branding.bgBlur = blur;
-            state.branding.bgShowThrough = show;
-            applyBranding();
-        }
-
-        function handleBrandingFile(event, kind) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                if (kind === 'logo') state.branding.logoUrl = reader.result;
-                if (kind === 'bg') state.branding.bgUrl = reader.result;
-                applyBranding();
-                showToast(`${kind === 'logo' ? 'Logo' : 'Background'} preview updated. Click Save to persist.`, 'info');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function saveBrandingSettings(event) {
-            event.preventDefault();
-            if (!isAdmin()) return;
-            const logoUrl = document.getElementById('adm-logo-url').value.trim();
-            const bgUrl = document.getElementById('adm-bg-url').value.trim();
-            state.branding = {
-                ...state.branding,
-                brandName: document.getElementById('adm-brand-name').value.trim() || 'Nova Cloud',
-                accentColor: document.getElementById('adm-accent-color').value || '#10b981',
-                logoUrl: logoUrl || state.branding.logoUrl || '',
-                bgUrl: bgUrl || state.branding.bgUrl || '',
-                bgBlur: Number(document.getElementById('adm-bg-blur').value || 0),
-                bgShowThrough: Number(document.getElementById('adm-bg-showthrough').value || 14)
-            };
-            saveState();
-            applyBranding();
-            showToast('Branding, blur, show-through & theme color saved!', 'success');
-        }
-
-        function resetBrandingDefaults() {
-            state.branding = structuredClone(DEFAULT_STATE.branding);
-            saveState();
-            applyBranding();
-            showToast('Branding reset to default.', 'info');
-        }
-
-        // ==================== AUTHENTICATION ====================
-        function isAdmin() {
-            return Boolean(state.currentUser && state.currentUser.role === 'admin');
-        }
-
-        function syncAuthUi() {
-            const u = state.currentUser;
-            document.getElementById('auth-buttons')?.classList.toggle('hidden', Boolean(u));
-            const pill = document.getElementById('user-pill');
-            if (pill) {
-                pill.classList.toggle('hidden', !u);
-                pill.classList.toggle('flex', Boolean(u));
-            }
-            if (u) {
-                document.getElementById('user-pill-name').textContent = `${u.name} (${u.role})`;
-            }
-
-            const adminOk = isAdmin();
-            document.getElementById('nav-admin')?.classList.toggle('hidden', !adminOk);
-            document.getElementById('mobile-nav-admin')?.classList.toggle('hidden', !adminOk);
-
-            if (!adminOk && !document.getElementById('view-admin').classList.contains('hidden')) {
-                switchView('home');
-            }
-
-            document.getElementById('oauth-btn-discord')?.classList.toggle('hidden', !state.oauth?.discord?.enabled);
-            document.getElementById('oauth-btn-google')?.classList.toggle('hidden', !state.oauth?.google?.enabled);
-            const anySocial = Boolean(state.oauth?.discord?.enabled || state.oauth?.google?.enabled);
-            document.getElementById('oauth-buttons-wrap')?.classList.toggle('hidden', !anySocial);
-        }
-
-        function openAuthModal(mode = 'login') {
-            setAuthMode(mode);
-            document.getElementById('auth-modal')?.classList.remove('hidden');
-        }
-
-        function closeAuthModal() {
-            document.getElementById('auth-modal')?.classList.add('hidden');
-        }
-
-        function setAuthMode(mode) {
-            const login = mode === 'login';
-            document.getElementById('auth-modal-title').textContent = login ? 'Sign In to Nova Cloud' : 'Create Nova Cloud Account';
-            document.getElementById('login-form').classList.toggle('hidden', !login);
-            document.getElementById('register-form').classList.toggle('hidden', login);
-            document.getElementById('auth-tab-login').className = `py-2 rounded-lg text-xs font-bold ${login ? 'accent-btn' : 'text-slate-400 hover:text-white'}`;
-            document.getElementById('auth-tab-register').className = `py-2 rounded-lg text-xs font-bold ${!login ? 'accent-btn' : 'text-slate-400 hover:text-white'}`;
-        }
-
-        function submitLogin(event) {
-            event.preventDefault();
-            const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const pass = document.getElementById('login-password').value;
-            const user = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
-            if (!user) {
-                showToast('Invalid email or password.', 'error');
-                return;
-            }
-            state.currentUser = { id: user.id, name: user.name, email: user.email, role: user.role };
-            saveState();
-            syncAuthUi();
-            closeAuthModal();
-            showToast(`Signed in as ${user.name}.`, 'success');
-            if (user.role === 'admin') switchView('admin');
-            else renderAll();
-        }
-
-        function submitRegister(event) {
-            event.preventDefault();
-            const name = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const password = document.getElementById('reg-password').value;
-            if (state.users.some(u => u.email.toLowerCase() === email)) {
-                showToast('Email is already registered.', 'error');
-                return;
-            }
-            const acc = { id: 'usr-' + Date.now(), name, email, password, role: 'client' };
-            state.users.push(acc);
-            state.currentUser = { id: acc.id, name: acc.name, email: acc.email, role: acc.role };
-            saveState();
-            syncAuthUi();
-            closeAuthModal();
-            showToast(`Welcome to Nova Cloud, ${name}!`, 'success');
-            renderAll();
-        }
-
-        function openSocialProviderModal(provider) {
-            document.getElementById('social-provider-name').value = provider;
-            document.getElementById('social-modal-title').textContent = `Continue with ${provider}`;
-            document.getElementById('social-provider-modal')?.classList.remove('hidden');
-        }
-
-        function closeSocialProviderModal() {
-            document.getElementById('social-provider-modal')?.classList.add('hidden');
-        }
-
-        function confirmSocialLogin(event) {
-            event.preventDefault();
-            const provider = document.getElementById('social-provider-name').value;
-            const handle = document.getElementById('social-account-handle').value.trim() || `${provider} User`;
-            state.currentUser = {
-                id: 'soc-' + Date.now(),
-                name: handle,
-                email: `${handle.toLowerCase().replace(/[^a-z0-9]/g, '')}@${provider.toLowerCase()}.auth`,
-                role: 'client'
-            };
-            saveState();
-            syncAuthUi();
-            closeSocialProviderModal();
-            closeAuthModal();
-            showToast(`Signed in via ${provider} as ${handle}!`, 'success');
-            renderAll();
-        }
-
-        function logoutUser() {
-            state.currentUser = null;
-            saveState();
-            syncAuthUi();
-            showToast('Logged out.', 'info');
-            renderAll();
-        }
-
-        // ==================== NAVIGATION & STOREFRONT ====================
-        function switchView(view, anchorId = null) {
-            if (view === 'admin' && !isAdmin()) {
-                showToast('Admin login is required to open the Admin Console.', 'error');
+        function switchView(viewName, scrollTargetId = null) {
+            if (viewName === 'admin' && !state.currentUser?.isAdmin) {
+                showToast('Admin login required to access Admin Panel');
                 openAuthModal('login');
                 return;
             }
             ['home', 'dashboard', 'admin'].forEach(v => {
-                document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== view);
+                const sec = document.getElementById(`view-${v}`);
+                if (sec) sec.classList.toggle('hidden', v !== viewName);
             });
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('bg-white/[0.07]', 'text-white', 'font-semibold');
-            });
-            document.getElementById(`nav-${view}`)?.classList.add('bg-white/[0.07]', 'text-white', 'font-semibold');
-            renderAll();
-            if (anchorId) {
-                setTimeout(() => scrollToElement(anchorId), 60);
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (scrollTargetId) {
+                setTimeout(() => {
+                    const el = document.getElementById(scrollTargetId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 50);
             }
         }
 
-        function scrollToElement(id) {
-            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        function selectLocationAndScroll(locId) {
+            if (LOCATIONS.some(l => l.id === locId)) {
+                state.selectedLocationId = locId;
+            }
+            renderLocationCards();
+            renderPlansGrid();
+            const sec = document.getElementById('pricing-section');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
         }
 
-        function setPreviewNode(key) {
-            const node = PREVIEW_NODES[key] || PREVIEW_NODES.noida;
-            document.getElementById('preview-node-title').textContent = node.title;
-            document.getElementById('preview-region-code').textContent = node.code;
-            document.getElementById('preview-cpu').textContent = node.uplink;
-            document.getElementById('preview-storage').textContent = node.storage;
-            document.getElementById('preview-shield').textContent = node.shield;
-            document.getElementById('preview-spec-line').textContent = node.spec;
-            document.getElementById('preview-btn-label').textContent = node.btnLabel;
-            document.getElementById('preview-select-btn').onclick = () => selectLocationAndScroll(node.locId);
-
-            document.querySelectorAll('.prev-node-btn').forEach(btn => {
-                const active = btn.id === `prev-btn-${key}`;
-                btn.className = `prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono border ${
-                    active ? 'bg-white/10 accent-text border-white/15' : 'bg-surface-950 text-slate-400 hover:text-white border-white/10'
-                }`;
-            });
-        }
-
-        function getLocationPlans(locId) {
-            const loc = LOCATIONS.find(l => l.id === locId);
-            const base = loc ? loc.plans : [];
-            const extras = state.customPlans.filter(p => p.locId === locId);
-            return [...base, ...extras].filter(p => !state.deletedPlanIds.includes(p.id));
+        function quickFilterPlans(tag) {
+            const input = document.getElementById('plan-search-input');
+            if (!input) return;
+            input.value = input.value.toLowerCase() === tag.toLowerCase() ? '' : tag;
+            renderPlansGrid();
         }
 
         function renderLocationCards() {
             const grid = document.getElementById('location-cards-grid');
             if (!grid) return;
             grid.innerHTML = LOCATIONS.map(loc => {
-                const isSel = loc.id === selectedLocationId;
-                const plans = getLocationPlans(loc.id);
-                const minPrice = plans.length ? Math.min(...plans.map(p => Number(p.price))) : 0;
-                const unit = plans[0]?.unit || '/mo';
+                const active = loc.id === state.selectedLocationId;
+                const minPrice = loc.plans[0]?.price ?? '';
+                const unit = loc.plans[0]?.unit ?? '';
+                const imgUrl = esc(loc.photo || SERVER_PHOTOS.ryzen);
+                const fallbackUrl = esc('https://placehold.co/600x240/0a0f1c/10b981?text=VPS+Node');
                 return `
-                    <div onclick="selectLocationAndScroll('${esc(loc.id)}')" class="nova-card rounded-2xl p-4 cursor-pointer space-y-3 ${isSel ? 'ring-2 ring-emerald-400/60' : ''}">
-                        <div class="loc-banner-art" style="background: ${loc.gradient};">
-                            <div class="loc-banner-grid"></div>
-                            <div class="relative flex items-center justify-between text-[11px] font-mono">
-                                <span class="px-2 py-0.5 rounded bg-surface-950/80 text-white border border-white/10">${esc(loc.code)}</span>
-                                <span class="px-2 py-0.5 rounded bg-surface-950/80 accent-text border border-white/10">${esc(loc.uplink)}</span>
-                            </div>
-                            <div class="relative font-display font-bold text-base text-white">${esc(loc.name)}</div>
+                    <button type="button" onclick="selectLocationAndScroll('${loc.id}')" class="nova-card text-left rounded-2xl p-5 space-y-3 ${active ? 'ring-2 ring-emerald-400/70' : ''}">
+                        <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-200 border border-white/10">${esc(loc.code)}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] accent-text border border-white/10">${esc(loc.uplink)}</span>
                         </div>
-                        <p class="text-xs text-slate-400 line-clamp-2">${esc(loc.summary)}</p>
-                        <div class="flex items-center justify-between pt-2 border-t border-white/[0.07] text-xs">
+                        <div class="font-display font-bold text-lg text-white">${esc(loc.name)}</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">${esc(loc.summary)}</p>
+                        <img src="${imgUrl}" alt="${esc(loc.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
+                        <div class="pt-2 border-t border-white/[0.07] flex items-center justify-between text-xs">
                             <span class="text-slate-400">${esc(loc.city)}</span>
                             <span class="font-mono font-bold accent-text">From ${esc(loc.currency)}${minPrice}${esc(unit)}</span>
                         </div>
-                    </div>
+                    </button>
                 `;
             }).join('');
         }
 
-        function selectLocationAndScroll(locId) {
-            if (LOCATIONS.some(l => l.id === locId)) {
-                selectedLocationId = locId;
-            }
-            renderLocationCards();
-            renderPlansGrid();
-            scrollToElement('pricing-section');
-        }
-
         function renderPlansGrid() {
-            const loc = LOCATIONS.find(l => l.id === selectedLocationId) || LOCATIONS[0];
-            document.getElementById('active-location-heading').textContent = `${loc.name} — ${loc.city}`;
-            document.getElementById('active-location-meta').textContent = `${loc.summary} • Uplink: ${loc.uplink} • Storage: ${loc.storage}`;
+            const loc = LOCATIONS.find(l => l.id === state.selectedLocationId) || LOCATIONS[0];
+            const heading = document.getElementById('active-location-heading');
+            const meta = document.getElementById('active-location-meta');
+            const grid = document.getElementById('plans-grid');
+            if (heading) heading.textContent = `${loc.name} — ${loc.city}`;
+            if (meta) meta.textContent = `${loc.summary} • Uplink: ${loc.uplink} • ${loc.shield}`;
+            if (!grid) return;
 
-            const q = (document.getElementById('plan-search-input')?.value || '').trim().toLowerCase();
+            const search = (document.getElementById('plan-search-input')?.value || '').trim().toLowerCase();
             const sort = document.getElementById('plan-sort-select')?.value || 'default';
 
-            let list = getLocationPlans(loc.id);
-            if (q) {
-                list = list.filter(p => `${p.name} ${p.ram} ${p.cpu} ${p.storage} ${p.net}`.toLowerCase().includes(q));
-            }
-            if (sort === 'price-asc') list.sort((a, b) => Number(a.price) - Number(b.price));
-            if (sort === 'price-desc') list.sort((a, b) => Number(b.price) - Number(a.price));
+            let plans = loc.plans.filter(p => {
+                if (!search) return true;
+                return `${p.name} ${p.ram} ${p.cpu} ${p.storage} ${p.net}`.toLowerCase().includes(search);
+            });
 
-            const grid = document.getElementById('plans-grid');
-            if (!grid) return;
-            grid.innerHTML = list.length ? list.map(p => `
-                <div class="nova-card rounded-2xl p-5 flex flex-col justify-between gap-5">
+            if (sort === 'price-asc') plans = [...plans].sort((a, b) => a.price - b.price);
+            if (sort === 'price-desc') plans = [...plans].sort((a, b) => b.price - a.price);
+
+            if (!plans.length) {
+                grid.innerHTML = `<div class="col-span-full nova-card-flat rounded-2xl p-6 text-center text-xs text-slate-400">No plans match your filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = plans.map(p => {
+                const imgUrl = esc(p.photo || loc.photo || SERVER_PHOTOS.ryzen);
+                const fallbackUrl = esc('https://placehold.co/600x240/0a0f1c/06b6d4?text=VPS+Plan');
+                return `
+                <div class="nova-card rounded-2xl p-5 flex flex-col justify-between gap-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="font-display font-bold text-base text-white">${esc(p.name)}</span>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 accent-text">${esc(loc.code)}</span>
+                            <h3 class="font-display font-bold text-lg text-white">${esc(p.name)}</h3>
+                            <span class="font-mono text-lg font-extrabold accent-text">${esc(loc.currency)}${p.price}<span class="text-xs text-slate-400">${esc(p.unit)}</span></span>
                         </div>
-                        <div class="font-mono text-2xl font-extrabold text-white">
-                            ${esc(loc.currency)}${Number(p.price).toLocaleString()} <span class="text-xs font-normal text-slate-400">${esc(p.unit)}</span>
-                        </div>
-                        <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-white/[0.07]">
-                            <li><i class="fa-solid fa-memory accent-text mr-2 w-4"></i>${esc(p.ram)}</li>
-                            <li><i class="fa-solid fa-microchip text-cyan-400 mr-2 w-4"></i>${esc(p.cpu)}</li>
-                            <li><i class="fa-solid fa-hard-drive text-amber-300 mr-2 w-4"></i>${esc(p.storage)}</li>
-                            <li><i class="fa-solid fa-shield-halved text-emerald-400 mr-2 w-4"></i>${esc(p.net)}</li>
+                        <ul class="space-y-1.5 text-xs text-slate-300 font-mono">
+                            <li><i class="fa-solid fa-memory mr-2 accent-text"></i>${esc(p.ram)}</li>
+                            <li><i class="fa-solid fa-microchip mr-2 text-cyan-400"></i>${esc(p.cpu)}</li>
+                            <li><i class="fa-solid fa-hard-drive mr-2 text-amber-300"></i>${esc(p.storage)}</li>
+                            <li><i class="fa-solid fa-network-wired mr-2 text-slate-400"></i>${esc(p.net)}</li>
                         </ul>
+                        <img src="${imgUrl}" alt="${esc(p.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
                     </div>
-                    <button onclick="openBuyModal('${esc(loc.id)}', '${esc(p.id)}')" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold transition">
-                        Order Server
+                    <button type="button" onclick="orderPlan('${loc.id}', '${p.id}')" class="w-full py-2.5 rounded-xl accent-btn text-xs font-bold transition">
+                        Deploy Plan
                     </button>
                 </div>
-            `).join('') : `<div class="col-span-full nova-card-flat rounded-2xl p-8 text-center text-xs text-slate-400">No plans match your filter.</div>`;
+            `;
+            }).join('');
         }
 
-        // ==================== COST ESTIMATOR ====================
+        function orderPlan(locId, planId) {
+            const loc = LOCATIONS.find(l => l.id === locId);
+            const plan = loc?.plans.find(p => p.id === planId);
+            if (!loc || !plan) return;
+            state.orders.unshift({
+                id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+                planName: plan.name,
+                regionName: loc.name,
+                priceText: `${loc.currency}${plan.price}${plan.unit}`,
+                status: 'Provisioning'
+            });
+            renderDashboard();
+            showToast(`Order placed for ${plan.name} (${loc.city})`);
+        }
+
         function populateCalculatorRegions() {
-            const sel = document.getElementById('calc-region-select');
-            if (!sel) return;
-            sel.innerHTML = LOCATIONS.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
-            sel.value = selectedLocationId;
+            const select = document.getElementById('calc-region-select');
+            if (!select) return;
+            select.innerHTML = LOCATIONS.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('');
+            select.value = state.selectedLocationId;
             populateCalculatorPlans();
         }
 
         function populateCalculatorPlans() {
-            const locId = document.getElementById('calc-region-select')?.value || selectedLocationId;
-            const planSel = document.getElementById('calc-plan-select');
-            if (!planSel) return;
-            const plans = getLocationPlans(locId);
-            planSel.innerHTML = plans.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${p.ram})</option>`).join('');
+            const regionId = document.getElementById('calc-region-select')?.value || LOCATIONS[0].id;
+            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
+            const planSelect = document.getElementById('calc-plan-select');
+            const range = document.getElementById('calc-units-range');
+            const label = document.getElementById('calc-units-label');
+            const isHourly = loc.plans[0]?.unit === '/hr';
+
+            if (planSelect) {
+                planSelect.innerHTML = loc.plans
+                    .map((p, idx) => `<option value="${idx}">${esc(p.name)} — ${esc(loc.currency)}${p.price}${esc(p.unit)}</option>`)
+                    .join('');
+            }
+            if (label) {
+                label.textContent = isHourly ? 'Usage Duration (Hours)' : 'Billing Duration (Months)';
+            }
+            if (range) {
+                range.max = isHourly ? '72' : '24';
+                if (parseInt(range.value || '1', 10) > parseInt(range.max, 10)) {
+                    range.value = '1';
+                }
+            }
+            updateCalculator();
+        }
+
+        function setEstimatorPreset(val) {
+            const slider = document.getElementById('calc-units-range');
+            if (!slider) return;
+            slider.value = String(val);
             updateCalculator();
         }
 
         function updateCalculator() {
-            const locId = document.getElementById('calc-region-select')?.value || selectedLocationId;
-            const loc = LOCATIONS.find(l => l.id === locId) || LOCATIONS[0];
-            const plans = getLocationPlans(loc.id);
-            const plan = plans.find(p => p.id === document.getElementById('calc-plan-select')?.value) || plans[0];
-            if (!plan) return;
-
+            const regionId = document.getElementById('calc-region-select')?.value || LOCATIONS[0].id;
+            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
+            const planIdx = parseInt(document.getElementById('calc-plan-select')?.value || '0', 10);
+            const plan = loc.plans[planIdx] || loc.plans[0];
+            const units = parseInt(document.getElementById('calc-units-range')?.value || '1', 10);
             const isHourly = plan.unit === '/hr';
-            const range = document.getElementById('calc-units-range');
-            const presetsBox = document.getElementById('calc-quick-presets');
+            const discountPct = Math.min(50, Math.max(0, parseInt(state.branding.promoDiscount || 0, 10)));
 
-            if (isHourly) {
-                range.max = '168';
-                if (Number(range.value) > 168) range.value = '24';
-                document.getElementById('calc-units-label').textContent = 'GPU Usage Duration (Hours)';
-                document.getElementById('calc-max-label').textContent = '168h';
-                document.getElementById('calc-units-value').textContent = `${range.value} Hours`;
-                if (presetsBox) {
-                    presetsBox.innerHTML = [6, 24, 72, 168].map(h => `
-                        <button type="button" onclick="setCalculatorUnits(${h})" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-900 hover:bg-surface-800 border border-white/10 text-slate-300">${h}h</button>
-                    `).join('');
-                }
-            } else {
-                range.max = '24';
-                if (Number(range.value) > 24) range.value = '1';
-                document.getElementById('calc-units-label').textContent = 'Billing Duration (Months)';
-                document.getElementById('calc-max-label').textContent = '24m';
-                document.getElementById('calc-units-value').textContent = `${range.value} ${Number(range.value) === 1 ? 'Month' : 'Months'}`;
-                if (presetsBox) {
-                    presetsBox.innerHTML = [1, 3, 6, 12].map(m => `
-                        <button type="button" onclick="setCalculatorUnits(${m})" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-900 hover:bg-surface-800 border border-white/10 text-slate-300">${m}M</button>
-                    `).join('');
-                }
+            const unitLabel = document.getElementById('calc-units-value');
+            const planEl = document.getElementById('calc-summary-plan');
+            const rateEl = document.getElementById('calc-summary-rate');
+            const savingsEl = document.getElementById('calc-summary-savings');
+            const totalEl = document.getElementById('calc-total');
+
+            if (unitLabel) unitLabel.textContent = `${units} ${isHourly ? (units > 1 ? 'Hours' : 'Hour') : (units > 1 ? 'Months' : 'Month')}`;
+            if (planEl) planEl.textContent = plan.name;
+            if (rateEl) rateEl.textContent = `${loc.currency}${plan.price}${plan.unit}${discountPct ? ` (-${discountPct}%)` : ''}`;
+            const rawTotal = plan.price * units;
+            const savedAmt = rawTotal * (discountPct / 100);
+            const finalTotal = rawTotal - savedAmt;
+            if (savingsEl) {
+                savingsEl.textContent = savedAmt > 0
+                    ? `-${loc.currency}${Number.isInteger(savedAmt) ? savedAmt : savedAmt.toFixed(2)}`
+                    : '0';
             }
-
-            const units = Number(range.value || 1);
-            const discPct = units >= 3 ? Number(state.promo?.discountPercent || 0) : 0;
-            const rawTotal = Number(plan.price) * units;
-            const finalTotal = rawTotal * (1 - discPct / 100);
-
-            const badge = document.getElementById('calc-discount-badge');
-            if (badge) {
-                if (discPct > 0) {
-                    badge.textContent = `-${discPct}% ${state.promo?.code || 'PROMO'}`;
-                    badge.classList.remove('hidden');
-                } else {
-                    badge.classList.add('hidden');
-                }
+            if (totalEl) {
+                totalEl.textContent = `${loc.currency}${Number.isInteger(finalTotal) ? finalTotal : finalTotal.toFixed(2)}`;
             }
-
-            const pingMs = state.nodeOverrides?.[loc.id]?.pingMs || (loc.id.startsWith('india') ? 24 : loc.id.startsWith('germany') ? 118 : 165);
-            const pingEl = document.getElementById('calc-summary-ping');
-            if (pingEl) pingEl.textContent = `~${pingMs} ms (${state.nodeOverrides?.[loc.id]?.status || 'ONLINE'})`;
-
-            document.getElementById('calc-summary-plan').textContent = `${plan.name} • ${loc.city}`;
-            document.getElementById('calc-summary-rate').textContent = `${loc.currency}${plan.price}${plan.unit}`;
-            document.getElementById('calc-summary-total').textContent = `${loc.currency}${finalTotal.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
         }
 
-        function setCalculatorUnits(val) {
-            const range = document.getElementById('calc-units-range');
-            if (!range) return;
-            range.value = String(val);
-            updateCalculator();
-        }
-
-        function orderFromCalculator() {
-            const locId = document.getElementById('calc-region-select')?.value || selectedLocationId;
-            const planId = document.getElementById('calc-plan-select')?.value;
-            openBuyModal(locId, planId);
-        }
-
-        // ==================== ORDER & TICKET MODALS ====================
-        function openBuyModal(locId, planId) {
-            if (!state.currentUser) {
-                showToast('Please log in or register before placing an order.', 'error');
-                openAuthModal('login');
-                return;
-            }
-            const loc = LOCATIONS.find(l => l.id === locId) || LOCATIONS[0];
-            const plan = getLocationPlans(loc.id).find(p => p.id === planId) || getLocationPlans(loc.id)[0];
-            if (!plan) return;
-
-            pendingOrderPlan = { loc, plan };
-            document.getElementById('buy-modal-title').textContent = `Order ${plan.name}`;
-            document.getElementById('buy-plan-summary').innerHTML = `
-                <div class="font-bold text-white">${esc(loc.name)} (${esc(loc.city)})</div>
-                <div class="text-slate-300">${esc(plan.cpu)} • ${esc(plan.ram)} • ${esc(plan.storage)}</div>
-                <div class="font-mono font-bold accent-text pt-1">${esc(loc.currency)}${Number(plan.price).toLocaleString()} ${esc(plan.unit)}</div>
-            `;
-            document.getElementById('buy-modal')?.classList.remove('hidden');
-        }
-
-        function closeBuyModal() {
-            document.getElementById('buy-modal')?.classList.add('hidden');
-            pendingOrderPlan = null;
-        }
-
-        function confirmOrderPlacement(event) {
+        function handleAddReview(event) {
             event.preventDefault();
-            if (!pendingOrderPlan || !state.currentUser) return;
-            const { loc, plan } = pendingOrderPlan;
-            const os = document.getElementById('buy-os-select').value;
-            const hostname = document.getElementById('buy-hostname').value.trim();
-
-            state.orders.unshift({
-                id: 'ord-' + Date.now(),
-                userId: state.currentUser.id,
-                userEmail: state.currentUser.email,
-                locationName: loc.name,
-                planName: plan.name,
-                specs: `${plan.cpu} • ${plan.ram} • ${plan.storage} • ${os}`,
-                hostname,
-                priceText: `${loc.currency}${plan.price}${plan.unit}`,
-                daysLeft: 30,
-                status: 'Active',
-                vpsNote: '',
-                createdAt: new Date().toLocaleDateString()
-            });
-            saveState();
-            event.target.reset();
-            closeBuyModal();
-            showToast(`Order placed for ${hostname} (${plan.name})!`, 'success');
-            switchView('dashboard');
-        }
-
-        function openTicketModal(subject = 'Support Inquiry') {
-            if (!state.currentUser) {
-                showToast('Please sign in to submit a support ticket.', 'error');
-                openAuthModal('login');
-                return;
-            }
-            document.getElementById('ticket-subject-input').value = subject;
-            document.getElementById('ticket-modal')?.classList.remove('hidden');
-        }
-
-        function closeTicketModal() {
-            document.getElementById('ticket-modal')?.classList.add('hidden');
-        }
-
-        function submitSupportTicket(event) {
-            event.preventDefault();
-            if (!state.currentUser) return;
-            const subject = document.getElementById('ticket-subject-input').value.trim();
-            const priority = document.getElementById('ticket-priority-input').value;
-            const message = document.getElementById('ticket-message-input').value.trim();
-
-            state.tickets.unshift({
-                id: 'tkt-' + Date.now(),
-                userId: state.currentUser.id,
-                userEmail: state.currentUser.email,
-                subject,
-                priority,
-                message,
-                status: 'Open',
-                reply: '',
-                createdAt: new Date().toLocaleDateString()
-            });
-            saveState();
-            event.target.reset();
-            closeTicketModal();
-            showToast('Support ticket opened!', 'success');
-            renderAll();
-        }
-
-        // ==================== CLIENT DASHBOARD ====================
-        function renewOrderDays(orderId) {
-            const ord = state.orders.find(o => o.id === orderId);
-            if (!ord) return;
-            ord.daysLeft = Number(ord.daysLeft || 30) + 30;
-            ord.status = 'Active';
-            saveState();
-            showToast(`Extended ${ord.hostname || ord.planName} by +30 days!`, 'success');
-            renderDashboard();
-        }
-
-        function renderDashboard() {
-            const loggedIn = Boolean(state.currentUser);
-            document.getElementById('dashboard-guest-card')?.classList.toggle('hidden', loggedIn);
-            document.getElementById('dashboard-content')?.classList.toggle('hidden', !loggedIn);
-            document.getElementById('dashboard-subtitle').textContent = loggedIn
-                ? `Signed in as ${state.currentUser.email}`
-                : 'Sign in to view your active instances, expiry timers, and support tickets.';
-
-            if (!loggedIn) return;
-
-            const orders = isAdmin() ? state.orders : state.orders.filter(o => o.userId === state.currentUser.id);
-            const ordersBox = document.getElementById('user-orders-list');
-            ordersBox.innerHTML = orders.length ? orders.map(o => `
-                <div class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="font-display font-bold text-base text-white">${esc(o.hostname)} <span class="text-xs font-normal text-slate-400">(${esc(o.planName)})</span></div>
-                            <div class="text-xs accent-text">${esc(o.locationName)}</div>
-                        </div>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${esc(o.status)}</span>
-                    </div>
-                    <div class="text-xs text-slate-300">${esc(o.specs)}</div>
-                    ${o.vpsNote ? `<div class="rounded-xl bg-surface-950 border border-white/10 p-3 text-xs text-amber-200"><span class="font-bold">Admin Note:</span> ${esc(o.vpsNote)}</div>` : ''}
-                    <div class="flex items-center justify-between pt-2 border-t border-white/[0.07] text-xs">
-                        <span class="font-mono text-slate-400">${esc(o.priceText)} • ${Number(o.daysLeft || 30)}d left</span>
-                        <button onclick="renewOrderDays('${esc(o.id)}')" class="px-3 py-1.5 rounded-lg accent-btn text-[11px] font-extrabold">Renew +30d</button>
-                    </div>
-                </div>
-            `).join('') : `<div class="col-span-full nova-card-flat rounded-2xl p-6 text-xs text-slate-400">No servers ordered yet.</div>`;
-
-            const tickets = isAdmin() ? state.tickets : state.tickets.filter(t => t.userId === state.currentUser.id);
-            const ticketsBox = document.getElementById('user-tickets-list');
-            ticketsBox.innerHTML = tickets.length ? tickets.map(t => `
-                <div class="nova-card-flat rounded-2xl p-4 border border-white/10 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-sm text-white">${esc(t.subject)} <span class="text-xs font-normal text-slate-400">(${esc(t.priority)})</span></span>
-                        <span class="text-xs font-mono ${t.status === 'Resolved' ? 'text-emerald-400' : 'text-amber-300'}">${esc(t.status)}</span>
-                    </div>
-                    <p class="text-xs text-slate-300">${esc(t.message)}</p>
-                    ${t.reply ? `<div class="rounded-xl bg-surface-950 border border-white/10 p-2.5 text-xs text-cyan-300"><span class="font-bold">Staff Reply:</span> ${esc(t.reply)}</div>` : ''}
-                </div>
-            `).join('') : `<div class="nova-card-flat rounded-2xl p-5 text-xs text-slate-400">No support tickets yet.</div>`;
-        }
-
-        // ==================== ADMIN PANEL ====================
-        function switchAdminTab(tab) {
-            if (!isAdmin()) return;
-            document.querySelectorAll('.adm-tab-btn').forEach(btn => {
-                const active = btn.getAttribute('data-admtab') === tab;
-                btn.className = `adm-tab-btn px-4 py-2 rounded-xl text-xs shrink-0 ${active ? 'font-bold accent-btn' : 'font-semibold bg-surface-850 text-slate-300'}`;
-            });
-            document.querySelectorAll('.adm-tab-pane').forEach(pane => {
-                pane.classList.toggle('hidden', pane.id !== `adm-tab-${tab}`);
-            });
-            renderAdmin();
-        }
-
-        function saveSpecialOffer(event) {
-            event.preventDefault();
-            if (!isAdmin()) return;
-            state.specialOffer.title = document.getElementById('adm-special-title').value.trim();
-            state.specialOffer.desc = document.getElementById('adm-special-desc').value.trim();
-            saveState();
-            renderSpecialOffer();
-            showToast("Today's Special updated!", 'success');
-        }
-
-        function addAdminPlan(event) {
-            event.preventDefault();
-            if (!isAdmin()) return;
-            const locId = document.getElementById('adm-plan-loc').value;
-            state.customPlans.push({
-                id: 'cpln-' + Date.now(),
-                locId,
-                name: document.getElementById('adm-plan-name').value.trim(),
-                ram: document.getElementById('adm-plan-ram').value.trim(),
-                cpu: document.getElementById('adm-plan-cpu').value.trim(),
-                storage: document.getElementById('adm-plan-storage').value.trim(),
-                net: document.getElementById('adm-plan-net').value.trim(),
-                price: Number(document.getElementById('adm-plan-price').value),
-                unit: document.getElementById('adm-plan-unit').value
-            });
-            saveState();
-            event.target.reset();
-            showToast('Plan added to catalog!', 'success');
-            renderAll();
-        }
-
-        function removePlan(planId) {
-            if (!isAdmin()) return;
-            state.customPlans = state.customPlans.filter(p => p.id !== planId);
-            if (!state.deletedPlanIds.includes(planId)) state.deletedPlanIds.push(planId);
-            saveState();
-            showToast('Plan removed.', 'info');
-            renderAll();
-        }
-
-        function saveOrderNote(orderId) {
-            if (!isAdmin()) return;
-            const ord = state.orders.find(o => o.id === orderId);
-            const inp = document.getElementById(`adm-note-${orderId}`);
-            if (ord && inp) {
-                ord.vpsNote = inp.value.trim();
-                saveState();
-                showToast('VPS note saved!', 'success');
-                renderAll();
-            }
-        }
-
-        function resolveAdminTicket(ticketId) {
-            if (!isAdmin()) return;
-            const tkt = state.tickets.find(t => t.id === ticketId);
-            const inp = document.getElementById(`adm-tkt-reply-${ticketId}`);
-            if (tkt) {
-                if (inp && inp.value.trim()) tkt.reply = inp.value.trim();
-                tkt.status = 'Resolved';
-                saveState();
-                showToast('Ticket resolved!', 'success');
-                renderAll();
-            }
-        }
-
-        function saveOAuthSettings(event) {
-            event.preventDefault();
-            if (!isAdmin()) return;
-            state.oauth = {
-                discord: {
-                    enabled: document.getElementById('adm-oauth-discord-enabled').checked,
-                    clientId: document.getElementById('adm-oauth-discord-id').value.trim(),
-                    redirectUri: document.getElementById('adm-oauth-discord-redirect').value.trim()
-                },
-                google: {
-                    enabled: document.getElementById('adm-oauth-google-enabled').checked,
-                    clientId: document.getElementById('adm-oauth-google-id').value.trim(),
-                    redirectUri: document.getElementById('adm-oauth-google-redirect').value.trim()
-                }
-            };
-            saveState();
-            syncAuthUi();
-            showToast('Discord & Google OAuth settings saved!', 'success');
-        }
-
-        function savePromoSettings(event) {
-            event.preventDefault();
-            if (!isAdmin()) return;
-            state.promo = {
-                code: (document.getElementById('adm-promo-code').value.trim() || 'NOVA10').toUpperCase(),
-                discountPercent: Math.min(80, Math.max(0, Number(document.getElementById('adm-promo-discount').value || 0)))
-            };
-            saveState();
-            updateCalculator();
-            showToast('Promo code & estimator discount saved!', 'success');
-        }
-
-        function randomizeNodePings() {
-            if (!isAdmin()) return;
-            LOCATIONS.forEach(loc => {
-                const base = loc.id.startsWith('india') ? 18 : loc.id.startsWith('germany') ? 105 : 155;
-                const jitter = Math.floor(Math.random() * 28);
-                state.nodeOverrides[loc.id] = {
-                    ...(state.nodeOverrides[loc.id] || {}),
-                    pingMs: base + jitter,
-                    status: state.nodeOverrides[loc.id]?.status || 'ONLINE'
-                };
-            });
-            saveState();
-            updateCalculator();
-            renderAdmin();
-            showToast('Refreshed live latency readings across all regions.', 'success');
-        }
-
-        function updateNodeOverride(locId) {
-            if (!isAdmin()) return;
-            const status = document.getElementById(`adm-node-status-${locId}`)?.value || 'ONLINE';
-            const pingMs = Number(document.getElementById(`adm-node-ping-${locId}`)?.value || 35);
-            state.nodeOverrides[locId] = { status, pingMs };
-            saveState();
-            updateCalculator();
-            showToast(`Updated ${locId} node telemetry.`, 'success');
-        }
-
-        function saveAiSettings(event) {
-            event.preventDefault();
-            if (!isAdmin()) return;
-            state.ai = {
-                apiKey: document.getElementById('adm-ai-key').value.trim(),
-                model: document.getElementById('adm-ai-model').value
-            };
-            saveState();
-            syncAiModelBadge();
-            showToast('Nova AI settings saved!', 'success');
-        }
-
-        function autoSelectAiModel() {
-            const sel = document.getElementById('adm-ai-model');
-            if (sel) sel.value = 'gemini-2.5-flash';
-            state.ai.model = 'gemini-2.5-flash';
-            saveState();
-            syncAiModelBadge();
-            showToast('Selected gemini-2.5-flash.', 'info');
-        }
-
-        function syncAiModelBadge() {
-            const badge = document.getElementById('ai-model-status');
-            if (badge) badge.textContent = `Model: ${state.ai?.model || 'gemini-2.5-flash'}`;
-        }
-
-        function exportAdminBackup() {
-            if (!isAdmin()) return;
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `nova-cloud-state-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('JSON backup exported.', 'success');
-        }
-
-        function importAdminBackup(event) {
-            if (!isAdmin()) return;
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(reader.result);
-                    state = { ...structuredClone(DEFAULT_STATE), ...parsed, currentUser: state.currentUser };
-                    saveState();
-                    applyBranding();
-                    syncAuthUi();
-                    renderAll();
-                    showToast('Backup imported!', 'success');
-                } catch (e) {
-                    showToast('Invalid JSON file.', 'error');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function renderAdmin() {
-            const ok = isAdmin();
-            document.getElementById('admin-locked-card')?.classList.toggle('hidden', ok);
-            document.getElementById('admin-panel-body')?.classList.toggle('hidden', !ok);
-            if (!ok) return;
-
-            const allPlansCount = LOCATIONS.reduce((sum, l) => sum + getLocationPlans(l.id).length, 0);
-            document.getElementById('adm-stat-plans').textContent = allPlansCount;
-            document.getElementById('adm-stat-orders').textContent = state.orders.length;
-            document.getElementById('adm-stat-tickets').textContent = state.tickets.filter(t => t.status !== 'Resolved').length;
-            document.getElementById('adm-stat-reviews').textContent = state.reviews.length;
-
-            document.getElementById('adm-special-title').value = state.specialOffer?.title || '';
-            document.getElementById('adm-special-desc').value = state.specialOffer?.desc || '';
-
-            const locSel = document.getElementById('adm-plan-loc');
-            if (locSel) {
-                locSel.innerHTML = LOCATIONS.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
-            }
-
-            const plansList = document.getElementById('adm-plans-list');
-            if (plansList) {
-                const rows = [];
-                LOCATIONS.forEach(l => {
-                    getLocationPlans(l.id).forEach(p => {
-                        rows.push(`
-                            <div class="nova-card-flat rounded-xl p-3.5 border border-white/10 flex items-center justify-between gap-3 text-xs">
-                                <div>
-                                    <span class="font-bold text-white">${esc(p.name)}</span>
-                                    <span class="text-slate-400"> • ${esc(l.name)} • ${esc(p.ram)} • ${esc(p.cpu)}</span>
-                                    <span class="font-mono font-bold accent-text ml-1">${esc(l.currency)}${esc(p.price)}${esc(p.unit)}</span>
-                                </div>
-                                <button onclick="removePlan('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold">Delete</button>
-                            </div>
-                        `);
-                    });
-                });
-                plansList.innerHTML = rows.join('');
-            }
-
-            const ordList = document.getElementById('adm-orders-list');
-            if (ordList) {
-                ordList.innerHTML = state.orders.length ? state.orders.map(o => `
-                    <div class="nova-card-flat rounded-2xl p-4 border border-white/10 space-y-2.5 text-xs">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="font-bold text-white">${esc(o.hostname)} (${esc(o.planName)}) <span class="font-normal text-slate-400">• ${esc(o.userEmail)}</span></div>
-                            <span class="font-mono accent-text">${esc(o.priceText)} • ${esc(o.status)}</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <input type="text" id="adm-note-${esc(o.id)}" value="${esc(o.vpsNote || '')}" placeholder="Add IPv4 / SSH / provisioning note..." class="flex-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <button onclick="saveOrderNote('${esc(o.id)}')" class="px-4 py-2 rounded-xl accent-btn font-extrabold">Save Note</button>
-                        </div>
-                    </div>
-                `).join('') : `<div class="nova-card-flat rounded-2xl p-5 text-xs text-slate-400">No orders yet.</div>`;
-            }
-
-            const tktList = document.getElementById('adm-tickets-list');
-            if (tktList) {
-                tktList.innerHTML = state.tickets.length ? state.tickets.map(t => `
-                    <div class="nova-card-flat rounded-2xl p-4 border border-white/10 space-y-2.5 text-xs">
-                        <div class="flex items-center justify-between">
-                            <div class="font-bold text-white">${esc(t.subject)} <span class="font-normal text-slate-400">(${esc(t.userEmail)})</span></div>
-                            <span class="font-mono ${t.status === 'Resolved' ? 'text-emerald-400' : 'text-amber-300'}">${esc(t.status)}</span>
-                        </div>
-                        <p class="text-slate-300">${esc(t.message)}</p>
-                        <div class="flex gap-2">
-                            <input type="text" id="adm-tkt-reply-${esc(t.id)}" value="${esc(t.reply || '')}" placeholder="Write support reply..." class="flex-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                            <button onclick="resolveAdminTicket('${esc(t.id)}')" class="px-4 py-2 rounded-xl accent-btn font-extrabold">Reply &amp; Resolve</button>
-                        </div>
-                    </div>
-                `).join('') : `<div class="nova-card-flat rounded-2xl p-5 text-xs text-slate-400">No support tickets yet.</div>`;
-            }
-
-            document.getElementById('adm-oauth-discord-enabled').checked = Boolean(state.oauth?.discord?.enabled);
-            document.getElementById('adm-oauth-discord-id').value = state.oauth?.discord?.clientId || '';
-            document.getElementById('adm-oauth-discord-redirect').value = state.oauth?.discord?.redirectUri || '';
-            document.getElementById('adm-oauth-google-enabled').checked = Boolean(state.oauth?.google?.enabled);
-            document.getElementById('adm-oauth-google-id').value = state.oauth?.google?.clientId || '';
-            document.getElementById('adm-oauth-google-redirect').value = state.oauth?.google?.redirectUri || '';
-
-            const promoCodeEl = document.getElementById('adm-promo-code');
-            const promoDiscEl = document.getElementById('adm-promo-discount');
-            if (promoCodeEl) promoCodeEl.value = state.promo?.code || 'NOVA10';
-            if (promoDiscEl) promoDiscEl.value = state.promo?.discountPercent ?? 10;
-
-            const nodesList = document.getElementById('adm-nodes-list');
-            if (nodesList) {
-                nodesList.innerHTML = LOCATIONS.map(l => {
-                    const ov = state.nodeOverrides?.[l.id] || {};
-                    const st = ov.status || 'ONLINE';
-                    const ms = ov.pingMs || (l.id.startsWith('india') ? 24 : 120);
-                    return `
-                        <div class="nova-card-flat rounded-xl p-3.5 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span class="font-bold text-white">${esc(l.name)}</span>
-                            <div class="flex items-center gap-2">
-                                <select id="adm-node-status-${esc(l.id)}" class="px-2.5 py-1.5 rounded-lg bg-surface-950 border border-white/10 text-xs text-white">
-                                    <option value="ONLINE" ${st === 'ONLINE' ? 'selected' : ''}>ONLINE</option>
-                                    <option value="MAINTENANCE" ${st === 'MAINTENANCE' ? 'selected' : ''}>MAINTENANCE</option>
-                                </select>
-                                <input type="number" id="adm-node-ping-${esc(l.id)}" value="${esc(ms)}" class="w-20 px-2.5 py-1.5 rounded-lg bg-surface-950 border border-white/10 text-xs text-white font-mono">
-                                <button type="button" onclick="updateNodeOverride('${esc(l.id)}')" class="px-3 py-1.5 rounded-lg accent-btn font-extrabold text-[11px]">Update</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            document.getElementById('adm-ai-key').value = state.ai?.apiKey || '';
-            document.getElementById('adm-ai-model').value = state.ai?.model || 'gemini-2.5-flash';
-        }
-
-        // ==================== REVIEWS & NOVA AI ====================
-        function renderSpecialOffer() {
-            document.getElementById('special-offer-title').textContent = state.specialOffer?.title || DEFAULT_STATE.specialOffer.title;
-            document.getElementById('special-offer-desc').textContent = state.specialOffer?.desc || DEFAULT_STATE.specialOffer.desc;
-            const locId = state.specialOffer?.locId || 'india-ryzen';
-            document.getElementById('special-offer-btn').onclick = () => selectLocationAndScroll(locId);
-        }
-
-        function submitReview(event) {
-            event.preventDefault();
-            const name = document.getElementById('rev-name').value.trim();
-            const rating = Number(document.getElementById('rev-rating').value || 5);
-            const comment = document.getElementById('rev-comment').value.trim();
-            state.reviews.unshift({ id: 'rev-' + Date.now(), name, rating, comment, date: new Date().toLocaleDateString() });
-            saveState();
-            event.target.reset();
-            showToast('Review posted!', 'success');
+            const nameInput = document.getElementById('rev-name');
+            const roleInput = document.getElementById('rev-role');
+            const textInput = document.getElementById('rev-text');
+            const name = (nameInput?.value || '').trim();
+            const role = (roleInput?.value || '').trim() || 'Verified Client';
+            const text = (textInput?.value || '').trim();
+            if (!name || !text) return;
+            state.reviews.unshift({ name, role, rating: '★★★★★', text });
+            if (nameInput) nameInput.value = '';
+            if (roleInput) roleInput.value = '';
+            if (textInput) textInput.value = '';
             renderReviews();
+            showToast('Review added');
         }
 
         function renderReviews() {
-            const track = document.getElementById('review-marquee-track');
+            const track = document.getElementById('reviews-track');
             if (!track) return;
-            if (!state.reviews.length) {
-                track.innerHTML = `<div class="nova-card-flat rounded-2xl px-6 py-4 text-xs text-slate-400">No reviews submitted yet. Add the first review below!</div>`;
-                return;
-            }
-            const items = [...state.reviews, ...state.reviews];
-            track.innerHTML = items.map(r => `
-                <div class="nova-card-flat rounded-2xl p-4 w-72 shrink-0 border border-white/10 space-y-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-white">${esc(r.name)}</span>
-                        <span class="text-amber-300">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+            const doubled = [...state.reviews, ...state.reviews];
+            track.innerHTML = doubled.map(r => `
+                <div class="nova-card rounded-2xl p-4 w-72 shrink-0 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-white">${esc(r.name)}</span>
+                            <span class="text-amber-300 font-mono">${esc(r.rating || '★★★★★')}</span>
+                        </div>
+                        <div class="text-[11px] accent-text font-mono">${esc(r.role || 'Verified Client')}</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">"${esc(r.text)}"</p>
                     </div>
-                    <p class="text-xs text-slate-300 line-clamp-3">${esc(r.comment)}</p>
-                    <div class="text-[10px] font-mono text-slate-500">${esc(r.date)}</div>
                 </div>
             `).join('');
         }
 
-        function toggleAiDrawer() {
-            document.getElementById('ai-drawer')?.classList.toggle('hidden');
+        function renewOrder(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.daysLeft = (ord.daysLeft || 30) + 30;
+            ord.status = 'Active';
+            renderDashboard();
+            showToast(`Extended ${ord.id} by +30 days`);
         }
 
-        async function sendAiMessage(event) {
+        function toggleOrderStatus(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = ord.status === 'Active' ? 'Provisioning' : 'Active';
+            renderDashboard();
+            showToast(`${ord.id} status set to ${ord.status}`);
+        }
+
+        function openTicketModal(defaultSubject = 'Support Request') {
+            const modal = document.getElementById('ticket-modal');
+            const subj = document.getElementById('ticket-subject');
+            if (subj) subj.value = defaultSubject;
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeTicketModal() {
+            const modal = document.getElementById('ticket-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleTicketSubmit(event) {
             event.preventDefault();
-            const inp = document.getElementById('ai-input');
-            const box = document.getElementById('ai-messages');
-            const prompt = inp.value.trim();
-            if (!prompt) return;
-            inp.value = '';
+            const subject = (document.getElementById('ticket-subject')?.value || '').trim();
+            const message = (document.getElementById('ticket-message')?.value || '').trim();
+            if (!subject || !message) return;
+            state.tickets.unshift({
+                id: 'TCK-' + Math.floor(100 + Math.random() * 900),
+                subject,
+                message,
+                status: 'Open'
+            });
+            const msgEl = document.getElementById('ticket-message');
+            if (msgEl) msgEl.value = '';
+            closeTicketModal();
+            renderDashboard();
+            showToast('Support ticket created');
+        }
 
-            box.innerHTML += `<div class="rounded-xl bg-white/10 border border-white/10 p-2.5 text-white ml-6">${esc(prompt)}</div>`;
-            box.scrollTop = box.scrollHeight;
+        function renderDashboard() {
+            const statusMsg = document.getElementById('dashboard-status-msg');
+            const list = document.getElementById('dashboard-orders-list');
+            const ticketsBox = document.getElementById('dashboard-tickets-list');
+            if (statusMsg) {
+                statusMsg.textContent = state.currentUser
+                    ? `Signed in as ${state.currentUser.email} • ${state.orders.length} order(s) • ${state.tickets.length} ticket(s)`
+                    : 'Guest preview mode — sign in to link orders to your account.';
+            }
+            if (list) {
+                list.innerHTML = state.orders.map(o => `
+                    <div class="nova-card rounded-xl p-4 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-mono text-xs accent-text">${esc(o.id)} • ${esc(o.daysLeft || 30)}d left</div>
+                            <div class="font-bold text-sm text-white">${esc(o.planName)}</div>
+                            <div class="text-xs text-slate-400">${esc(o.regionName)}</div>
+                        </div>
+                        <div class="text-right space-y-1.5">
+                        <div class="font-mono text-sm font-bold text-white">${esc(o.priceText)}</div>
+                        <div class="flex items-center justify-end gap-1.5">
+                            <button type="button" onclick="toggleOrderStatus('${o.id}')" class="px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[10px] font-mono text-cyan-300 transition">
+                                ${esc(o.status)}
+                            </button>
+                            <button type="button" onclick="renewOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-bold accent-text transition">
+                                Renew +30d
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            if (ticketsBox) {
+                ticketsBox.innerHTML = state.tickets.map(t => `
+                    <div class="nova-card-flat rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs">
+                        <div>
+                            <span class="font-mono text-cyan-400 mr-2">${esc(t.id)}</span>
+                            <span class="font-bold text-white">${esc(t.subject)}</span>
+                            <p class="text-slate-400 mt-0.5">${esc(t.message)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 accent-text font-mono">${esc(t.status)}</span>
+                    </div>
+                `).join('');
+            }
+        }
 
-            let reply = '';
-            const apiKey = (state.ai?.apiKey || '').trim();
-            const model = state.ai?.model || 'gemini-2.5-flash';
+        function openAuthModal(mode) {
+            const modal = document.getElementById('auth-modal');
+            const title = document.getElementById('auth-modal-title');
+            if (title) title.textContent = mode === 'register' ? 'Create Nova Cloud Account' : 'Sign In to Nova Cloud';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
 
-            if (apiKey) {
-                try {
-                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: `You are Nova Cloud's cloud hosting assistant. Answer concisely and helpfully: ${prompt}` }] }]
-                        })
-                    });
-                    const data = await res.json();
-                    reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
-                } catch (e) {
-                    reply = 'Could not reach Gemini API; Nova Cloud offers NVMe VPS in India (Noida, Mumbai, Delhi), Frankfurt, Taipei, and USA GPU nodes.';
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            try {
+                const email = (document.getElementById('auth-email')?.value || '').trim().toLowerCase();
+                const password = (document.getElementById('auth-password')?.value || '').trim();
+                if (!email || !password) return;
+
+                const isAdmin = ADMIN_CREDENTIALS.some(
+                    cred => cred.email.toLowerCase() === email && cred.password === password
+                );
+                state.currentUser = { email, isAdmin };
+
+                document.getElementById('auth-buttons')?.classList.add('hidden');
+                const pill = document.getElementById('user-pill');
+                const pillName = document.getElementById('user-pill-name');
+                if (pill) {
+                    pill.classList.remove('hidden');
+                    pill.classList.add('flex');
                 }
-            } else {
-                const q = prompt.toLowerCase();
-                if (q.includes('gpu') || q.includes('usa')) {
-                    reply = 'Our USA NVIDIA GPU Cluster offers hourly GPU nodes (RTX 4090 & A100) with NVMe Gen4 storage.';
-                } else if (q.includes('india') || q.includes('ryzen') || q.includes('noida') || q.includes('mumbai')) {
-                    reply = 'Our India regions include Noida (Ryzen 9 9950X with OVH DDoS protection starting ₹699/mo), Mumbai, and Delhi NCR.';
+                if (pillName) pillName.textContent = isAdmin ? `${email} (Admin)` : email;
+
+                document.getElementById('nav-admin')?.classList.toggle('hidden', !isAdmin);
+                document.getElementById('admin-locked-box')?.classList.toggle('hidden', isAdmin);
+                document.getElementById('admin-controls-box')?.classList.toggle('hidden', !isAdmin);
+
+                if (!isAdmin) {
+                    switchView('home');
+                }
+
+                const passEl = document.getElementById('auth-password');
+                if (passEl) passEl.value = '';
+                closeAuthModal();
+                renderDashboard();
+                showToast(isAdmin ? `Admin access unlocked for ${email}` : `Signed in as ${email}`);
+            } catch (err) {
+                showToast('Unable to sign in right now');
+            }
+        }
+
+        function logoutUser() {
+            state.currentUser = null;
+            document.getElementById('auth-buttons')?.classList.remove('hidden');
+            const pill = document.getElementById('user-pill');
+            if (pill) {
+                pill.classList.add('hidden');
+                pill.classList.remove('flex');
+            }
+            document.getElementById('nav-admin')?.classList.add('hidden');
+            document.getElementById('admin-locked-box')?.classList.remove('hidden');
+            document.getElementById('admin-controls-box')?.classList.add('hidden');
+            switchView('home');
+            renderDashboard();
+            showToast('Signed out');
+        }
+
+        function applyAdminCustomization(notify = false) {
+            const logoUrl = (document.getElementById('adm-logo-url')?.value ?? state.branding.logoUrl).trim();
+            const discordUrl = (document.getElementById('adm-discord-url')?.value ?? state.branding.discordUrl).trim();
+            const bgUrl = (document.getElementById('adm-bg-url')?.value ?? state.branding.bgUrl).trim();
+            const accent = (document.getElementById('adm-accent-color')?.value ?? state.branding.accent).trim();
+            const specialTitle = (document.getElementById('adm-special-title')?.value ?? state.branding.specialTitle).trim();
+            const announcementText = (document.getElementById('adm-announcement-text')?.value ?? state.branding.announcementText).trim();
+            const promoDiscount = parseInt(document.getElementById('adm-promo-discount')?.value ?? state.branding.promoDiscount, 10);
+            const blur = parseInt(document.getElementById('adm-bg-blur')?.value ?? state.branding.blur, 10);
+            const showthrough = parseInt(document.getElementById('adm-bg-showthrough')?.value ?? state.branding.showthrough, 10);
+
+            state.branding = {
+                logoUrl,
+                discordUrl: discordUrl || 'https://discord.com',
+                bgUrl,
+                accent: accent || '#10b981',
+                specialTitle: specialTitle || state.branding.specialTitle,
+                announcementText,
+                promoDiscount: isNaN(promoDiscount) ? 0 : promoDiscount,
+                blur: isNaN(blur) ? 2 : blur,
+                showthrough: isNaN(showthrough) ? 14 : showthrough
+            };
+
+            document.documentElement.style.setProperty('--nova-accent', state.branding.accent);
+            document.documentElement.style.setProperty('--nova-bg-blur', `${state.branding.blur}px`);
+            document.documentElement.style.setProperty('--nova-bg-showthrough', `${state.branding.showthrough}%`);
+
+            const specialBannerEl = document.getElementById('special-offer-title');
+            const specialDescEl = document.getElementById('special-offer-desc');
+            if (specialBannerEl) specialBannerEl.textContent = state.branding.specialTitle;
+            if (specialDescEl) {
+                specialDescEl.textContent = state.branding.announcementText || 'DDR5 RAM, high-speed NVMe SSD, Dedicated IPv4 & rapid deployment.';
+            }
+
+            const discordLink = document.getElementById('header-discord-link');
+            if (discordLink) discordLink.href = state.branding.discordUrl;
+
+            const bgLayer = document.getElementById('custom-bg-layer');
+            if (bgLayer) {
+                if (state.branding.bgUrl) {
+                    bgLayer.style.backgroundImage = `url("${state.branding.bgUrl.replace(/"/g, '%22')}")`;
+                    bgLayer.style.opacity = '0.45';
                 } else {
-                    reply = 'Select a location on the storefront to view plans, use the Cost Estimator, or sign in to order and open a support ticket.';
+                    bgLayer.style.backgroundImage = 'none';
+                    bgLayer.style.opacity = '0';
                 }
             }
 
-            box.innerHTML += `<div class="rounded-xl bg-surface-850 border border-white/[0.06] p-2.5 text-slate-200 mr-6 leading-relaxed">${esc(reply)}</div>`;
+            const logoBox = document.getElementById('brand-logo-box');
+            if (logoBox) {
+                if (state.branding.logoUrl) {
+                    const safeUrl = esc(state.branding.logoUrl);
+                    logoBox.innerHTML = `<img src="${safeUrl}" alt="Nova Cloud Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-server text-sm\\'></i>';" />`;
+                } else {
+                    logoBox.innerHTML = `<i class="fa-solid fa-server text-sm"></i>`;
+                }
+            }
+
+            if (notify) showToast('Admin settings saved & applied');
+        }
+
+        function addCustomPlanFromAdmin() {
+            const name = (document.getElementById('adm-new-plan-name')?.value || '').trim();
+            const ram = (document.getElementById('adm-new-plan-ram')?.value || '').trim() || '16 GB DDR5';
+            const cpu = (document.getElementById('adm-new-plan-cpu')?.value || '').trim() || '6 vCore Compute';
+            const price = parseFloat(document.getElementById('adm-new-plan-price')?.value || '0');
+            if (!name || isNaN(price) || price <= 0) {
+                showToast('Enter a valid plan name and price');
+                return;
+            }
+            const loc = LOCATIONS.find(l => l.id === state.selectedLocationId) || LOCATIONS[0];
+            loc.plans.push({
+                id: 'custom-' + Date.now(),
+                name,
+                ram,
+                cpu,
+                storage: '160 GB NVMe',
+                net: `${loc.uplink} • ${loc.shield}`,
+                price,
+                unit: loc.plans[0]?.unit || '/mo',
+                photo: loc.photo
+            });
+            document.getElementById('adm-new-plan-name').value = '';
+            document.getElementById('adm-new-plan-ram').value = '';
+            document.getElementById('adm-new-plan-cpu').value = '';
+            document.getElementById('adm-new-plan-price').value = '';
+            renderLocationCards();
+            renderPlansGrid();
+            populateCalculatorPlans();
+            showToast(`Added ${name} to ${loc.city}`);
+        }
+
+        function presetServerPhoto() {
+            const bgInput = document.getElementById('adm-bg-url');
+            if (bgInput) {
+                bgInput.value = 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=80';
+            }
+            applyAdminCustomization(true);
+        }
+
+        function resetAdminCustomization() {
+            state.branding = {
+                logoUrl: '',
+                discordUrl: 'https://discord.com',
+                bgUrl: '',
+                accent: '#10b981',
+                specialTitle: '🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo',
+                announcementText: '',
+                promoDiscount: 0,
+                blur: 2,
+                showthrough: 14
+            };
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            setVal('adm-logo-url', state.branding.logoUrl);
+            setVal('adm-discord-url', state.branding.discordUrl);
+            setVal('adm-bg-url', state.branding.bgUrl);
+            setVal('adm-accent-color', state.branding.accent);
+            setVal('adm-special-title', state.branding.specialTitle);
+            setVal('adm-announcement-text', state.branding.announcementText);
+            setVal('adm-promo-discount', state.branding.promoDiscount);
+            setVal('adm-bg-blur', state.branding.blur);
+            setVal('adm-bg-showthrough', state.branding.showthrough);
+            applyAdminCustomization(true);
+        }
+
+        function toggleAiDrawer() {
+            const drawer = document.getElementById('ai-drawer');
+            if (!drawer) return;
+            drawer.classList.toggle('hidden');
+        }
+
+        function buildAiReply(prompt) {
+            const q = prompt.toLowerCase();
+            if (q.includes('gpu') || q.includes('usa')) {
+                return 'Our Ashburn USA GPU nodes run dedicated GPUs starting from $1.45/hr with 10 Gbps uplinks and NVMe scratch storage.';
+            }
+            if (q.includes('eu') || q.includes('frankfurt') || q.includes('germany')) {
+                return 'Germany Frankfurt Core nodes offer 10 Gbps uplinks, NVMe RAID, and EU DDoS Guard starting at €7.99/mo.';
+            }
+            if (q.includes('renew') || q.includes('order')) {
+                return 'Open My Panel from the top navigation bar to view your orders, toggle status, or click Renew +30d to extend expiry.';
+            }
+            return 'India Ryzen 9 9950X nodes in Noida start at ₹699/mo with DDR5 RAM, NVMe SSD, and OVH DDoS protection. You can also estimate multi-month totals in the Estimator section.';
+        }
+
+        function sendAiPrompt(text) {
+            const box = document.getElementById('ai-messages');
+            if (!box || !text.trim()) return;
+            const userMsg = document.createElement('div');
+            userMsg.className = 'bg-white/10 rounded-xl p-2.5 text-white ml-6';
+            userMsg.textContent = text;
+            box.appendChild(userMsg);
+
+            const botMsg = document.createElement('div');
+            botMsg.className = 'bg-surface-950/90 border border-white/[0.06] rounded-xl p-2.5 text-slate-300 mr-4';
+            botMsg.textContent = buildAiReply(text);
+            box.appendChild(botMsg);
             box.scrollTop = box.scrollHeight;
         }
 
-        function renderAll() {
-            renderSpecialOffer();
-            renderLocationCards();
-            renderPlansGrid();
-            updateCalculator();
-            renderReviews();
-            renderDashboard();
-            renderAdmin();
-            syncAiModelBadge();
+        function handleAiFormSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('ai-input');
+            const val = (input?.value || '').trim();
+            if (!val) return;
+            if (input) input.value = '';
+            sendAiPrompt(val);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            runOpeningLoader();
-            syncThemeIcon();
-            applyBranding();
-            syncAuthUi();
-            setPreviewNode('noida');
+            const yr = document.getElementById('footer-year');
+            if (yr) yr.textContent = new Date().getFullYear();
+
+            renderLocationCards();
+            renderPlansGrid();
             populateCalculatorRegions();
-            renderAll();
+            renderReviews();
+            renderDashboard();
+            applyAdminCustomization(false);
         });
     </script>
 </body>
