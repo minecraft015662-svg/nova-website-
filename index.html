@@ -279,12 +279,6 @@
                 </nav>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <!-- Quick Theme Color Picker -->
-                    <label title="Change Website Accent Color" class="relative w-9 h-9 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center cursor-pointer shrink-0 overflow-hidden">
-                        <i class="fa-solid fa-palette text-xs accent-text"></i>
-                        <input type="color" id="quick-color-picker" value="#10b981" oninput="setThemeColor(this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
-                    </label>
-
                     <!-- Dark / Bright Theme Toggle -->
                     <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Dark / Bright Theme" class="w-9 h-9 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center text-amber-300 transition shrink-0">
                         <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
@@ -796,7 +790,7 @@
                         <div id="adm-section-branding" class="adm-section hidden space-y-4">
                             <div class="nova-card rounded-2xl p-5 space-y-4 max-w-2xl">
                                 <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
-                                    <i class="fa-solid fa-image text-purple-400"></i> Custom Logo, Background GIF &amp; Website Color
+                                    <i class="fa-solid fa-image text-purple-400"></i> Admin-Only Website Color, Logo &amp; Background GIF
                                 </h3>
                                 <form onsubmit="handleSaveBranding(event)" class="space-y-3">
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1499,14 +1493,12 @@
             showToast(isDark ? 'Dark Theme enabled' : 'Bright Theme enabled', 'info');
         }
 
-        // Website Color Customization
+        // Admin-Only Website Color Customization
         function setThemeColor(primaryHex, secondaryHex = null) {
             appState.branding.primaryColor = primaryHex;
             if (secondaryHex) appState.branding.secondaryColor = secondaryHex;
             document.documentElement.style.setProperty('--nova-accent', appState.branding.primaryColor);
             document.documentElement.style.setProperty('--nova-accent-2', appState.branding.secondaryColor);
-            const quickPicker = document.getElementById('quick-color-picker');
-            if (quickPicker) quickPicker.value = appState.branding.primaryColor;
             const pInput = document.getElementById('brand-primary-color');
             if (pInput) pInput.value = appState.branding.primaryColor;
             const sInput = document.getElementById('brand-secondary-color');
@@ -2380,6 +2372,10 @@
 
         function handleSaveBranding(e) {
             e.preventDefault();
+            if (!appState.currentUser || !isAdminRole(appState.currentUser.role)) {
+                showToast('Only Admins can change website colors & branding.', 'error');
+                return;
+            }
             appState.branding.primaryColor = document.getElementById('brand-primary-color').value || '#10b981';
             appState.branding.secondaryColor = document.getElementById('brand-secondary-color').value || '#06b6d4';
             appState.branding.logoUrl = document.getElementById('brand-logo-url').value.trim();
@@ -2392,6 +2388,10 @@
         }
 
         function clearBranding() {
+            if (!appState.currentUser || !isAdminRole(appState.currentUser.role)) {
+                showToast('Only Admins can reset website colors & branding.', 'error');
+                return;
+            }
             appState.branding = {
                 primaryColor: '#10b981',
                 secondaryColor: '#06b6d4',
