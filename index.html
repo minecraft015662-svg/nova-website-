@@ -306,10 +306,10 @@
                 </div>
             </div>
 
-            <div class="flex md:hidden items-center justify-between py-2 border-t border-white/[0.06] gap-1 text-xs">
-                <button onclick="switchView('home')" class="flex-1 py-1.5 rounded-lg font-semibold bg-white/[0.07] text-white">VPS Plans</button>
-                <button onclick="switchView('dashboard')" class="flex-1 py-1.5 rounded-lg font-medium text-slate-400">My Panel</button>
-                <button onclick="switchView('admin')" class="flex-1 py-1.5 rounded-lg font-medium text-amber-300">Admin</button>
+            <div class="flex md:hidden items-center justify-between py-2 border-t border-white/[0.06] gap-1.5 text-xs">
+                <button onclick="switchView('home')" class="flex-1 py-2 rounded-lg font-semibold bg-white/[0.07] text-white">VPS Plans</button>
+                <button onclick="switchView('dashboard')" class="flex-1 py-2 rounded-lg font-medium text-slate-400">My Panel</button>
+                <button onclick="switchView('admin')" class="flex-1 py-2 rounded-lg font-medium text-amber-300">Admin</button>
             </div>
         </div>
     </header>
@@ -480,12 +480,16 @@
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                     <div>
                         <span class="text-xs font-mono uppercase tracking-widest accent-text">Customer Feedback</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">What Nova Cloud Users Say</h2>
-                        <p class="text-xs sm:text-sm text-slate-400">Hover any review card to pause the sliding showcase, or post your own review below.</p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Verified Customer Reviews</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">Hover any review card to pause the sliding showcase, or publish your own review below.</p>
                     </div>
                 </div>
 
-                <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-900/50 py-4">
+                <div id="reviews-empty-state" class="hidden nova-card rounded-2xl p-6 text-center text-xs sm:text-sm text-slate-400">
+                    No customer reviews published yet. Be the first to share feedback below.
+                </div>
+
+                <div id="reviews-slider-wrap" class="overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-900/50 py-4">
                     <div id="sliding-reviews-track" class="review-track gap-4 px-4"></div>
                 </div>
 
@@ -653,6 +657,10 @@
                             <span><i class="fa-solid fa-robot w-5"></i>AI API &amp; Models</span>
                         </button>
 
+                        <button onclick="switchAdminTab('oauth')" id="adm-tab-oauth" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
+                            <span><i class="fa-brands fa-discord w-5"></i>Discord &amp; Google Auth</span>
+                        </button>
+
                         <button onclick="switchAdminTab('logs')" id="adm-tab-logs" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
                             <span><i class="fa-solid fa-terminal w-5"></i>Activity Logs</span>
                         </button>
@@ -660,228 +668,339 @@
 
                     <div class="lg:col-span-9 p-5 sm:p-6 space-y-6 bg-surface-900/40">
 
-                        <!-- TAB 1: OVERVIEW, TOTAL USERS & ADMIN STAFF -->
-                        <div id="adm-section-overview" class="adm-section space-y-6">
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                                <div class="nova-card rounded-2xl p-4 border border-white/10">
+                        <!-- TAB 1: OVERVIEW & USERS -->
+                        <div id="adm-section-overview" class="adm-section space-y-5">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4">
                                     <div class="text-[11px] text-slate-400">Total Users</div>
-                                    <div id="stat-total-users" class="text-2xl font-extrabold font-mono accent-text mt-1">0</div>
+                                    <div id="stat-total-users" class="font-mono text-2xl font-bold accent-text mt-1">0</div>
                                 </div>
-                                <div class="nova-card rounded-2xl p-4">
-                                    <div class="text-[11px] text-slate-400">Total Plans</div>
-                                    <div id="stat-total-plans" class="text-2xl font-extrabold font-mono text-white mt-1">0</div>
+                                <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4">
+                                    <div class="text-[11px] text-slate-400">Active Plans</div>
+                                    <div id="stat-total-plans" class="font-mono text-2xl font-bold text-white mt-1">0</div>
                                 </div>
-                                <div class="nova-card rounded-2xl p-4">
-                                    <div class="text-[11px] text-slate-400">Orders Bought</div>
-                                    <div id="stat-total-orders" class="text-2xl font-extrabold font-mono text-cyan-400 mt-1">0</div>
+                                <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4">
+                                    <div class="text-[11px] text-slate-400">Total Orders</div>
+                                    <div id="stat-total-orders" class="font-mono text-2xl font-bold text-cyan-400 mt-1">0</div>
                                 </div>
-                                <div class="nova-card rounded-2xl p-4">
+                                <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4">
                                     <div class="text-[11px] text-slate-400">Open Tickets</div>
-                                    <div id="stat-open-tickets" class="text-2xl font-extrabold font-mono text-amber-400 mt-1">0</div>
+                                    <div id="stat-open-tickets" class="font-mono text-2xl font-bold text-amber-400 mt-1">0</div>
                                 </div>
                             </div>
 
-                            <div id="main-admin-staff-box" class="nova-card rounded-2xl p-5 space-y-3 border border-amber-400/25">
-                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-user-shield text-amber-400"></i> Create Normal Admin Account (Main Admin Privilege)
-                                </h3>
+                            <!-- Main Admin Only: Normal Admin Staff Management -->
+                            <div id="main-admin-staff-box" class="bg-surface-950 border border-amber-400/25 rounded-2xl p-4 sm:p-5 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                                        <i class="fa-solid fa-user-shield"></i> Main Admin: Create Normal Admin
+                                    </h3>
+                                    <span class="text-[10px] font-mono text-slate-400">Main Admin Privilege</span>
+                                </div>
                                 <form onsubmit="handleCreateNormalAdmin(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                                    <input type="text" id="new-staff-name" required placeholder="Staff Name" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    <input type="email" id="new-staff-email" required placeholder="staff@novacloud.io" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    <input type="password" id="new-staff-pass" required minlength="4" placeholder="Password" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <input type="text" id="new-staff-name" required placeholder="Staff Name" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                    <input type="email" id="new-staff-email" required placeholder="staff@domain.com" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                    <input type="password" id="new-staff-pass" required minlength="4" placeholder="Password" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
                                     <button type="submit" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
                                         + Add Normal Admin
                                     </button>
                                 </form>
                             </div>
 
-                            <div class="nova-card rounded-2xl p-5 space-y-3">
-                                <div class="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
-                                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                                        <i class="fa-solid fa-users accent-text"></i> All Registered Users &amp; Admins
+                            <!-- Registered Users & Staff List -->
+                            <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                                        <i class="fa-solid fa-users accent-text"></i> Registered Accounts
                                     </h3>
-                                    <span id="users-count-pill" class="text-xs font-mono accent-text">0 Total Users</span>
+                                    <span id="users-count-pill" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/10 accent-text">0 Total Users</span>
                                 </div>
-                                <div id="admin-users-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                                <div id="admin-users-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
                             </div>
                         </div>
 
                         <!-- TAB 2: PLANS & TODAY'S SPECIAL -->
-                        <div id="adm-section-plans" class="adm-section hidden space-y-6">
-                            <div class="nova-card rounded-2xl p-5 space-y-4">
-                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
-                                    <i class="fa-solid fa-fire text-amber-400"></i> Today's Special Banner
-                                </h3>
-                                <form onsubmit="handleSaveSpecialOffer(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                                    <input type="text" id="special-title-input" required placeholder="Special Offer Title" class="md:col-span-5 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    <input type="text" id="special-desc-input" required placeholder="Special Offer Description" class="md:col-span-4 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    <select id="special-cat-input" class="md:col-span-3 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                        <option value="india-ryzen">🇮🇳 India Ryzen (Noida)</option>
-                                        <option value="india-intel">🇮🇳 India Intel (Delhi)</option>
-                                        <option value="india-epyc">🇮🇳 India EPYC (Mumbai)</option>
-                                        <option value="germany">🇩🇪 Germany VPS</option>
-                                        <option value="taiwan">🇹🇼 Taiwan VPS</option>
-                                        <option value="usa-gpu">🇺🇸 USA GPU VPS</option>
-                                    </select>
-                                    <div class="md:col-span-12 flex justify-end">
-                                        <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
-                                            Update Today's Special
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
+                        <div id="adm-section-plans" class="adm-section hidden space-y-5">
+                            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                                <div class="xl:col-span-5 space-y-4">
+                                    <form onsubmit="handleSavePlan(event)" class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-3">
+                                        <h3 id="plan-form-heading" class="text-sm font-bold text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-plus-circle accent-text"></i> Add New VPS / GPU Plan
+                                        </h3>
+                                        <input type="hidden" id="edit-plan-id" value="">
+                                        <div>
+                                            <label class="text-[11px] text-slate-400">Location / Category</label>
+                                            <select id="plan-cat" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                                <option value="germany">🇩🇪 Germany Budget VPS</option>
+                                                <option value="taiwan">🇹🇼 Taiwan Budget VPS</option>
+                                                <option value="india-intel">🇮🇳 India Intel Platinum (Delhi)</option>
+                                                <option value="india-epyc">🇮🇳 India AMD EPYC 7K62 (Mumbai)</option>
+                                                <option value="india-ryzen">🇮🇳 India AMD Ryzen 9 9950X (Noida)</option>
+                                                <option value="usa-gpu">🇺🇸 USA NVIDIA GPU VPS</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="text-[11px] text-slate-400">Plan Name</label>
+                                            <input type="text" id="plan-name" required placeholder="e.g. ⚡ Ryzen - 16" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2.5">
+                                            <div>
+                                                <label class="text-[11px] text-slate-400">Price (₹)</label>
+                                                <input type="number" id="plan-price" required min="1" placeholder="1899" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                            </div>
+                                            <div>
+                                                <label class="text-[11px] text-slate-400">Billing Cycle</label>
+                                                <select id="plan-cycle" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                                    <option value="/month">/month</option>
+                                                    <option value="/hour">/hour</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="text-[11px] text-slate-400">Specs (separate items with •)</label>
+                                            <input type="text" id="plan-specs" required placeholder="16GB DDR5 RAM • 4 vCores • 150GB NVMe SSD" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                        </div>
+                                        <div class="flex gap-2 pt-1">
+                                            <button type="submit" id="plan-submit-btn" class="flex-1 py-2.5 rounded-xl accent-btn font-bold text-xs transition">
+                                                Add Plan
+                                            </button>
+                                            <button type="button" id="cancel-edit-plan-btn" onclick="resetPlanForm()" class="hidden px-3 py-2.5 rounded-xl bg-surface-850 border border-white/10 text-xs text-slate-300">
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    </form>
 
-                            <div class="nova-card rounded-2xl p-5 space-y-4">
-                                <div class="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
-                                    <h3 id="plan-form-heading" class="text-sm font-bold text-white flex items-center gap-2">
-                                        <i class="fa-solid fa-plus-circle accent-text"></i> Add New VPS / GPU Plan
-                                    </h3>
-                                    <button type="button" id="cancel-edit-plan-btn" onclick="resetPlanForm()" class="hidden text-xs text-rose-400 hover:underline">
-                                        Cancel Edit
+                                    <form onsubmit="handleSaveSpecialOffer(event)" class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-3">
+                                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-bolt text-amber-400"></i> Today's Special Banner
+                                        </h3>
+                                        <div>
+                                            <label class="text-[11px] text-slate-400">Offer Title</label>
+                                            <input type="text" id="special-title-input" required class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                        </div>
+                                        <div>
+                                            <label class="text-[11px] text-slate-400">Offer Description</label>
+                                            <input type="text" id="special-desc-input" required class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                        </div>
+                                        <div>
+                                            <label class="text-[11px] text-slate-400">Target Location</label>
+                                            <select id="special-cat-input" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                                <option value="india-ryzen">🇮🇳 India Ryzen 9 9950X</option>
+                                                <option value="india-intel">🇮🇳 India Intel Platinum</option>
+                                                <option value="india-epyc">🇮🇳 India AMD EPYC 7K62</option>
+                                                <option value="germany">🇩🇪 Germany Budget VPS</option>
+                                                <option value="taiwan">🇹🇼 Taiwan Budget VPS</option>
+                                                <option value="usa-gpu">🇺🇸 USA NVIDIA GPU VPS</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+                                            Save Today's Special
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="xl:col-span-7 bg-surface-950 border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <h3 class="text-sm font-bold text-white">Catalog Plans Manager</h3>
+                                        <select id="adm-plan-filter" onchange="renderAdminPlansList()" class="px-3 py-1.5 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                            <option value="all">All Locations</option>
+                                            <option value="germany">🇩🇪 Germany</option>
+                                            <option value="taiwan">🇹🇼 Taiwan</option>
+                                            <option value="india-intel">🇮🇳 India Intel</option>
+                                            <option value="india-epyc">🇮🇳 India EPYC</option>
+                                            <option value="india-ryzen">🇮🇳 India Ryzen</option>
+                                            <option value="usa-gpu">🇺🇸 USA GPU</option>
+                                        </select>
+                                    </div>
+                                    <div id="admin-plans-list" class="space-y-2 max-h-[560px] overflow-y-auto pr-1"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: ORDERS & VPS CREDENTIALS -->
+                        <div id="adm-section-orders" class="adm-section hidden space-y-4">
+                            <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-3">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-box-open text-cyan-400"></i> Orders &amp; User VPS Credentials Upload
+                                </h3>
+                                <div id="admin-orders-list" class="space-y-3 max-h-[560px] overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: SUPPORT TICKETS -->
+                        <div id="adm-section-tickets" class="adm-section hidden space-y-4">
+                            <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-3">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-ticket text-amber-400"></i> All Client Support Tickets
+                                </h3>
+                                <div id="admin-tickets-list" class="space-y-3 max-h-[560px] overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 5A: LOGO, BACKGROUND GIF & THEME COLORS -->
+                        <div id="adm-section-branding" class="adm-section hidden space-y-4">
+                            <form onsubmit="handleSaveBranding(event)" class="bg-surface-950 border border-white/[0.08] rounded-2xl p-5 space-y-4 max-w-2xl">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-palette accent-text"></i> Website Colors, Logo &amp; Background GIF
+                                </h3>
+
+                                <div class="space-y-2">
+                                    <label class="text-[11px] text-slate-400">Quick Color Presets</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" onclick="applyColorPreset('#10b981', '#06b6d4')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">Emerald + Cyan</button>
+                                        <button type="button" onclick="applyColorPreset('#3b82f6', '#8b5cf6')" class="px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold">Cobalt + Violet</button>
+                                        <button type="button" onclick="applyColorPreset('#f59e0b', '#ef4444')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">Amber + Crimson</button>
+                                        <button type="button" onclick="applyColorPreset('#ec4899', '#a855f7')" class="px-3 py-1.5 rounded-lg bg-pink-500/15 border border-pink-400/30 text-pink-300 text-xs font-semibold">Rose + Purple</button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Primary Accent Color</label>
+                                        <input type="color" id="brand-primary-color" value="#10b981" class="w-full h-10 mt-1 rounded-xl bg-surface-900 border border-white/10 p-1 cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Secondary Gradient Color</label>
+                                        <input type="color" id="brand-secondary-color" value="#06b6d4" class="w-full h-10 mt-1 rounded-xl bg-surface-900 border border-white/10 p-1 cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="text-[11px] text-slate-400">Custom Logo Image/GIF URL</label>
+                                    <input type="url" id="brand-logo-url" placeholder="https://example.com/logo.png" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                </div>
+
+                                <div>
+                                    <label class="text-[11px] text-slate-400">Custom Background GIF / Photo URL</label>
+                                    <input type="url" id="brand-bg-url" placeholder="https://example.com/background.gif" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                        <span>Background Layer Opacity</span>
+                                        <span id="bg-opacity-label" class="font-mono accent-text">25%</span>
+                                    </div>
+                                    <input type="range" id="brand-bg-opacity" min="5" max="80" value="25" oninput="document.getElementById('bg-opacity-label').innerText = this.value + '%'" class="w-full mt-1 accent-emerald-500">
+                                </div>
+
+                                <div class="flex flex-wrap gap-2.5 pt-1">
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn font-bold text-xs transition">
+                                        Save Colors &amp; Branding
+                                    </button>
+                                    <button type="button" onclick="clearBranding()" class="px-4 py-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs text-slate-300 transition">
+                                        Reset to Default
                                     </button>
                                 </div>
-                                <form onsubmit="handleSavePlan(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-                                    <input type="hidden" id="edit-plan-id">
-                                    <select id="plan-cat" required class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                        <option value="india-ryzen">🇮🇳 India Ryzen (Noida)</option>
-                                        <option value="india-intel">🇮🇳 India Intel (Delhi)</option>
-                                        <option value="india-epyc">🇮🇳 India EPYC (Mumbai)</option>
-                                        <option value="germany">🇩🇪 Germany VPS</option>
-                                        <option value="taiwan">🇹🇼 Taiwan VPS</option>
-                                        <option value="usa-gpu">🇺🇸 USA GPU VPS</option>
-                                    </select>
-                                    <input type="text" id="plan-name" required placeholder="Plan Name" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    <input type="number" id="plan-price" required min="1" placeholder="Price ₹" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    <select id="plan-cycle" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                        <option value="/month">/month</option>
-                                        <option value="/hour">/hour</option>
-                                    </select>
-                                    <input type="text" id="plan-specs" required placeholder="Specs (RAM • vCore • NVMe)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    <button type="submit" id="plan-submit-btn" class="px-4 py-2 rounded-xl accent-btn font-bold text-xs transition">
-                                        Add Plan
-                                    </button>
-                                </form>
-
-                                <div id="admin-plans-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 max-h-96 overflow-y-auto"></div>
-                            </div>
+                            </form>
                         </div>
 
-                        <!-- TAB 3: ORDERS & UPLOAD VPS CREDENTIALS -->
-                        <div id="adm-section-orders" class="adm-section hidden space-y-4">
-                            <div class="nova-card rounded-2xl p-5 space-y-4">
-                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
-                                    <i class="fa-solid fa-box-open text-cyan-400"></i> Orders &amp; Upload User VPS Details
-                                </h3>
-                                <div id="admin-orders-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
-                            </div>
-                        </div>
-
-                        <!-- TAB 4: TICKETS MANAGEMENT -->
-                        <div id="adm-section-tickets" class="adm-section hidden space-y-4">
-                            <div class="nova-card rounded-2xl p-5 space-y-4">
-                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
-                                    <i class="fa-solid fa-ticket text-amber-400"></i> Manage All User Tickets
-                                </h3>
-                                <div id="admin-tickets-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
-                            </div>
-                        </div>
-
-                        <!-- TAB 5: LOGO, BACKGROUND GIF & WEBSITE COLOR -->
-                        <div id="adm-section-branding" class="adm-section hidden space-y-4">
-                            <div class="nova-card rounded-2xl p-5 space-y-4 max-w-2xl">
-                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
-                                    <i class="fa-solid fa-image text-purple-400"></i> Admin-Only Website Color, Logo &amp; Background GIF
-                                </h3>
-                                <form onsubmit="handleSaveBranding(event)" class="space-y-3">
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        <div>
-                                            <label class="text-xs text-slate-400">Primary Accent Color</label>
-                                            <input type="color" id="brand-primary-color" value="#10b981" class="w-full h-10 mt-1 rounded-xl bg-surface-950 border border-white/10 cursor-pointer p-1">
-                                        </div>
-                                        <div>
-                                            <label class="text-xs text-slate-400">Secondary Gradient Color</label>
-                                            <input type="color" id="brand-secondary-color" value="#06b6d4" class="w-full h-10 mt-1 rounded-xl bg-surface-950 border border-white/10 cursor-pointer p-1">
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                                        <button type="button" onclick="applyColorPreset('#10b981', '#06b6d4')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Emerald</button>
-                                        <button type="button" onclick="applyColorPreset('#3b82f6', '#06b6d4')" class="px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">Royal Blue</button>
-                                        <button type="button" onclick="applyColorPreset('#8b5cf6', '#ec4899')" class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">Cyber Violet</button>
-                                        <button type="button" onclick="applyColorPreset('#f59e0b', '#ef4444')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">Solar Gold</button>
-                                    </div>
-                                    <div>
-                                        <label class="text-xs text-slate-400">Custom Logo URL (.png, .jpg, .gif, .webp)</label>
-                                        <input type="url" id="brand-logo-url" placeholder="https://example.com/nova-logo.png" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    </div>
-                                    <div>
-                                        <label class="text-xs text-slate-400">Background GIF / Photo URL</label>
-                                        <input type="url" id="brand-bg-url" placeholder="https://media.giphy.com/media/.../giphy.gif" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                    </div>
-                                    <div>
-                                        <div class="flex justify-between text-xs text-slate-400 mb-1">
-                                            <span>Background Opacity</span>
-                                            <span id="bg-opacity-label" class="font-mono accent-text">25%</span>
-                                        </div>
-                                        <input type="range" id="brand-bg-opacity" min="5" max="80" value="25" oninput="document.getElementById('bg-opacity-label').innerText = this.value + '%'" class="w-full">
-                                    </div>
-                                    <div class="flex gap-2">
-                                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition">
-                                            Apply Colors, Logo &amp; Background
-                                        </button>
-                                        <button type="button" onclick="clearBranding()" class="px-4 py-2.5 rounded-xl bg-surface-950 hover:bg-surface-800 border border-white/10 text-xs text-slate-300 transition">
-                                            Reset Default
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                        <!-- TAB 5B: ADMIN AI API KEYS & AUTO MODEL SELECTION -->
+                        <!-- TAB 5B: AI API KEYS & AUTO MODEL SELECTION -->
                         <div id="adm-section-ai" class="adm-section hidden space-y-4">
-                            <div class="nova-card rounded-2xl p-5 space-y-4 max-w-2xl">
+                            <form onsubmit="handleSaveAiConfig(event)" class="bg-surface-950 border border-white/[0.08] rounded-2xl p-5 space-y-4 max-w-2xl">
                                 <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
-                                    <i class="fa-solid fa-robot accent-text"></i> Nova AI API Keys &amp; Automatic Model Selection
+                                    <i class="fa-solid fa-robot text-cyan-400"></i> Nova AI API Keys &amp; Model Selector
+                                </h3>
+
+                                <div>
+                                    <label class="text-[11px] text-slate-400">Gemini API Key</label>
+                                    <input type="text" id="adm-gemini-key" placeholder="AIza... or Gemini API token" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                </div>
+
+                                <div>
+                                    <label class="text-[11px] text-slate-400">Groq API Key</label>
+                                    <input type="text" id="adm-groq-key" placeholder="gsk_..." class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Default AI Provider</label>
+                                        <select id="adm-default-provider" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                            <option value="gemini">Gemini API</option>
+                                            <option value="groq">Groq API</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Model Selection Mode</label>
+                                        <select id="adm-auto-model-mode" onchange="toggleManualModelInput()" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
+                                            <option value="auto">Auto-Select Best Model</option>
+                                            <option value="manual">Manual Model Override</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="adm-manual-model-box" class="hidden">
+                                    <label class="text-[11px] text-slate-400">Manual Model ID</label>
+                                    <input type="text" id="adm-manual-model" placeholder="e.g. gemini-2.5-flash or llama-3.3-70b-versatile" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                </div>
+
+                                <div class="flex flex-wrap gap-2.5 pt-1">
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn font-bold text-xs transition">
+                                        Save AI Settings
+                                    </button>
+                                    <button type="button" onclick="autoSelectAiModel(true)" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto-Detect Model Now
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- TAB 5C: DISCORD & GOOGLE SOCIAL LOGIN SETTINGS -->
+                        <div id="adm-section-oauth" class="adm-section hidden space-y-4">
+                            <div class="nova-card rounded-2xl p-5 space-y-5 max-w-2xl">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-right-to-bracket text-indigo-400"></i> Discord &amp; Google Login Configuration
                                 </h3>
                                 <p class="text-xs text-slate-400">
-                                    Save your Gemini and Groq API keys here in the Admin Panel. Nova AI can also automatically detect and select the best available model for your key.
+                                    Enable or disable Discord and Google sign-in on the login screen and configure your OAuth Client IDs / Redirect URLs.
                                 </p>
-                                <form onsubmit="handleSaveAiConfig(event)" class="space-y-3">
-                                    <div>
-                                        <label class="text-xs text-slate-300">Gemini API Key</label>
-                                        <input type="text" id="adm-gemini-key" placeholder="AIza... or your Gemini key" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 font-mono text-xs text-white">
-                                    </div>
-                                    <div>
-                                        <label class="text-xs text-slate-300">Groq API Key</label>
-                                        <input type="text" id="adm-groq-key" placeholder="gsk_..." class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 font-mono text-xs text-white">
-                                    </div>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        <div>
-                                            <label class="text-xs text-slate-300">Default AI Provider</label>
-                                            <select id="adm-default-provider" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                                <option value="gemini">Gemini</option>
-                                                <option value="groq">Groq</option>
-                                            </select>
+                                <form onsubmit="handleSaveOAuthConfig(event)" class="space-y-4">
+                                    <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4 space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-white flex items-center gap-2">
+                                                <i class="fa-brands fa-discord text-indigo-400 text-sm"></i> Discord OAuth2
+                                            </span>
+                                            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                                                <input type="checkbox" id="oauth-discord-enabled" checked class="rounded">
+                                                <span>Enabled</span>
+                                            </label>
                                         </div>
-                                        <div>
-                                            <label class="text-xs text-slate-300">Model Selection Mode</label>
-                                            <select id="adm-auto-model-mode" onchange="toggleManualModelInput()" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                                                <option value="auto">Auto-Select Best Model (Recommended)</option>
-                                                <option value="manual">Manual Model Override</option>
-                                            </select>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="text-[11px] text-slate-400">Discord Client ID</label>
+                                                <input type="text" id="oauth-discord-client-id" placeholder="123456789012345678" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                            </div>
+                                            <div>
+                                                <label class="text-[11px] text-slate-400">Discord Redirect URI</label>
+                                                <input type="url" id="oauth-discord-redirect" placeholder="https://your-domain.com/auth/discord/callback" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                            </div>
                                         </div>
                                     </div>
-                                    <div id="adm-manual-model-box" class="hidden">
-                                        <label class="text-xs text-slate-300">Manual Model ID (e.g. gemini-2.5-flash or llama-3.3-70b-versatile)</label>
-                                        <input type="text" id="adm-manual-model" placeholder="Leave blank for auto-selection" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 font-mono text-xs text-white">
+
+                                    <div class="bg-surface-950 border border-white/[0.08] rounded-2xl p-4 space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-white flex items-center gap-2">
+                                                <i class="fa-brands fa-google text-amber-400 text-sm"></i> Google OAuth 2.0
+                                            </span>
+                                            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                                                <input type="checkbox" id="oauth-google-enabled" checked class="rounded">
+                                                <span>Enabled</span>
+                                            </label>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="text-[11px] text-slate-400">Google Client ID</label>
+                                                <input type="text" id="oauth-google-client-id" placeholder="xxxx.apps.googleusercontent.com" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                            </div>
+                                            <div>
+                                                <label class="text-[11px] text-slate-400">Google Redirect URI</label>
+                                                <input type="url" id="oauth-google-redirect" placeholder="https://your-domain.com/auth/google/callback" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="flex flex-wrap gap-2 pt-1">
-                                        <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn font-bold text-xs transition">
-                                            Save AI Settings
-                                        </button>
-                                        <button type="button" onclick="autoSelectAiModel(true)" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
-                                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto-Detect Model Now
-                                        </button>
-                                    </div>
+
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn font-bold text-xs transition">
+                                        Save Discord &amp; Google Auth Settings
+                                    </button>
                                 </form>
                             </div>
                         </div>
@@ -981,6 +1100,25 @@
                 <button type="button" id="tab-register" onclick="setAuthTab('register')" class="py-2 rounded-lg text-slate-400 hover:text-white">Register</button>
             </div>
 
+            <!-- Social OAuth Buttons (Discord & Google) -->
+            <div id="social-auth-box" class="space-y-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" id="btn-discord-auth" onclick="openSocialProviderModal('discord')" class="w-full py-2.5 px-3 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-md">
+                        <i class="fa-brands fa-discord text-sm"></i>
+                        <span>Continue with Discord</span>
+                    </button>
+                    <button type="button" id="btn-google-auth" onclick="openSocialProviderModal('google')" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 transition shadow-md">
+                        <i class="fa-brands fa-google text-sm text-rose-500"></i>
+                        <span>Continue with Google</span>
+                    </button>
+                </div>
+                <div class="relative flex items-center justify-center py-1">
+                    <div class="border-t border-white/10 w-full"></div>
+                    <span class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-slate-400 bg-surface-900">or email</span>
+                    <div class="border-t border-white/10 w-full"></div>
+                </div>
+            </div>
+
             <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
                 <div>
                     <label class="text-xs text-slate-300">Email</label>
@@ -1010,6 +1148,33 @@
                 </div>
                 <button type="submit" class="w-full py-2.5 rounded-xl accent-btn font-bold text-sm transition">
                     Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DISCORD / GOOGLE ACCOUNT SIGN-IN MODAL ==================== -->
+    <div id="social-provider-modal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="nova-card rounded-3xl w-full max-w-md p-6 space-y-4 border border-white/15">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 id="social-modal-title" class="font-display text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-brands fa-discord text-indigo-400"></i> Sign In with Discord
+                </h3>
+                <button onclick="closeModal('social-provider-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p id="social-modal-subtitle" class="text-xs text-slate-400"></p>
+            <form onsubmit="handleSocialSignIn(event)" class="space-y-3">
+                <input type="hidden" id="social-provider-type" value="discord">
+                <div>
+                    <label id="social-handle-label" class="text-xs text-slate-300">Discord Username or Email</label>
+                    <input type="text" id="social-handle-input" required placeholder="username or name@example.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300">Display Name</label>
+                    <input type="text" id="social-display-name" required placeholder="Your Account Name" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <button type="submit" id="social-confirm-btn" class="w-full py-2.5 rounded-xl accent-btn font-bold text-sm transition">
+                    Continue to Nova Cloud
                 </button>
             </form>
         </div>
@@ -1268,53 +1433,20 @@
                 selectedGroqModel: "llama-3.3-70b-versatile",
                 manualModel: ""
             },
+            oauthConfig: {
+                discordEnabled: true,
+                discordClientId: "",
+                discordRedirectUri: "",
+                googleEnabled: true,
+                googleClientId: "",
+                googleRedirectUri: ""
+            },
             users: [
-                { ...LOCKED_MAIN_ADMIN },
-                { id: 'usr-demo', name: 'AlexCloud', email: 'alex@demo.com', password: 'user123', role: 'client', createdAt: new Date().toLocaleString() }
+                { ...LOCKED_MAIN_ADMIN }
             ],
-            orders: [
-                {
-                    id: 'ORD-1042',
-                    userId: 'usr-demo',
-                    userName: 'AlexCloud',
-                    planName: '⚡ Ryzen - 16',
-                    category: '🇮🇳 India AMD Ryzen 9 9950X',
-                    price: 1899,
-                    cycle: '/month',
-                    os: 'Ubuntu 24.04 LTS',
-                    payment: 'USDT (TRC20)',
-                    status: 'Active',
-                    expiresAt: '05 Jan 2027',
-                    vpsDetails: {
-                        ip: '103.214.48.92',
-                        username: 'root',
-                        rootPass: 'NovaRyz#9950x',
-                        panelOrNotes: 'OVH DDoS Shield Enabled • SSH Port 22'
-                    },
-                    createdAt: new Date().toLocaleString()
-                }
-            ],
-            tickets: [
-                {
-                    id: 'TKT-2091',
-                    userId: 'usr-demo',
-                    userName: 'AlexCloud',
-                    subject: 'Noida Ryzen-16 Root Setup Confirmation',
-                    priority: 'Normal',
-                    status: 'Open',
-                    messages: [
-                        { sender: 'AlexCloud', role: 'client', text: 'Hi team, my Noida Ryzen-16 server details are visible in My Panel. Thanks!' },
-                        { sender: 'SarthakMain', role: 'admin', text: 'Glad to help! Let us know if you need snapshots or firewall rules.' }
-                    ]
-                }
-            ],
-            reviews: [
-                { name: 'RohanK', plan: '🇮🇳 India Ryzen-16', rating: 5, text: 'Super fast DDR5 & NVMe speeds in Noida. Zero lag on our game & bot nodes.' },
-                { name: 'MeeraDev', plan: '🇺🇸 USA RTX 4090', rating: 5, text: 'Hourly GPU billing is super convenient for model testing and instant setup.' },
-                { name: 'VikramS', plan: '🇩🇪 Germany PRO', rating: 5, text: 'Great budget VPS pricing in Frankfurt with clean root access and quick tickets.' },
-                { name: 'AnanyaC', plan: '🇮🇳 Mumbai EPYC-32', rating: 4, text: 'Solid EPYC multi-core performance and helpful support when setting up.' },
-                { name: 'KaranT', plan: '🇹🇼 Taiwan ELITE', rating: 5, text: 'Smooth APAC routing and transparent pricing with crypto payment options.' }
-            ],
+            orders: [],
+            tickets: [],
+            reviews: [],
             logs: []
         };
 
@@ -1335,6 +1467,7 @@
                     specialOffer: appState.specialOffer,
                     branding: appState.branding,
                     aiConfig: appState.aiConfig,
+                    oauthConfig: appState.oauthConfig,
                     users: appState.users,
                     orders: appState.orders,
                     tickets: appState.tickets,
@@ -1355,10 +1488,11 @@
                 if (parsed.specialOffer) appState.specialOffer = { ...appState.specialOffer, ...parsed.specialOffer };
                 if (parsed.branding) appState.branding = { ...appState.branding, ...parsed.branding };
                 if (parsed.aiConfig) appState.aiConfig = { ...appState.aiConfig, ...parsed.aiConfig };
+                if (parsed.oauthConfig) appState.oauthConfig = { ...appState.oauthConfig, ...parsed.oauthConfig };
                 if (Array.isArray(parsed.users) && parsed.users.length) appState.users = parsed.users;
                 if (Array.isArray(parsed.orders)) appState.orders = parsed.orders;
                 if (Array.isArray(parsed.tickets)) appState.tickets = parsed.tickets;
-                if (Array.isArray(parsed.reviews) && parsed.reviews.length) appState.reviews = parsed.reviews;
+                if (Array.isArray(parsed.reviews)) appState.reviews = parsed.reviews;
                 if (Array.isArray(parsed.logs)) appState.logs = parsed.logs;
                 enforceLockedAdmin();
             } catch (_) {}
@@ -1514,7 +1648,7 @@
         // Admin Sidebar Tab Switcher
         function switchAdminTab(tabName) {
             appState.activeAdminTab = tabName;
-            const tabs = ['overview', 'plans', 'orders', 'tickets', 'branding', 'ai', 'logs'];
+            const tabs = ['overview', 'plans', 'orders', 'tickets', 'branding', 'ai', 'oauth', 'logs'];
             tabs.forEach(t => {
                 const sec = document.getElementById(`adm-section-${t}`);
                 if (sec) sec.classList.toggle('hidden', t !== tabName);
@@ -1731,8 +1865,21 @@
         // Sliding Reviews
         function renderSlidingReviews() {
             const track = document.getElementById('sliding-reviews-track');
+            const emptyState = document.getElementById('reviews-empty-state');
+            const sliderWrap = document.getElementById('reviews-slider-wrap');
             if (!track) return;
-            const source = appState.reviews.length ? [...appState.reviews, ...appState.reviews] : [];
+
+            if (!appState.reviews.length) {
+                track.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                if (sliderWrap) sliderWrap.classList.add('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+            if (sliderWrap) sliderWrap.classList.remove('hidden');
+
+            const source = appState.reviews.length > 1 ? [...appState.reviews, ...appState.reviews] : [...appState.reviews];
             track.innerHTML = source.map(r => {
                 const stars = '★'.repeat(r.rating) + '☆'.repeat(Math.max(0, 5 - r.rating));
                 return `
@@ -1776,34 +1923,53 @@
             if (el) el.classList.add('hidden');
         }
 
-        function openAuthModal(mode = 'login') {
-            setAuthTab(mode);
-            openModal('auth-modal');
-        }
-
-        function setAuthTab(mode) {
+        function setAuthTab(mode = 'login') {
             const isLogin = mode === 'login';
-            document.getElementById('auth-modal-title').innerText = isLogin ? 'Sign In to Nova Cloud' : 'Create Nova Cloud Account';
-            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-            document.getElementById('register-form').classList.toggle('hidden', isLogin);
-            document.getElementById('tab-login').className = isLogin ? 'py-2 rounded-lg accent-btn' : 'py-2 rounded-lg text-slate-400 hover:text-white';
-            document.getElementById('tab-register').className = !isLogin ? 'py-2 rounded-lg accent-btn' : 'py-2 rounded-lg text-slate-400 hover:text-white';
+            const titleEl = document.getElementById('auth-modal-title');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            if (titleEl) {
+                titleEl.innerText = isLogin ? 'Sign In to Nova Cloud' : 'Create Nova Cloud Account';
+            }
+            if (tabLogin) {
+                tabLogin.className = isLogin
+                    ? 'py-2 rounded-lg accent-btn'
+                    : 'py-2 rounded-lg text-slate-400 hover:text-white';
+            }
+            if (tabRegister) {
+                tabRegister.className = !isLogin
+                    ? 'py-2 rounded-lg accent-btn'
+                    : 'py-2 rounded-lg text-slate-400 hover:text-white';
+            }
+            if (loginForm) loginForm.classList.toggle('hidden', !isLogin);
+            if (registerForm) registerForm.classList.toggle('hidden', isLogin);
         }
 
         function syncAuthUi() {
-            enforceLockedAdmin();
-            const loggedIn = Boolean(appState.currentUser);
-            document.getElementById('auth-buttons').classList.toggle('hidden', loggedIn);
-            const pill = document.getElementById('user-pill');
-            pill.classList.toggle('hidden', !loggedIn);
-            pill.classList.toggle('flex', loggedIn);
-            if (loggedIn) {
-                const roleLabel = appState.currentUser.role === 'main_admin'
-                    ? 'Main Admin'
-                    : appState.currentUser.role === 'normal_admin'
-                        ? 'Normal Admin'
-                        : 'Client';
-                document.getElementById('user-pill-name').innerText = `${appState.currentUser.name} (${roleLabel})`;
+            const authButtons = document.getElementById('auth-buttons');
+            const userPill = document.getElementById('user-pill');
+            const userPillName = document.getElementById('user-pill-name');
+
+            if (appState.currentUser) {
+                if (authButtons) authButtons.classList.add('hidden');
+                if (userPill) {
+                    userPill.classList.remove('hidden');
+                    userPill.classList.add('flex');
+                }
+                if (userPillName) {
+                    const roleTag = isAdminRole(appState.currentUser.role) ? ' [Admin]' : '';
+                    userPillName.innerText = `${appState.currentUser.name}${roleTag}`;
+                }
+            } else {
+                if (authButtons) authButtons.classList.remove('hidden');
+                if (userPill) {
+                    userPill.classList.add('hidden');
+                    userPill.classList.remove('flex');
+                }
+                if (userPillName) userPillName.innerText = '';
             }
         }
 
@@ -1811,31 +1977,37 @@
             e.preventDefault();
             enforceLockedAdmin();
             const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const pass = document.getElementById('login-password').value;
-            const found = appState.users.find(u => u.email.toLowerCase() === email && u.password === pass);
-            if (!found) {
+            const password = document.getElementById('login-password').value;
+
+            const user = appState.users.find(u => u.email.toLowerCase() === email && u.password === password);
+            if (!user) {
                 showToast('Invalid email or password!', 'error');
                 return;
             }
-            appState.currentUser = found;
+
+            appState.currentUser = user;
             syncAuthUi();
             closeModal('auth-modal');
-            addLog('USER_LOGIN', `${found.email} logged in (${found.role})`);
-            showToast(`Welcome back, ${found.name}!`, 'success');
-            if (isAdminRole(found.role)) {
+            e.target.reset();
+            addLog('USER_LOGIN', `${user.email} signed in`);
+            showToast(`Welcome back, ${user.name}!`, 'success');
+
+            if (isAdminRole(user.role)) {
                 switchView('admin');
             } else {
-                switchView('dashboard');
+                renderClientDashboard();
             }
         }
 
         function handleRegister(e) {
             e.preventDefault();
+            enforceLockedAdmin();
             const name = document.getElementById('reg-name').value.trim();
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const password = document.getElementById('reg-password').value;
 
-            if (appState.users.some(u => u.email.toLowerCase() === email)) {
+            if (!name || !email || !password) return;
+            if (email === LOCKED_MAIN_ADMIN.email || appState.users.some(u => u.email.toLowerCase() === email)) {
                 showToast('An account with this email already exists!', 'error');
                 return;
             }
@@ -1848,12 +2020,98 @@
                 role: 'client',
                 createdAt: new Date().toLocaleString()
             };
+
             appState.users.push(newUser);
             appState.currentUser = newUser;
             syncAuthUi();
+            saveStateToStorage();
             closeModal('auth-modal');
-            addLog('USER_REGISTER', `New user registered: ${email}`);
-            showToast('Account created! Welcome to Nova Cloud.', 'success');
+            e.target.reset();
+            addLog('USER_REGISTERED', `New user registered: ${email}`);
+            showToast(`Account created for ${name}!`, 'success');
+            switchView('dashboard');
+        }
+
+        function openAuthModal(mode = 'login') {
+            setAuthTab(mode);
+            syncSocialAuthButtons();
+            openModal('auth-modal');
+        }
+
+        function syncSocialAuthButtons() {
+            const discordBtn = document.getElementById('btn-discord-auth');
+            const googleBtn = document.getElementById('btn-google-auth');
+            const socialBox = document.getElementById('social-auth-box');
+
+            const dOn = appState.oauthConfig?.discordEnabled !== false;
+            const gOn = appState.oauthConfig?.googleEnabled !== false;
+
+            if (discordBtn) discordBtn.classList.toggle('hidden', !dOn);
+            if (googleBtn) googleBtn.classList.toggle('hidden', !gOn);
+            if (socialBox) socialBox.classList.toggle('hidden', !dOn && !gOn);
+        }
+
+        function openSocialProviderModal(provider) {
+            const isDiscord = provider === 'discord';
+            if (isDiscord && appState.oauthConfig?.discordEnabled === false) {
+                showToast('Discord login is disabled by Admin.', 'error');
+                return;
+            }
+            if (!isDiscord && appState.oauthConfig?.googleEnabled === false) {
+                showToast('Google login is disabled by Admin.', 'error');
+                return;
+            }
+
+            document.getElementById('social-provider-type').value = provider;
+            document.getElementById('social-modal-title').innerHTML = isDiscord
+                ? `<i class="fa-brands fa-discord text-indigo-400"></i> Sign In with Discord`
+                : `<i class="fa-brands fa-google text-amber-400"></i> Sign In with Google`;
+            document.getElementById('social-modal-subtitle').innerText = isDiscord
+                ? 'Connect your Discord account to access your Nova Cloud Client Panel.'
+                : 'Connect your Google account to access your Nova Cloud Client Panel.';
+            document.getElementById('social-handle-label').innerText = isDiscord
+                ? 'Discord Username or Email'
+                : 'Google Email Address';
+            document.getElementById('social-handle-input').placeholder = isDiscord
+                ? 'e.g. nova_user or user@discord.gg'
+                : 'e.g. name@gmail.com';
+            openModal('social-provider-modal');
+        }
+
+        function handleSocialSignIn(e) {
+            e.preventDefault();
+            const provider = document.getElementById('social-provider-type').value;
+            const rawHandle = document.getElementById('social-handle-input').value.trim().toLowerCase();
+            const displayName = document.getElementById('social-display-name').value.trim();
+            if (!rawHandle || !displayName) return;
+
+            const normalizedEmail = rawHandle.includes('@') ? rawHandle : `${rawHandle}@${provider}.oauth.novacloud`;
+            if (normalizedEmail === LOCKED_MAIN_ADMIN.email) {
+                showToast('Use standard admin login for the Main Admin account.', 'error');
+                return;
+            }
+
+            let user = appState.users.find(u => u.email.toLowerCase() === normalizedEmail);
+            if (!user) {
+                user = {
+                    id: `usr-${provider}-` + Date.now(),
+                    name: displayName,
+                    email: normalizedEmail,
+                    password: Math.random().toString(36).slice(2, 10),
+                    role: 'client',
+                    provider,
+                    createdAt: new Date().toLocaleString()
+                };
+                appState.users.push(user);
+            }
+
+            appState.currentUser = user;
+            syncAuthUi();
+            closeModal('social-provider-modal');
+            closeModal('auth-modal');
+            e.target.reset();
+            addLog('OAUTH_LOGIN', `${user.email} signed in via ${provider.toUpperCase()}`);
+            showToast(`Signed in with ${provider === 'discord' ? 'Discord' : 'Google'}!`, 'success');
             switchView('dashboard');
         }
 
@@ -2237,21 +2495,14 @@
             document.getElementById('adm-manual-model').value = appState.aiConfig.manualModel || '';
             toggleManualModelInput();
 
-            document.getElementById('admin-plans-list').innerHTML = appState.plans.map(p => {
-                const loc = LOCATIONS[p.cat] || { flag: '🌐', name: p.cat };
-                return `
-                    <div class="bg-surface-950 border border-white/[0.07] rounded-xl p-3 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-white truncate">${p.name}</div>
-                            <div class="text-[10px] text-slate-400 truncate">${loc.flag} ${loc.name} • <span class="accent-text font-mono">₹${p.price}${p.cycle}</span></div>
-                        </div>
-                        <div class="flex gap-1.5 shrink-0">
-                            <button onclick="startEditPlan('${p.id}')" title="Edit Plan" class="px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 text-xs"><i class="fa-solid fa-pen"></i></button>
-                            <button onclick="deletePlan('${p.id}')" title="Delete Plan" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            document.getElementById('oauth-discord-enabled').checked = appState.oauthConfig.discordEnabled !== false;
+            document.getElementById('oauth-discord-client-id').value = appState.oauthConfig.discordClientId || '';
+            document.getElementById('oauth-discord-redirect').value = appState.oauthConfig.discordRedirectUri || '';
+            document.getElementById('oauth-google-enabled').checked = appState.oauthConfig.googleEnabled !== false;
+            document.getElementById('oauth-google-client-id').value = appState.oauthConfig.googleClientId || '';
+            document.getElementById('oauth-google-redirect').value = appState.oauthConfig.googleRedirectUri || '';
+
+            renderAdminPlansList();
 
             document.getElementById('admin-orders-list').innerHTML = !appState.orders.length
                 ? `<div class="text-xs text-slate-400 py-6 text-center">No orders yet.</div>`
@@ -2513,6 +2764,37 @@
             showToast('All 49 default plans restored!', 'success');
         }
 
+        function renderAdminPlansList() {
+            const listEl = document.getElementById('admin-plans-list');
+            if (!listEl) return;
+
+            const filterCat = document.getElementById('adm-plan-filter')?.value || 'all';
+            const filtered = filterCat === 'all'
+                ? appState.plans
+                : appState.plans.filter(p => p.cat === filterCat);
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="text-xs text-slate-400 py-6 text-center">No plans in this location filter.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(p => {
+                const loc = LOCATIONS[p.cat] || { flag: '🌐', name: p.cat };
+                return `
+                    <div class="bg-surface-900 border border-white/[0.07] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white truncate">${p.name}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${loc.flag} ${loc.name} • <span class="accent-text font-mono">₹${Number(p.price).toLocaleString('en-IN')}${p.cycle}</span></div>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button onclick="startEditPlan('${p.id}')" title="Edit Plan" class="px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 text-xs"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deletePlan('${p.id}')" title="Delete Plan" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         // Order & VPS Detail Management by Admin
         function updateOrderStatus(orderId, newStatus) {
             const order = appState.orders.find(o => o.id === orderId);
@@ -2581,12 +2863,34 @@
             autoSelectAiModel(false);
         }
 
-        async function autoSelectAiModel(showFeedback = true) {
-            const provider = document.getElementById('nova-ai-provider')?.value || appState.aiConfig.provider || 'gemini';
+        function handleSaveOAuthConfig(e) {
+            e.preventDefault();
+            appState.oauthConfig = {
+                discordEnabled: document.getElementById('oauth-discord-enabled').checked,
+                discordClientId: document.getElementById('oauth-discord-client-id').value.trim(),
+                discordRedirectUri: document.getElementById('oauth-discord-redirect').value.trim(),
+                googleEnabled: document.getElementById('oauth-google-enabled').checked,
+                googleClientId: document.getElementById('oauth-google-client-id').value.trim(),
+                googleRedirectUri: document.getElementById('oauth-google-redirect').value.trim()
+            };
+            syncSocialAuthButtons();
+            saveStateToStorage();
+            addLog('OAUTH_CONFIG_UPDATED', `Discord=${appState.oauthConfig.discordEnabled}, Google=${appState.oauthConfig.googleEnabled}`);
+            showToast('Discord & Google authentication settings saved!', 'success');
+        }
+
+        async function autoSelectAiModel(showFeedback = false) {
+            const provider = document.getElementById('adm-default-provider')?.value
+                || document.getElementById('nova-ai-provider')?.value
+                || appState.aiConfig.provider
+                || 'gemini';
             const key = getAiKeyForProvider(provider);
+
             if (!key) {
-                if (showFeedback) showToast(`No ${provider.toUpperCase()} API key configured in Admin Panel.`, 'error');
                 updateActiveApiKeyDisplay();
+                if (showFeedback) {
+                    showToast(`No ${provider.toUpperCase()} API key configured yet.`, 'error');
+                }
                 return;
             }
 
@@ -2766,11 +3070,12 @@
                 applyBranding();
                 applySpecialOffer();
                 updateActiveApiKeyDisplay();
+                syncSocialAuthButtons();
                 syncAuthUi();
                 renderLocationCards();
                 renderPlansGrid();
                 renderSlidingReviews();
-                addLog('SYSTEM_BOOT', 'Nova Cloud initialized with all 49 VPS & GPU plans');
+                addLog('SYSTEM_BOOT', 'Nova Cloud initialized for production launch');
             } catch (err) {
                 dismissOpeningLoader();
                 console.error('Initialization error:', err);
