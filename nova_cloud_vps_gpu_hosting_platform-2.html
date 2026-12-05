@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Cloud — VPS & GPU Hosting Infrastructure</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        surface: {
+                            950: '#060911',
+                            900: '#0b101d',
+                            850: '#111827',
+                            800: '#192234'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        :root {
+            --nova-accent: #10b981;
+            --nova-accent-2: #06b6d4;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        html.dark body {
+            background-color: #060911;
+            color: #f1f5f9;
+        }
+
+        html:not(.dark) body {
+            background-color: #f4f7fb;
+            color: #0f172a;
+        }
+
+        .nova-grid-bg {
+            background-image:
+                linear-gradient(to right, color-mix(in srgb, var(--nova-accent) 7%, transparent) 1px, transparent 1px),
+                linear-gradient(to bottom, color-mix(in srgb, var(--nova-accent) 7%, transparent) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        html:not(.dark) .nova-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        #custom-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .nova-card {
+            background: rgba(11, 16, 29, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .nova-card:hover {
+            transform: translateY(-3px);
+            border-color: color-mix(in srgb, var(--nova-accent) 45%, transparent);
+            box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--nova-accent) 22%, transparent);
+        }
+
+        .accent-btn {
+            background-color: var(--nova-accent);
+            color: #041016;
+        }
+
+        .accent-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .accent-text {
+            color: var(--nova-accent);
+        }
+
+        .accent-gradient-text {
+            background-image: linear-gradient(to right, var(--nova-accent), var(--nova-accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .loc-banner-art {
+            position: relative;
+            height: 112px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px 14px;
+        }
+
+        .loc-banner-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        html:not(.dark) .nova-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(15, 23, 42, 0.09);
+            box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        html:not(.dark) .nova-card:hover {
+            border-color: color-mix(in srgb, var(--nova-accent) 55%, transparent);
+        }
+
+        html:not(.dark) .bg-surface-950 { background-color: #f8fafc !important; }
+        html:not(.dark) .bg-surface-900 { background-color: #ffffff !important; }
+        html:not(.dark) .bg-surface-850 { background-color: #f1f5f9 !important; }
+        html:not(.dark) .text-white { color: #0f172a !important; }
+        html:not(.dark) .text-slate-200,
+        html:not(.dark) .text-slate-300 { color: #334155 !important; }
+        html:not(.dark) .text-slate-400 { color: #64748b !important; }
+        html:not(.dark) .border-white\/10,
+        html:not(.dark) .border-white\/\[0\.08\],
+        html:not(.dark) .border-white\/\[0\.07\],
+        html:not(.dark) .border-white\/\[0\.06\] { border-color: rgba(15, 23, 42, 0.12) !important; }
+        html:not(.dark) input,
+        html:not(.dark) select,
+        html:not(.dark) textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: rgba(15, 23, 42, 0.18) !important;
+        }
+
+        #nova-opening-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #0e1a2f 0%, #050811 75%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        #nova-opening-loader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.92); opacity: 0.7; }
+            50% { transform: scale(1.08); opacity: 0.25; }
+            100% { transform: scale(0.92); opacity: 0.7; }
+        }
+
+        .loader-ring {
+            animation: pulseRing 2s infinite ease-in-out;
+        }
+
+        @keyframes marqueeSlide {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .review-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeSlide 32s linear infinite;
+        }
+
+        .review-track:hover {
+            animation-play-state: paused;
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--nova-accent); }
+    </style>
+</head>
+<body class="nova-grid-bg min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- Custom Background GIF / Image Layer -->
+    <div id="custom-bg-layer"></div>
+
+    <!-- Opening Animation Splash -->
+    <div id="nova-opening-loader" onclick="dismissOpeningLoader()" title="Click anywhere to enter immediately">
+        <div class="text-center space-y-5 px-6 max-w-sm">
+            <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+                <div class="loader-ring absolute inset-0 rounded-3xl border-2 border-emerald-400/50"></div>
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 text-2xl shadow-lg shadow-emerald-500/30">
+                    <i class="fa-solid fa-cloud-bolt"></i>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <div class="font-display text-2xl font-bold tracking-tight text-white">NOVA CLOUD</div>
+                <p id="loader-status-text" class="font-mono text-xs text-emerald-400">Initializing NVMe &amp; GPU Nodes...</p>
+            </div>
+            <div class="w-56 h-1.5 bg-white/10 rounded-full mx-auto overflow-hidden">
+                <div id="loader-progress-bar" class="h-full w-1/4 bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300"></div>
+            </div>
+            <p class="text-[11px] text-slate-400">Click anywhere to skip</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-[120] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header id="main-navbar" class="sticky top-0 z-40 backdrop-blur-xl bg-surface-950/80 border-b border-white/[0.08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <button onclick="switchView('home')" class="flex items-center gap-2.5 shrink-0 text-left">
+                    <div id="brand-logo-box" class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center font-bold shadow-md overflow-hidden">
+                        <i class="fa-solid fa-server text-sm"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
+                            <span>Nova Cloud</span>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 accent-text border border-white/10">VPS</span>
+                        </div>
+                    </div>
+                </button>
+
+                <nav class="hidden md:flex items-center gap-1 text-sm">
+                    <button onclick="switchView('home')" id="nav-home" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-semibold bg-white/[0.07] text-white transition">
+                        VPS &amp; Plans
+                    </button>
+                    <button onclick="switchView('home', 'locations-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                        Locations
+                    </button>
+                    <button onclick="switchView('home', 'reviews-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                        Reviews
+                    </button>
+                    <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                        My Panel
+                    </button>
+                    <button onclick="switchView('admin')" id="nav-admin" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 transition">
+                        <i class="fa-solid fa-shield-halved mr-1 text-xs"></i>Admin
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Quick Theme Color Picker -->
+                    <label title="Change Website Accent Color" class="relative w-9 h-9 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center cursor-pointer shrink-0 overflow-hidden">
+                        <i class="fa-solid fa-palette text-xs accent-text"></i>
+                        <input type="color" id="quick-color-picker" value="#10b981" oninput="setThemeColor(this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
+                    </label>
+
+                    <!-- Dark / Bright Theme Toggle -->
+                    <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Dark / Bright Theme" class="w-9 h-9 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center text-amber-300 transition shrink-0">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+
+                    <div id="auth-buttons" class="flex items-center gap-1.5">
+                        <button onclick="openAuthModal('login')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition">
+                            Log in
+                        </button>
+                        <button onclick="openAuthModal('register')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold accent-btn transition">
+                            Register
+                        </button>
+                    </div>
+
+                    <div id="user-pill" class="hidden items-center gap-2 bg-surface-850 border border-white/10 rounded-xl px-2.5 py-1.5">
+                        <span id="user-pill-name" class="text-xs font-semibold accent-text max-w-[130px] truncate"></span>
+                        <button onclick="logoutUser()" title="Logout" class="text-xs text-slate-400 hover:text-rose-400 transition">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+
+                    <button onclick="openTicketModal('General VPS Inquiry')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 accent-text border border-white/10 transition">
+                        <i class="fa-solid fa-ticket mr-1"></i>Ticket
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex md:hidden items-center justify-between py-2 border-t border-white/[0.06] gap-1 text-xs">
+                <button onclick="switchView('home')" class="flex-1 py-1.5 rounded-lg font-semibold bg-white/[0.07] text-white">VPS Plans</button>
+                <button onclick="switchView('dashboard')" class="flex-1 py-1.5 rounded-lg font-medium text-slate-400">My Panel</button>
+                <button onclick="switchView('admin')" class="flex-1 py-1.5 rounded-lg font-medium text-amber-300">Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content-wrap" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Today's Special Banner -->
+        <div id="special-offer-banner" class="nova-card rounded-2xl p-4 sm:px-6 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-lg accent-btn font-mono text-[11px] font-extrabold uppercase shrink-0">
+                    Today's Special
+                </span>
+                <div>
+                    <p id="special-offer-title" class="text-sm font-bold text-white">🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo</p>
+                    <p id="special-offer-desc" class="text-xs text-slate-400">DDR5 RAM, NVMe SSD, Dedicated IPv4 &amp; instant deployment.</p>
+                </div>
+            </div>
+            <button id="special-offer-btn" onclick="selectLocationAndScroll('india-ryzen')" class="whitespace-nowrap px-4 py-2 rounded-xl accent-btn font-bold text-xs transition shrink-0">
+                View Offer <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+
+        <!-- ==================== VIEW 1: VPS STOREFRONT ==================== -->
+        <section id="view-home" class="space-y-14">
+
+            <!-- Hero Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 accent-text text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--nova-accent);"></span>
+                        <span>Germany • Taiwan • India (Delhi, Mumbai, Noida) • USA GPU</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                        High-Speed <span class="accent-gradient-text">VPS &amp; GPU</span> Servers Built for Performance
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
+                        Pick your preferred server location first, compare transparent monthly or hourly pricing, buy directly on Nova Cloud, and manage your VPS credentials &amp; tickets inside your personal panel.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button onclick="scrollToElement('locations-section')" class="px-5 py-3 rounded-xl accent-btn font-bold text-sm transition shadow-lg">
+                            Choose VPS Location <i class="fa-solid fa-arrow-down ml-1.5 text-xs"></i>
+                        </button>
+                        <button onclick="openTicketModal('Custom VPS / GPU Quote')" class="px-5 py-3 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-white font-semibold text-sm transition">
+                            Open Support Ticket
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
+                        <div class="nova-card rounded-xl p-3">
+                            <div class="text-lg font-bold text-white font-mono">99.9%</div>
+                            <div class="text-[11px] text-slate-400">Uptime Target</div>
+                        </div>
+                        <div class="nova-card rounded-xl p-3">
+                            <div class="text-lg font-bold accent-text font-mono">NVMe</div>
+                            <div class="text-[11px] text-slate-400">High-Speed SSD</div>
+                        </div>
+                        <div class="nova-card rounded-xl p-3">
+                            <div class="text-lg font-bold text-cyan-400 font-mono">24/7</div>
+                            <div class="text-[11px] text-slate-400">Ticket &amp; AI Help</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live VPS Node Telemetry Card -->
+                <div class="lg:col-span-5">
+                    <div class="nova-card rounded-3xl p-6 space-y-4 border border-white/10">
+                        <div class="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+                            <div>
+                                <div class="text-[11px] font-mono uppercase tracking-wider accent-text">Live Node Preview</div>
+                                <div id="preview-node-title" class="font-bold text-base text-white">🇮🇳 India Noida — Ryzen 9 9950X</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/10 accent-text border border-white/10">
+                                <i class="fa-solid fa-circle text-[7px] mr-1"></i>ONLINE
+                            </span>
+                        </div>
+
+                        <div class="flex gap-1.5 overflow-x-auto pb-1">
+                            <button onclick="setPreviewNode('noida')" id="prev-btn-noida" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/10 accent-text border border-white/15">Noida</button>
+                            <button onclick="setPreviewNode('mumbai')" id="prev-btn-mumbai" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-950 text-slate-400 hover:text-white border border-white/10">Mumbai</button>
+                            <button onclick="setPreviewNode('germany')" id="prev-btn-germany" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-950 text-slate-400 hover:text-white border border-white/10">Germany</button>
+                            <button onclick="setPreviewNode('gpu')" id="prev-btn-gpu" class="prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-950 text-slate-400 hover:text-white border border-white/10">USA GPU</button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="bg-surface-950 rounded-xl p-3 border border-white/[0.06]">
+                                <div class="text-[10px] text-slate-400 uppercase">CPU Load</div>
+                                <div id="preview-cpu" class="font-mono text-sm font-bold text-white mt-0.5">24%</div>
+                            </div>
+                            <div class="bg-surface-950 rounded-xl p-3 border border-white/[0.06]">
+                                <div class="text-[10px] text-slate-400 uppercase">Storage</div>
+                                <div id="preview-storage" class="font-mono text-sm font-bold accent-text mt-0.5">NVMe</div>
+                            </div>
+                            <div class="bg-surface-950 rounded-xl p-3 border border-white/[0.06]">
+                                <div class="text-[10px] text-slate-400 uppercase">Shield</div>
+                                <div id="preview-shield" class="font-mono text-sm font-bold text-cyan-400 mt-0.5">OVH DDoS</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-surface-950 rounded-xl p-3.5 border border-white/[0.06] font-mono text-xs text-slate-300 space-y-1">
+                            <div class="accent-text">$ novactl status --region=<span id="preview-region-code">in-noid</span></div>
+                            <div id="preview-spec-line" class="text-slate-400 text-[11px]">Ryzen 9 9950X • DDR5 • Up to 5 Gbps • Root Access</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: LOCATION SELECTOR -->
+            <div id="locations-section" class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Step 01 • Select Location</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Our VPS &amp; GPU Locations</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">High-performance VPS &amp; GPU locations built for speed, low latency, and full control. Choose a location to view plans.</p>
+                    </div>
+                </div>
+
+                <div id="location-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- STEP 2: VPS PLANS & PRICING FOR SELECTED LOCATION -->
+            <div id="pricing-section" class="space-y-5 pt-2">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Step 02 • Plans &amp; Pricing</span>
+                        <h2 id="active-location-heading" class="font-display text-2xl font-bold text-white mt-0.5">🇮🇳 India Ryzen 9 9950X — Noida</h2>
+                        <p id="active-location-meta" class="text-xs sm:text-sm text-slate-400 mt-0.5"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="plan-search-input" oninput="renderPlansGrid()" placeholder="Search RAM, CPU, GPU..." class="px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white w-48 focus:outline-none">
+                        <select id="plan-sort-select" onchange="renderPlansGrid()" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white focus:outline-none">
+                            <option value="default">Default Order</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+            </div>
+
+            <!-- Payment Methods Strip -->
+            <div class="nova-card rounded-2xl p-6 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-coins text-amber-400"></i> Supported Crypto &amp; Payment Methods
+                    </h3>
+                    <span class="text-xs text-amber-300 font-mono">Confirm coin, network &amp; address before sending payment</span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs font-mono">
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-amber-300">₿ BTC</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-indigo-300">♦️ ETH</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-slate-200">🪙 LTC</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 accent-text">💵 USDT</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-cyan-300">💠 USDC</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-rose-300">🔷 TRX (TRON)</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-yellow-300">🟡 BNB (BNB Chain)</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-slate-400">💰 Other Coins — Ask Support</span>
+                </div>
+            </div>
+
+            <!-- SLIDING CUSTOMER REVIEWS & WRITE REVIEW SECTION -->
+            <div id="reviews-section" class="space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Customer Feedback</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">What Nova Cloud Users Say</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">Hover any review card to pause the sliding showcase, or post your own review below.</p>
+                    </div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-900/50 py-4">
+                    <div id="sliding-reviews-track" class="review-track gap-4 px-4"></div>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6">
+                    <h3 class="font-display text-base font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-400"></i> Leave a Review for Nova Cloud
+                    </h3>
+                    <form onsubmit="handleAddReview(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <input type="text" id="review-name" required placeholder="Your Name / Handle" class="md:col-span-3 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <input type="text" id="review-plan" required placeholder="Plan / Location (e.g. India Ryzen-16)" class="md:col-span-3 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <select id="review-rating" class="md:col-span-2 px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-amber-300 font-semibold">
+                            <option value="5">★★★★★ (5.0)</option>
+                            <option value="4">★★★★☆ (4.0)</option>
+                            <option value="3">★★★☆☆ (3.0)</option>
+                        </select>
+                        <input type="text" id="review-comment" required placeholder="Share your experience with speed, uptime, or support..." class="md:col-span-4 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <div class="md:col-span-12 flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn font-bold text-xs transition">
+                                Publish Review to Slider
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PRIVATE CLIENT PANEL ==================== -->
+        <section id="view-dashboard" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest accent-text">[ Personal Client Area ]</span>
+                    <h2 class="font-display text-2xl font-bold text-white">My Client Panel</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Private dashboard showing only your bought plans, expiry dates, admin-uploaded VPS details, password change, and your tickets.</p>
+                </div>
+                <button onclick="openTicketModal('VPS Support Ticket')" class="px-4 py-2.5 rounded-xl accent-btn font-bold text-xs sm:text-sm transition">
+                    <i class="fa-solid fa-plus mr-1.5"></i> Create Ticket
+                </button>
+            </div>
+
+            <div id="client-auth-warning" class="hidden nova-card rounded-2xl p-8 text-center space-y-3 border border-amber-500/30">
+                <i class="fa-solid fa-lock text-3xl text-amber-400"></i>
+                <h3 class="text-lg font-bold text-white">Login Required for Your Personal Panel</h3>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">Please register or log in to view your bought VPS plans, expiry dates, root credentials uploaded by admin, tickets, and password settings.</p>
+                <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl accent-btn font-bold text-xs sm:text-sm">Log in / Register</button>
+            </div>
+
+            <div id="client-content" class="hidden space-y-6">
+                <div class="nova-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-key accent-text"></i> Change Password
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Account: <span id="client-email-label" class="font-mono accent-text"></span></p>
+                        </div>
+                        <form onsubmit="handleChangePassword(event)" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+                            <input type="password" id="current-pass-input" required placeholder="Current Password" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                            <input type="password" id="new-pass-input" required minlength="4" placeholder="New Password" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                            <button type="submit" class="px-4 py-2 rounded-xl accent-btn font-bold text-xs whitespace-nowrap transition">
+                                Save New Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="nova-card rounded-2xl p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-3">
+                            <i class="fa-solid fa-server accent-text"></i> My Bought Plans, Expiry &amp; VPS Credentials
+                        </h3>
+                        <div id="my-orders-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="nova-card rounded-2xl p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-3">
+                            <i class="fa-solid fa-headset text-cyan-400"></i> My Support Tickets
+                        </h3>
+                        <div id="my-tickets-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: DEDICATED ADMIN PANEL ==================== -->
+        <section id="view-admin" class="hidden space-y-6">
+            <div id="admin-login-gate" class="nova-card rounded-3xl p-8 max-w-md mx-auto text-center space-y-4 border border-amber-500/30">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-400 text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2 class="font-display text-xl font-bold text-white">Nova Cloud Admin Panel</h2>
+                <p class="text-xs text-slate-400">Restricted Admin Console. Enter your authorized Admin credentials to unlock.</p>
+                <form onsubmit="handleAdminGateLogin(event)" class="space-y-3 text-left">
+                    <div>
+                        <label class="text-xs text-slate-400">Admin Email</label>
+                        <input type="email" id="admin-gate-email" required placeholder="Enter admin email" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Admin Password</label>
+                        <input type="password" id="admin-gate-pass" required placeholder="Enter admin password" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
+                        Unlock Admin Panel
+                    </button>
+                </form>
+                <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] font-mono text-slate-400">
+                    <span>Protected Admin Gateway</span>
+                    <button type="button" onclick="switchView('home')" class="accent-text hover:underline">← Back to Site</button>
+                </div>
+            </div>
+
+            <div id="admin-workspace" class="hidden nova-card rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                <div class="px-5 py-4 bg-surface-900 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-bold text-base text-white">Nova Cloud Admin Console</span>
+                                <span id="admin-role-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 uppercase">MAIN ADMIN</span>
+                            </div>
+                            <p id="admin-active-identity" class="text-[11px] font-mono text-slate-400"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetAllDefaultPlans()" class="px-3 py-2 rounded-xl bg-surface-950 hover:bg-surface-850 border border-white/10 text-xs font-semibold text-slate-300 transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>Reset 49 Plans
+                        </button>
+                        <button onclick="exitAdminPanel()" class="px-3.5 py-2 rounded-xl accent-btn font-bold text-xs transition">
+                            <i class="fa-solid fa-arrow-left mr-1"></i>Back to Website
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+                    <aside class="lg:col-span-3 bg-surface-950/90 border-b lg:border-b-0 lg:border-r border-white/10 p-4 space-y-1.5">
+                        <div class="px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-slate-500">Admin Navigation</div>
+
+                        <button onclick="switchAdminTab('overview')" id="adm-tab-overview" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 transition">
+                            <span><i class="fa-solid fa-users-gear w-5"></i>Overview &amp; Users</span>
+                            <span id="adm-badge-users" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white">0</span>
+                        </button>
+
+                        <button onclick="switchAdminTab('plans')" id="adm-tab-plans" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
+                            <span><i class="fa-solid fa-server w-5"></i>Plans &amp; Special</span>
+                            <span id="adm-badge-plans" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">0</span>
+                        </button>
+
+                        <button onclick="switchAdminTab('orders')" id="adm-tab-orders" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
+                            <span><i class="fa-solid fa-box-open w-5"></i>Orders &amp; VPS Details</span>
+                            <span id="adm-badge-orders" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">0</span>
+                        </button>
+
+                        <button onclick="switchAdminTab('tickets')" id="adm-tab-tickets" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
+                            <span><i class="fa-solid fa-ticket w-5"></i>Tickets</span>
+                            <span id="adm-badge-tickets" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">0</span>
+                        </button>
+
+                        <button onclick="switchAdminTab('branding')" id="adm-tab-branding" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
+                            <span><i class="fa-solid fa-image w-5"></i>Logo, GIF &amp; Colors</span>
+                        </button>
+
+                        <button onclick="switchAdminTab('ai')" id="adm-tab-ai" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
+                            <span><i class="fa-solid fa-robot w-5"></i>AI API &amp; Models</span>
+                        </button>
+
+                        <button onclick="switchAdminTab('logs')" id="adm-tab-logs" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition">
+                            <span><i class="fa-solid fa-terminal w-5"></i>Activity Logs</span>
+                        </button>
+                    </aside>
+
+                    <div class="lg:col-span-9 p-5 sm:p-6 space-y-6 bg-surface-900/40">
+
+                        <!-- TAB 1: OVERVIEW, TOTAL USERS & ADMIN STAFF -->
+                        <div id="adm-section-overview" class="adm-section space-y-6">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <div class="nova-card rounded-2xl p-4 border border-white/10">
+                                    <div class="text-[11px] text-slate-400">Total Users</div>
+                                    <div id="stat-total-users" class="text-2xl font-extrabold font-mono accent-text mt-1">0</div>
+                                </div>
+                                <div class="nova-card rounded-2xl p-4">
+                                    <div class="text-[11px] text-slate-400">Total Plans</div>
+                                    <div id="stat-total-plans" class="text-2xl font-extrabold font-mono text-white mt-1">0</div>
+                                </div>
+                                <div class="nova-card rounded-2xl p-4">
+                                    <div class="text-[11px] text-slate-400">Orders Bought</div>
+                                    <div id="stat-total-orders" class="text-2xl font-extrabold font-mono text-cyan-400 mt-1">0</div>
+                                </div>
+                                <div class="nova-card rounded-2xl p-4">
+                                    <div class="text-[11px] text-slate-400">Open Tickets</div>
+                                    <div id="stat-open-tickets" class="text-2xl font-extrabold font-mono text-amber-400 mt-1">0</div>
+                                </div>
+                            </div>
+
+                            <div id="main-admin-staff-box" class="nova-card rounded-2xl p-5 space-y-3 border border-amber-400/25">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-user-shield text-amber-400"></i> Create Normal Admin Account (Main Admin Privilege)
+                                </h3>
+                                <form onsubmit="handleCreateNormalAdmin(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                                    <input type="text" id="new-staff-name" required placeholder="Staff Name" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <input type="email" id="new-staff-email" required placeholder="staff@novacloud.io" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <input type="password" id="new-staff-pass" required minlength="4" placeholder="Password" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+                                        + Add Normal Admin
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="nova-card rounded-2xl p-5 space-y-3">
+                                <div class="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
+                                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-users accent-text"></i> All Registered Users &amp; Admins
+                                    </h3>
+                                    <span id="users-count-pill" class="text-xs font-mono accent-text">0 Total Users</span>
+                                </div>
+                                <div id="admin-users-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: PLANS & TODAY'S SPECIAL -->
+                        <div id="adm-section-plans" class="adm-section hidden space-y-6">
+                            <div class="nova-card rounded-2xl p-5 space-y-4">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-fire text-amber-400"></i> Today's Special Banner
+                                </h3>
+                                <form onsubmit="handleSaveSpecialOffer(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                                    <input type="text" id="special-title-input" required placeholder="Special Offer Title" class="md:col-span-5 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <input type="text" id="special-desc-input" required placeholder="Special Offer Description" class="md:col-span-4 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <select id="special-cat-input" class="md:col-span-3 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                        <option value="india-ryzen">🇮🇳 India Ryzen (Noida)</option>
+                                        <option value="india-intel">🇮🇳 India Intel (Delhi)</option>
+                                        <option value="india-epyc">🇮🇳 India EPYC (Mumbai)</option>
+                                        <option value="germany">🇩🇪 Germany VPS</option>
+                                        <option value="taiwan">🇹🇼 Taiwan VPS</option>
+                                        <option value="usa-gpu">🇺🇸 USA GPU VPS</option>
+                                    </select>
+                                    <div class="md:col-span-12 flex justify-end">
+                                        <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+                                            Update Today's Special
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="nova-card rounded-2xl p-5 space-y-4">
+                                <div class="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
+                                    <h3 id="plan-form-heading" class="text-sm font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-plus-circle accent-text"></i> Add New VPS / GPU Plan
+                                    </h3>
+                                    <button type="button" id="cancel-edit-plan-btn" onclick="resetPlanForm()" class="hidden text-xs text-rose-400 hover:underline">
+                                        Cancel Edit
+                                    </button>
+                                </div>
+                                <form onsubmit="handleSavePlan(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+                                    <input type="hidden" id="edit-plan-id">
+                                    <select id="plan-cat" required class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                        <option value="india-ryzen">🇮🇳 India Ryzen (Noida)</option>
+                                        <option value="india-intel">🇮🇳 India Intel (Delhi)</option>
+                                        <option value="india-epyc">🇮🇳 India EPYC (Mumbai)</option>
+                                        <option value="germany">🇩🇪 Germany VPS</option>
+                                        <option value="taiwan">🇹🇼 Taiwan VPS</option>
+                                        <option value="usa-gpu">🇺🇸 USA GPU VPS</option>
+                                    </select>
+                                    <input type="text" id="plan-name" required placeholder="Plan Name" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <input type="number" id="plan-price" required min="1" placeholder="Price ₹" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <select id="plan-cycle" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                        <option value="/month">/month</option>
+                                        <option value="/hour">/hour</option>
+                                    </select>
+                                    <input type="text" id="plan-specs" required placeholder="Specs (RAM • vCore • NVMe)" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    <button type="submit" id="plan-submit-btn" class="px-4 py-2 rounded-xl accent-btn font-bold text-xs transition">
+                                        Add Plan
+                                    </button>
+                                </form>
+
+                                <div id="admin-plans-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 max-h-96 overflow-y-auto"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: ORDERS & UPLOAD VPS CREDENTIALS -->
+                        <div id="adm-section-orders" class="adm-section hidden space-y-4">
+                            <div class="nova-card rounded-2xl p-5 space-y-4">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-box-open text-cyan-400"></i> Orders &amp; Upload User VPS Details
+                                </h3>
+                                <div id="admin-orders-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: TICKETS MANAGEMENT -->
+                        <div id="adm-section-tickets" class="adm-section hidden space-y-4">
+                            <div class="nova-card rounded-2xl p-5 space-y-4">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-ticket text-amber-400"></i> Manage All User Tickets
+                                </h3>
+                                <div id="admin-tickets-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 5: LOGO, BACKGROUND GIF & WEBSITE COLOR -->
+                        <div id="adm-section-branding" class="adm-section hidden space-y-4">
+                            <div class="nova-card rounded-2xl p-5 space-y-4 max-w-2xl">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-image text-purple-400"></i> Custom Logo, Background GIF &amp; Website Color
+                                </h3>
+                                <form onsubmit="handleSaveBranding(event)" class="space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="text-xs text-slate-400">Primary Accent Color</label>
+                                            <input type="color" id="brand-primary-color" value="#10b981" class="w-full h-10 mt-1 rounded-xl bg-surface-950 border border-white/10 cursor-pointer p-1">
+                                        </div>
+                                        <div>
+                                            <label class="text-xs text-slate-400">Secondary Gradient Color</label>
+                                            <input type="color" id="brand-secondary-color" value="#06b6d4" class="w-full h-10 mt-1 rounded-xl bg-surface-950 border border-white/10 cursor-pointer p-1">
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                                        <button type="button" onclick="applyColorPreset('#10b981', '#06b6d4')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Emerald</button>
+                                        <button type="button" onclick="applyColorPreset('#3b82f6', '#06b6d4')" class="px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">Royal Blue</button>
+                                        <button type="button" onclick="applyColorPreset('#8b5cf6', '#ec4899')" class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">Cyber Violet</button>
+                                        <button type="button" onclick="applyColorPreset('#f59e0b', '#ef4444')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">Solar Gold</button>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-slate-400">Custom Logo URL (.png, .jpg, .gif, .webp)</label>
+                                        <input type="url" id="brand-logo-url" placeholder="https://example.com/nova-logo.png" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-slate-400">Background GIF / Photo URL</label>
+                                        <input type="url" id="brand-bg-url" placeholder="https://media.giphy.com/media/.../giphy.gif" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                            <span>Background Opacity</span>
+                                            <span id="bg-opacity-label" class="font-mono accent-text">25%</span>
+                                        </div>
+                                        <input type="range" id="brand-bg-opacity" min="5" max="80" value="25" oninput="document.getElementById('bg-opacity-label').innerText = this.value + '%'" class="w-full">
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition">
+                                            Apply Colors, Logo &amp; Background
+                                        </button>
+                                        <button type="button" onclick="clearBranding()" class="px-4 py-2.5 rounded-xl bg-surface-950 hover:bg-surface-800 border border-white/10 text-xs text-slate-300 transition">
+                                            Reset Default
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- TAB 5B: ADMIN AI API KEYS & AUTO MODEL SELECTION -->
+                        <div id="adm-section-ai" class="adm-section hidden space-y-4">
+                            <div class="nova-card rounded-2xl p-5 space-y-4 max-w-2xl">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-robot accent-text"></i> Nova AI API Keys &amp; Automatic Model Selection
+                                </h3>
+                                <p class="text-xs text-slate-400">
+                                    Save your Gemini and Groq API keys here in the Admin Panel. Nova AI can also automatically detect and select the best available model for your key.
+                                </p>
+                                <form onsubmit="handleSaveAiConfig(event)" class="space-y-3">
+                                    <div>
+                                        <label class="text-xs text-slate-300">Gemini API Key</label>
+                                        <input type="text" id="adm-gemini-key" placeholder="AIza... or your Gemini key" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 font-mono text-xs text-white">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-slate-300">Groq API Key</label>
+                                        <input type="text" id="adm-groq-key" placeholder="gsk_..." class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 font-mono text-xs text-white">
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="text-xs text-slate-300">Default AI Provider</label>
+                                            <select id="adm-default-provider" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                                <option value="gemini">Gemini</option>
+                                                <option value="groq">Groq</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="text-xs text-slate-300">Model Selection Mode</label>
+                                            <select id="adm-auto-model-mode" onchange="toggleManualModelInput()" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                                                <option value="auto">Auto-Select Best Model (Recommended)</option>
+                                                <option value="manual">Manual Model Override</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="adm-manual-model-box" class="hidden">
+                                        <label class="text-xs text-slate-300">Manual Model ID (e.g. gemini-2.5-flash or llama-3.3-70b-versatile)</label>
+                                        <input type="text" id="adm-manual-model" placeholder="Leave blank for auto-selection" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 font-mono text-xs text-white">
+                                    </div>
+                                    <div class="flex flex-wrap gap-2 pt-1">
+                                        <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn font-bold text-xs transition">
+                                            Save AI Settings
+                                        </button>
+                                        <button type="button" onclick="autoSelectAiModel(true)" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto-Detect Model Now
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- TAB 6: SYSTEM & ADMIN LOGS -->
+                        <div id="adm-section-logs" class="adm-section hidden space-y-4">
+                            <div class="nova-card rounded-2xl p-5 space-y-3">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                                    <i class="fa-solid fa-terminal text-purple-400"></i> System &amp; Admin Activity Logs
+                                </h3>
+                                <div id="admin-logs-list" class="space-y-1.5 max-h-[480px] overflow-y-auto font-mono text-[11px]"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="main-footer" class="relative z-10 border-t border-white/[0.08] bg-surface-950/90 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <span class="font-display font-bold text-white">NOVA CLOUD</span> — Budget VPS, Dedicated CPU &amp; NVIDIA GPU Hosting.
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="switchView('home', 'locations-section')" class="hover:text-white transition">Locations</button>
+                <button onclick="switchView('dashboard')" class="hover:text-white transition">My Client Panel</button>
+                <button onclick="openTicketModal('Billing & Support')" class="hover:text-white transition">Support Ticket</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== NOVA AI CHAT WIDGET (GEMINI + GROQ) ==================== -->
+    <div id="nova-ai-widget" class="fixed bottom-5 right-5 z-50">
+        <button onclick="toggleAiPanel()" class="flex items-center gap-2 px-4 py-3 rounded-2xl accent-btn font-bold text-xs shadow-xl transition">
+            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+            <span>Nova AI</span>
+        </button>
+
+        <div id="nova-ai-panel" class="hidden absolute bottom-14 right-0 w-80 sm:w-96 nova-card rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-surface-900 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--nova-accent);"></span>
+                    <span class="font-bold text-xs text-white">Nova Cloud AI Assistant</span>
+                </div>
+                <button onclick="toggleAiPanel()" class="text-slate-400 hover:text-white text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="nova-ai-messages" class="p-3.5 space-y-2.5 max-h-64 overflow-y-auto text-xs bg-surface-950/70">
+                <div class="bg-surface-850 border border-white/[0.06] text-slate-200 rounded-xl p-2.5 leading-relaxed">
+                    Hey! Ask me about <b>Germany, Taiwan, India (Delhi/Mumbai/Noida), or USA GPU</b> plans, DDoS protection, or crypto payments.
+                </div>
+            </div>
+
+            <!-- Active API Key Indicator -->
+            <div class="px-3 py-2 border-t border-white/[0.08] bg-surface-950/90 space-y-1.5 text-[10px] font-mono">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400">API Engine:</span>
+                    <select id="nova-ai-provider" onchange="onWidgetProviderChange()" class="px-2 py-1 rounded-lg bg-surface-900 border border-white/10 accent-text font-mono text-[10px]">
+                        <option value="gemini">Gemini API</option>
+                        <option value="groq">Groq API</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-slate-400">
+                    <span>Model:</span>
+                    <span id="nova-ai-active-model-label" class="accent-text truncate max-w-[235px]">Auto</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-slate-400">
+                    <span>Active Key:</span>
+                    <span id="nova-ai-active-key-label" class="text-cyan-300 truncate max-w-[235px]"></span>
+                </div>
+            </div>
+
+            <form onsubmit="handleAiSubmit(event)" class="p-2.5 border-t border-white/10 flex gap-2 bg-surface-900">
+                <input type="text" id="nova-ai-input" required placeholder="Ask about VPS or GPU plans..." class="flex-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white focus:outline-none">
+                <button type="submit" class="px-3.5 py-2 rounded-xl accent-btn font-bold text-xs transition">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== AUTH MODAL (LOGIN / REGISTER) ==================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="nova-card rounded-3xl w-full max-w-md p-6 space-y-5 border border-white/15">
+            <div class="flex items-center justify-between">
+                <h3 id="auth-modal-title" class="font-display text-xl font-bold text-white">Sign In to Nova Cloud</h3>
+                <button onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-surface-950 border border-white/10 text-xs font-semibold">
+                <button type="button" id="tab-login" onclick="setAuthTab('login')" class="py-2 rounded-lg accent-btn">Log In</button>
+                <button type="button" id="tab-register" onclick="setAuthTab('register')" class="py-2 rounded-lg text-slate-400 hover:text-white">Register</button>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs text-slate-300">Email</label>
+                    <input type="email" id="login-email" required placeholder="you@example.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn font-bold text-sm transition">
+                    Log In
+                </button>
+            </form>
+
+            <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-3">
+                <div>
+                    <label class="text-xs text-slate-300">Full Name / Username</label>
+                    <input type="text" id="reg-name" required placeholder="Your Name" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300">Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="you@example.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300">Create Password</label>
+                    <input type="password" id="reg-password" required minlength="4" placeholder="At least 4 characters" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn font-bold text-sm transition">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== BUY PLAN MODAL ==================== -->
+    <div id="buy-modal" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="nova-card rounded-3xl w-full max-w-lg p-6 space-y-4 border border-white/15">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="font-display text-lg font-bold text-white">Order Server Plan</h3>
+                <button onclick="closeModal('buy-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div id="buy-plan-summary" class="bg-surface-950 border border-white/10 rounded-2xl p-4 space-y-1"></div>
+
+            <form onsubmit="confirmPurchase(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-slate-300">Operating System / Image</label>
+                        <select id="buy-os" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                            <option>Ubuntu 24.04 LTS</option>
+                            <option>Ubuntu 22.04 LTS</option>
+                            <option>Debian 12 Bookworm</option>
+                            <option>AlmaLinux / Rocky 9</option>
+                            <option>Windows Server 2022</option>
+                            <option>PyTorch / CUDA AI Image</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-300">Payment Method</label>
+                        <select id="buy-payment" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                            <option>USDT (TRC20 / ERC20)</option>
+                            <option>BTC (Bitcoin)</option>
+                            <option>ETH (Ethereum)</option>
+                            <option>LTC (Litecoin)</option>
+                            <option>USDC</option>
+                            <option>TRX (TRON)</option>
+                            <option>BNB (BNB Chain)</option>
+                            <option>UPI / INR (Confirm in Ticket)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300">Hostname or Setup Note (Optional)</label>
+                    <input type="text" id="buy-notes" placeholder="e.g. my-vps-01, Pterodactyl or Discord Bot" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                </div>
+                <p class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-2.5">
+                    ⚠️ Confirm coin, network, and wallet address in your ticket before sending payment. Admin will upload your VPS IP, password &amp; expiry to <b>My Panel</b>.
+                </p>
+                <button type="submit" class="w-full py-3 rounded-xl accent-btn font-bold text-sm transition">
+                    Confirm Order &amp; Open Ticket
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== CREATE TICKET MODAL ==================== -->
+    <div id="ticket-modal" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="nova-card rounded-3xl w-full max-w-md p-6 space-y-4 border border-white/15">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="font-display text-lg font-bold text-white">Create Support Ticket</h3>
+                <button onclick="closeModal('ticket-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="submitNewTicket(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs text-slate-300">Subject</label>
+                    <input type="text" id="ticket-subject" required class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-sm text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300">Priority</label>
+                    <select id="ticket-priority" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                        <option>Normal</option>
+                        <option>High</option>
+                        <option>Urgent</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300">Message</label>
+                    <textarea id="ticket-message" rows="4" required placeholder="Describe your VPS/GPU requirement, payment confirmation, or question..." class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-sm text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl accent-btn font-bold text-sm transition">
+                    Submit Ticket
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        const STORAGE_KEY = 'nova_cloud_state_v1';
+
+        const NOVA_AI_KEYS = {
+            gemini: "AQ.Ab8RN6LI24Ez5VI5MP12c_0fRU7XwyMtRxXdsqdKZE6z3Oh1gA",
+            groq: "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"
+        };
+
+        const LOCATIONS = {
+            'germany': {
+                id: 'germany',
+                flag: '🇩🇪',
+                name: 'Germany Budget VPS',
+                city: 'Frankfurt, Germany',
+                tag: 'Public IPv4 + NAT • NVMe',
+                badge: 'EUROPE • BUDGET VPS',
+                desc: 'Full root access, high-speed NVMe storage, Pterodactyl supported, instant deployment & crypto payments.',
+                highlights: ['Public IPv4 + NAT Ports', 'Full Root Access & NVMe', 'Pterodactyl Supported']
+            },
+            'taiwan': {
+                id: 'taiwan',
+                flag: '🇹🇼',
+                name: 'Taiwan Budget VPS',
+                city: 'Taipei, Taiwan',
+                tag: 'Public IPv4 + NAT • NVMe',
+                badge: 'APAC • LOW LATENCY',
+                desc: 'Fast Asia-Pacific routing with high-speed NVMe disks, root access, and flexible monthly billing.',
+                highlights: ['Public IPv4 + NAT Ports', 'Full Root Access & NVMe', 'Fast APAC Routing']
+            },
+            'india-intel': {
+                id: 'india-intel',
+                flag: '🇮🇳',
+                name: 'India Intel Platinum',
+                city: 'Delhi, India',
+                tag: 'Intel Platinum 8269-CY • 2 Gbps',
+                badge: 'INDIA • DELHI',
+                desc: '1x Dedicated IPv4, unmetered bandwidth, 2 Gbps network speed, and DDR4 NVMe SSD performance.',
+                highlights: ['Intel Platinum 8269-CY', '1x Dedicated IPv4 • 2 Gbps', 'Unmetered Bandwidth']
+            },
+            'india-epyc': {
+                id: 'india-epyc',
+                flag: '🇮🇳',
+                name: 'India AMD EPYC 7K62',
+                city: 'Mumbai, India',
+                tag: 'AMD EPYC 7K62 • 2 Gbps',
+                badge: 'INDIA • MUMBAI',
+                desc: 'Reliable multi-core EPYC compute in Mumbai with Dedicated IPv4, unmetered bandwidth & 2 Gbps uplink.',
+                highlights: ['AMD EPYC 7K62 Node', 'Dedicated IPv4 • 2 Gbps', 'Unmetered Bandwidth']
+            },
+            'india-ryzen': {
+                id: 'india-ryzen',
+                flag: '🇮🇳',
+                name: 'India AMD Ryzen 9 9950X',
+                city: 'Noida, India',
+                tag: 'Ryzen 9 9950X • 5 Gbps • OVH DDoS',
+                badge: 'MOST POPULAR • NOIDA',
+                desc: 'High-clock DDR5 & NVMe SSD servers in Noida with Dedicated IPv4, 5 Gbps speed & OVH DDoS Shield.',
+                highlights: ['Ryzen 9 9950X + DDR5', '5 Gbps Speed • Dedicated IPv4', 'OVH DDoS Shield']
+            },
+            'usa-gpu': {
+                id: 'usa-gpu',
+                flag: '🇺🇸',
+                name: 'USA NVIDIA GPU VPS',
+                city: 'United States',
+                tag: 'RTX / A-Series / L4 / V100',
+                badge: 'HOURLY • AI & GPU',
+                desc: 'Dedicated NVIDIA GPUs with hourly billing, full root access, NVMe SSD storage, and instant provisioning.',
+                highlights: ['Dedicated NVIDIA GPU', 'Hourly Billing & NVMe SSD', 'Full Root Access']
+            }
+        };
+
+        const DEFAULT_PLANS = [
+            // Germany VPS (7)
+            { id: 'de-1', cat: 'germany', name: '🟢 STARTER', price: 699, cycle: '/month', specs: '8GB RAM • 60GB NVMe • 3 vCore • Public IPv4 + NAT' },
+            { id: 'de-2', cat: 'germany', name: '🔵 BASIC', price: 749, cycle: '/month', specs: '12GB RAM • 80GB NVMe • 4 vCore • Public IPv4 + NAT' },
+            { id: 'de-3', cat: 'germany', name: '🟣 ADVANCED', price: 799, cycle: '/month', specs: '16GB RAM • 100GB NVMe • 4 vCore • Public IPv4 + NAT' },
+            { id: 'de-4', cat: 'germany', name: '🟠 PRO', price: 899, cycle: '/month', specs: '20GB RAM • 160GB NVMe • 6 vCore • Public IPv4 + NAT' },
+            { id: 'de-5', cat: 'germany', name: '🔴 ELITE', price: 999, cycle: '/month', specs: '32GB RAM • 200GB NVMe • 8 vCore • Public IPv4 + NAT' },
+            { id: 'de-6', cat: 'germany', name: '💎 ULTRA', price: 1299, cycle: '/month', specs: '64GB RAM • 400GB NVMe • 16 vCore • Public IPv4 + NAT' },
+            { id: 'de-7', cat: 'germany', name: '👑 ULTIMATE', price: 2499, cycle: '/month', specs: '180GB RAM • 1TB NVMe • 32 vCore • Public IPv4 + NAT' },
+
+            // Taiwan VPS (7)
+            { id: 'tw-1', cat: 'taiwan', name: '🟢 STARTER', price: 899, cycle: '/month', specs: '8GB RAM • 60GB NVMe • 3 vCore • Public IPv4 + NAT' },
+            { id: 'tw-2', cat: 'taiwan', name: '🔵 BASIC', price: 949, cycle: '/month', specs: '12GB RAM • 80GB NVMe • 4 vCore • Public IPv4 + NAT' },
+            { id: 'tw-3', cat: 'taiwan', name: '🟣 ADVANCED', price: 999, cycle: '/month', specs: '16GB RAM • 100GB NVMe • 4 vCore • Public IPv4 + NAT' },
+            { id: 'tw-4', cat: 'taiwan', name: '🟠 PRO', price: 1099, cycle: '/month', specs: '20GB RAM • 160GB NVMe • 6 vCore • Public IPv4 + NAT' },
+            { id: 'tw-5', cat: 'taiwan', name: '🔴 ELITE', price: 1199, cycle: '/month', specs: '32GB RAM • 200GB NVMe • 8 vCore • Public IPv4 + NAT' },
+            { id: 'tw-6', cat: 'taiwan', name: '💎 ULTRA', price: 1499, cycle: '/month', specs: '64GB RAM • 400GB NVMe • 16 vCore • Public IPv4 + NAT' },
+            { id: 'tw-7', cat: 'taiwan', name: '👑 ULTIMATE', price: 2699, cycle: '/month', specs: '180GB RAM • 1TB NVMe • 32 vCore • Public IPv4 + NAT' },
+
+            // India Intel Platinum - Delhi (6)
+            { id: 'in-del-1', cat: 'india-intel', name: '⚡ Platinum - 8', price: 500, cycle: '/month', specs: '8GB DDR4 RAM • 2 vCores • 50GB NVMe SSD • Delhi 2 Gbps' },
+            { id: 'in-del-2', cat: 'india-intel', name: '⚡ Platinum - 16', price: 1000, cycle: '/month', specs: '16GB DDR4 RAM • 4 vCores • 80GB NVMe SSD • Delhi 2 Gbps' },
+            { id: 'in-del-3', cat: 'india-intel', name: '⚡ Platinum - 32', price: 1600, cycle: '/month', specs: '32GB DDR4 RAM • 8 vCores • 120GB NVMe SSD • Delhi 2 Gbps' },
+            { id: 'in-del-4', cat: 'india-intel', name: '⚡ Platinum - 48', price: 2100, cycle: '/month', specs: '48GB DDR4 RAM • 10 vCores • 150GB NVMe SSD • Delhi 2 Gbps' },
+            { id: 'in-del-5', cat: 'india-intel', name: '⚡ Platinum - 64', price: 2200, cycle: '/month', specs: '64GB DDR4 RAM • 12 vCores • 200GB NVMe SSD • Delhi 2 Gbps' },
+            { id: 'in-del-6', cat: 'india-intel', name: '⚡ Platinum - 64 Upgraded', price: 2700, cycle: '/month', specs: '64GB DDR4 RAM • 16 vCores • 200GB NVMe SSD • Delhi 2 Gbps' },
+
+            // India AMD EPYC 7K62 - Mumbai (6)
+            { id: 'in-mum-1', cat: 'india-epyc', name: '➡️ Milan - 8', price: 600, cycle: '/month', specs: '8GB DDR4 RAM • 2 vCores • 50GB NVMe SSD • Mumbai 2 Gbps' },
+            { id: 'in-mum-2', cat: 'india-epyc', name: '➡️ Milan - 16', price: 1200, cycle: '/month', specs: '16GB DDR4 RAM • 4 vCores • 80GB NVMe SSD • Mumbai 2 Gbps' },
+            { id: 'in-mum-3', cat: 'india-epyc', name: '➡️ Milan - 32', price: 1900, cycle: '/month', specs: '32GB DDR4 RAM • 8 vCores • 120GB NVMe SSD • Mumbai 2 Gbps' },
+            { id: 'in-mum-4', cat: 'india-epyc', name: '➡️ Milan - 48', price: 2400, cycle: '/month', specs: '48GB DDR4 RAM • 10 vCores • 150GB NVMe SSD • Mumbai 2 Gbps' },
+            { id: 'in-mum-5', cat: 'india-epyc', name: '➡️ Milan - 64', price: 2700, cycle: '/month', specs: '64GB DDR4 RAM • 12 vCores • 200GB NVMe SSD • Mumbai 2 Gbps' },
+            { id: 'in-mum-6', cat: 'india-epyc', name: '➡️ Milan - 64 Upgraded', price: 3200, cycle: '/month', specs: '64GB DDR4 RAM • 16 vCores • 200GB NVMe SSD • Mumbai 2 Gbps' },
+
+            // India AMD Ryzen 9 9950X - Noida (7)
+            { id: 'in-noid-1', cat: 'india-ryzen', name: '⚡ Ryzen - 4', price: 699, cycle: '/month', specs: '4GB DDR5 RAM • 1 vCore • 50GB NVMe SSD • OVH DDoS Shield' },
+            { id: 'in-noid-2', cat: 'india-ryzen', name: '⚡ Ryzen - 8', price: 1199, cycle: '/month', specs: '8GB DDR5 RAM • 2 vCores • 80GB NVMe SSD • OVH DDoS Shield' },
+            { id: 'in-noid-3', cat: 'india-ryzen', name: '⚡ Ryzen - 16', price: 1899, cycle: '/month', specs: '16GB DDR5 RAM • 4 vCores • 150GB NVMe SSD • OVH DDoS Shield' },
+            { id: 'in-noid-4', cat: 'india-ryzen', name: '⚡ Ryzen - 24', price: 2599, cycle: '/month', specs: '24GB DDR5 RAM • 5 vCores • 180GB NVMe SSD • OVH DDoS Shield' },
+            { id: 'in-noid-5', cat: 'india-ryzen', name: '⚡ Ryzen - 32', price: 3499, cycle: '/month', specs: '32GB DDR5 RAM • 6 vCores • 200GB NVMe SSD • OVH DDoS Shield' },
+            { id: 'in-noid-6', cat: 'india-ryzen', name: '⚡ Ryzen - 48', price: 4799, cycle: '/month', specs: '48GB DDR5 RAM • 8 vCores • 250GB NVMe SSD • OVH DDoS Shield' },
+            { id: 'in-noid-7', cat: 'india-ryzen', name: '⚡ Ryzen - 64', price: 6199, cycle: '/month', specs: '64GB DDR5 RAM • 10 vCores • 300GB NVMe SSD • OVH DDoS Shield' },
+
+            // USA NVIDIA GPU VPS (16)
+            { id: 'gpu-1', cat: 'usa-gpu', name: '⚡ NVIDIA T4 (16GB)', price: 543, cycle: '/hour', specs: '16GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-2', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 3060 (12GB)', price: 552, cycle: '/hour', specs: '12GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-3', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 4060 (8GB)', price: 562, cycle: '/hour', specs: '8GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-4', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 3070 (8GB)', price: 576, cycle: '/hour', specs: '8GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-5', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 3080 (10GB)', price: 605, cycle: '/hour', specs: '10GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-6', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 3090 (24GB)', price: 652, cycle: '/hour', specs: '24GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-7', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 4070 (12GB)', price: 619, cycle: '/hour', specs: '12GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-8', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 4070 Ti (12GB)', price: 652, cycle: '/hour', specs: '12GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-9', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 4080 (16GB)', price: 719, cycle: '/hour', specs: '16GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-10', cat: 'usa-gpu', name: '⚡ NVIDIA RTX 4090 (24GB)', price: 833, cycle: '/hour', specs: '24GB GPU VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-11', cat: 'usa-gpu', name: '⚡ NVIDIA A4000 (16GB)', price: 633, cycle: '/hour', specs: '16GB RTX Pro VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-12', cat: 'usa-gpu', name: '⚡ NVIDIA A4500 (20GB)', price: 671, cycle: '/hour', specs: '20GB RTX Pro VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-13', cat: 'usa-gpu', name: '⚡ NVIDIA A5000 (24GB)', price: 729, cycle: '/hour', specs: '24GB RTX Pro VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-14', cat: 'usa-gpu', name: '⚡ NVIDIA A6000 (48GB)', price: 862, cycle: '/hour', specs: '48GB RTX Pro VRAM • Dedicated GPU • NVMe SSD • Hourly Billing' },
+            { id: 'gpu-15', cat: 'usa-gpu', name: '⚡ NVIDIA L4 (24GB)', price: 767, cycle: '/hour', specs: '24GB NVIDIA L-Series VRAM • Dedicated GPU • NVMe SSD' },
+            { id: 'gpu-16', cat: 'usa-gpu', name: '⚡ NVIDIA V100 (16GB)', price: 710, cycle: '/hour', specs: '16GB Tensor Core VRAM • Dedicated GPU • NVMe SSD • Hourly' }
+        ];
+
+        const LOCKED_MAIN_ADMIN = {
+            id: 'usr-main-admin',
+            name: 'SarthakMain',
+            email: 'sarthak@gmail.com',
+            password: 'vizion',
+            role: 'main_admin',
+            createdAt: new Date().toLocaleString()
+        };
+
+        const appState = {
+            plans: [...DEFAULT_PLANS],
+            activeLocation: 'india-ryzen',
+            activeAdminTab: 'overview',
+            currentUser: null,
+            selectedPlanForBuy: null,
+            specialOffer: {
+                title: "🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo",
+                desc: "DDR5 RAM, NVMe SSD, Dedicated IPv4 & instant deployment.",
+                cat: "india-ryzen"
+            },
+            branding: {
+                primaryColor: "#10b981",
+                secondaryColor: "#06b6d4",
+                logoUrl: "",
+                bgUrl: "",
+                bgOpacity: 25
+            },
+            aiConfig: {
+                geminiKey: NOVA_AI_KEYS.gemini,
+                groqKey: NOVA_AI_KEYS.groq,
+                provider: "gemini",
+                autoSelectModel: true,
+                selectedGeminiModel: "gemini-2.5-flash",
+                selectedGroqModel: "llama-3.3-70b-versatile",
+                manualModel: ""
+            },
+            users: [
+                { ...LOCKED_MAIN_ADMIN },
+                { id: 'usr-demo', name: 'AlexCloud', email: 'alex@demo.com', password: 'user123', role: 'client', createdAt: new Date().toLocaleString() }
+            ],
+            orders: [
+                {
+                    id: 'ORD-1042',
+                    userId: 'usr-demo',
+                    userName: 'AlexCloud',
+                    planName: '⚡ Ryzen - 16',
+                    category: '🇮🇳 India AMD Ryzen 9 9950X',
+                    price: 1899,
+                    cycle: '/month',
+                    os: 'Ubuntu 24.04 LTS',
+                    payment: 'USDT (TRC20)',
+                    status: 'Active',
+                    expiresAt: '05 Jan 2027',
+                    vpsDetails: {
+                        ip: '103.214.48.92',
+                        username: 'root',
+                        rootPass: 'NovaRyz#9950x',
+                        panelOrNotes: 'OVH DDoS Shield Enabled • SSH Port 22'
+                    },
+                    createdAt: new Date().toLocaleString()
+                }
+            ],
+            tickets: [
+                {
+                    id: 'TKT-2091',
+                    userId: 'usr-demo',
+                    userName: 'AlexCloud',
+                    subject: 'Noida Ryzen-16 Root Setup Confirmation',
+                    priority: 'Normal',
+                    status: 'Open',
+                    messages: [
+                        { sender: 'AlexCloud', role: 'client', text: 'Hi team, my Noida Ryzen-16 server details are visible in My Panel. Thanks!' },
+                        { sender: 'SarthakMain', role: 'admin', text: 'Glad to help! Let us know if you need snapshots or firewall rules.' }
+                    ]
+                }
+            ],
+            reviews: [
+                { name: 'RohanK', plan: '🇮🇳 India Ryzen-16', rating: 5, text: 'Super fast DDR5 & NVMe speeds in Noida. Zero lag on our game & bot nodes.' },
+                { name: 'MeeraDev', plan: '🇺🇸 USA RTX 4090', rating: 5, text: 'Hourly GPU billing is super convenient for model testing and instant setup.' },
+                { name: 'VikramS', plan: '🇩🇪 Germany PRO', rating: 5, text: 'Great budget VPS pricing in Frankfurt with clean root access and quick tickets.' },
+                { name: 'AnanyaC', plan: '🇮🇳 Mumbai EPYC-32', rating: 4, text: 'Solid EPYC multi-core performance and helpful support when setting up.' },
+                { name: 'KaranT', plan: '🇹🇼 Taiwan ELITE', rating: 5, text: 'Smooth APAC routing and transparent pricing with crypto payment options.' }
+            ],
+            logs: []
+        };
+
+        function enforceLockedAdmin() {
+            appState.users = appState.users.filter(u => u.id !== 'usr-main-admin' && u.email.toLowerCase() !== LOCKED_MAIN_ADMIN.email);
+            appState.users.unshift({ ...LOCKED_MAIN_ADMIN });
+            if (appState.currentUser && appState.currentUser.id === 'usr-main-admin') {
+                appState.currentUser = { ...LOCKED_MAIN_ADMIN };
+            }
+        }
+
+        function saveStateToStorage() {
+            try {
+                enforceLockedAdmin();
+                const payload = {
+                    plans: appState.plans,
+                    activeLocation: appState.activeLocation,
+                    specialOffer: appState.specialOffer,
+                    branding: appState.branding,
+                    aiConfig: appState.aiConfig,
+                    users: appState.users,
+                    orders: appState.orders,
+                    tickets: appState.tickets,
+                    reviews: appState.reviews,
+                    logs: appState.logs
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (_) {}
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.plans) && parsed.plans.length) appState.plans = parsed.plans;
+                if (parsed.activeLocation && LOCATIONS[parsed.activeLocation]) appState.activeLocation = parsed.activeLocation;
+                if (parsed.specialOffer) appState.specialOffer = { ...appState.specialOffer, ...parsed.specialOffer };
+                if (parsed.branding) appState.branding = { ...appState.branding, ...parsed.branding };
+                if (parsed.aiConfig) appState.aiConfig = { ...appState.aiConfig, ...parsed.aiConfig };
+                if (Array.isArray(parsed.users) && parsed.users.length) appState.users = parsed.users;
+                if (Array.isArray(parsed.orders)) appState.orders = parsed.orders;
+                if (Array.isArray(parsed.tickets)) appState.tickets = parsed.tickets;
+                if (Array.isArray(parsed.reviews) && parsed.reviews.length) appState.reviews = parsed.reviews;
+                if (Array.isArray(parsed.logs)) appState.logs = parsed.logs;
+                enforceLockedAdmin();
+            } catch (_) {}
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'border-emerald-500/40 bg-emerald-950/90 text-emerald-200',
+                error: 'border-rose-500/40 bg-rose-950/90 text-rose-200',
+                info: 'border-cyan-500/40 bg-slate-900/95 text-cyan-200'
+            };
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md ${colors[type] || colors.info}`;
+            toast.innerText = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 2800);
+        }
+
+        function scrollToElement(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function setPreviewNode(key) {
+            const presets = {
+                noida: {
+                    title: '🇮🇳 India Noida — Ryzen 9 9950X',
+                    cpu: '24%',
+                    storage: 'NVMe',
+                    shield: 'OVH DDoS',
+                    code: 'in-noid',
+                    spec: 'Ryzen 9 9950X • DDR5 • Up to 5 Gbps • Root Access'
+                },
+                mumbai: {
+                    title: '🇮🇳 India Mumbai — AMD EPYC 7K62',
+                    cpu: '31%',
+                    storage: 'NVMe SSD',
+                    shield: '2 Gbps',
+                    code: 'in-mum',
+                    spec: 'AMD EPYC 7K62 • Dedicated IPv4 • Unmetered BW'
+                },
+                germany: {
+                    title: '🇩🇪 Germany — Frankfurt Budget VPS',
+                    cpu: '19%',
+                    storage: 'NVMe',
+                    shield: 'IPv4+NAT',
+                    code: 'de-fra',
+                    spec: 'Up to 180GB RAM / 32 vCore • Pterodactyl Ready'
+                },
+                gpu: {
+                    title: '🇺🇸 USA — NVIDIA GPU Cloud',
+                    cpu: '42%',
+                    storage: 'NVMe SSD',
+                    shield: 'Hourly',
+                    code: 'us-gpu',
+                    spec: 'T4 • RTX 3060–4090 • A4000–A6000 • L4 • V100'
+                }
+            };
+            const p = presets[key] || presets.noida;
+            document.getElementById('preview-node-title').innerText = p.title;
+            document.getElementById('preview-cpu').innerText = p.cpu;
+            document.getElementById('preview-storage').innerText = p.storage;
+            document.getElementById('preview-shield').innerText = p.shield;
+            document.getElementById('preview-region-code').innerText = p.code;
+            document.getElementById('preview-spec-line').innerText = p.spec;
+
+            document.querySelectorAll('.prev-node-btn').forEach(btn => {
+                btn.className = 'prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-950 text-slate-400 hover:text-white border border-white/10';
+            });
+            const activeBtn = document.getElementById(`prev-btn-${key}`);
+            if (activeBtn) {
+                activeBtn.className = 'prev-node-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/10 accent-text border border-white/15';
+            }
+        }
+
+        function isAdminRole(role) {
+            return role === 'main_admin' || role === 'normal_admin' || role === 'admin';
+        }
+
+        function addLog(action, detail) {
+            appState.logs.unshift({
+                time: new Date().toLocaleTimeString(),
+                action,
+                detail
+            });
+            if (appState.logs.length > 100) appState.logs.pop();
+            saveStateToStorage();
+        }
+
+        // Opening Loader
+        function dismissOpeningLoader() {
+            const loader = document.getElementById('nova-opening-loader');
+            if (loader) loader.classList.add('hidden-loader');
+        }
+
+        function runOpeningLoader() {
+            const statusEl = document.getElementById('loader-status-text');
+            const barEl = document.getElementById('loader-progress-bar');
+            const steps = [
+                { p: '35%', t: 'Connecting Frankfurt, Taiwan & India Nodes...' },
+                { p: '70%', t: 'Loading VPS & NVIDIA GPU Catalog...' },
+                { p: '100%', t: 'Nova Cloud Ready!' }
+            ];
+            let idx = 0;
+            const timer = setInterval(() => {
+                if (idx < steps.length) {
+                    if (barEl) barEl.style.width = steps[idx].p;
+                    if (statusEl) statusEl.innerText = steps[idx].t;
+                    idx++;
+                } else {
+                    clearInterval(timer);
+                    setTimeout(dismissOpeningLoader, 220);
+                }
+            }, 240);
+            setTimeout(dismissOpeningLoader, 1500);
+        }
+
+        // Dark / Bright Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            const isDark = html.classList.toggle('dark');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+            }
+            showToast(isDark ? 'Dark Theme enabled' : 'Bright Theme enabled', 'info');
+        }
+
+        // Website Color Customization
+        function setThemeColor(primaryHex, secondaryHex = null) {
+            appState.branding.primaryColor = primaryHex;
+            if (secondaryHex) appState.branding.secondaryColor = secondaryHex;
+            document.documentElement.style.setProperty('--nova-accent', appState.branding.primaryColor);
+            document.documentElement.style.setProperty('--nova-accent-2', appState.branding.secondaryColor);
+            const quickPicker = document.getElementById('quick-color-picker');
+            if (quickPicker) quickPicker.value = appState.branding.primaryColor;
+            const pInput = document.getElementById('brand-primary-color');
+            if (pInput) pInput.value = appState.branding.primaryColor;
+            const sInput = document.getElementById('brand-secondary-color');
+            if (sInput) sInput.value = appState.branding.secondaryColor;
+            saveStateToStorage();
+        }
+
+        function applyColorPreset(primaryHex, secondaryHex) {
+            setThemeColor(primaryHex, secondaryHex);
+            showToast('Theme color preset applied!', 'success');
+        }
+
+        // Admin Sidebar Tab Switcher
+        function switchAdminTab(tabName) {
+            appState.activeAdminTab = tabName;
+            const tabs = ['overview', 'plans', 'orders', 'tickets', 'branding', 'ai', 'logs'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`adm-section-${t}`);
+                if (sec) sec.classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`adm-tab-${t}`);
+                if (btn) {
+                    btn.className = t === tabName
+                        ? 'adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 transition'
+                        : 'adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/[0.05] transition';
+                }
+            });
+        }
+
+        function exitAdminPanel() {
+            switchView('home');
+        }
+
+        // View Navigation
+        function switchView(viewName, scrollTargetId = null) {
+            const isAdminView = viewName === 'admin';
+            const navbar = document.getElementById('main-navbar');
+            const footer = document.getElementById('main-footer');
+            const aiWidget = document.getElementById('nova-ai-widget');
+            const specialBanner = document.getElementById('special-offer-banner');
+            const mainWrap = document.getElementById('main-content-wrap');
+
+            if (navbar) navbar.classList.toggle('hidden', isAdminView);
+            if (footer) footer.classList.toggle('hidden', isAdminView);
+            if (aiWidget) aiWidget.classList.toggle('hidden', isAdminView);
+            if (specialBanner) specialBanner.classList.toggle('hidden', isAdminView);
+            if (mainWrap) {
+                mainWrap.classList.toggle('py-8', !isAdminView);
+                mainWrap.classList.toggle('py-5', isAdminView);
+            }
+
+            ['home', 'dashboard', 'admin'].forEach(v => {
+                const sec = document.getElementById(`view-${v}`);
+                if (sec) sec.classList.toggle('hidden', v !== viewName);
+                const btn = document.getElementById(`nav-${v}`);
+                if (btn) {
+                    btn.classList.toggle('bg-white/[0.07]', v === viewName);
+                    btn.classList.toggle('text-white', v === viewName);
+                }
+            });
+
+            if (viewName === 'home') {
+                renderLocationCards();
+                renderPlansGrid();
+                renderSlidingReviews();
+                if (scrollTargetId) {
+                    setTimeout(() => scrollToElement(scrollTargetId), 60);
+                }
+            } else if (viewName === 'dashboard') {
+                renderClientDashboard();
+            } else if (viewName === 'admin') {
+                renderAdminView();
+            }
+        }
+
+        // Step 1: Location Cards
+        function renderLocationCards() {
+            const grid = document.getElementById('location-cards-grid');
+            if (!grid) return;
+
+            const themes = {
+                'germany': {
+                    bannerBg: 'linear-gradient(135deg, #064e3b 0%, #0f172a 65%, #111827 100%)',
+                    accentText: 'text-emerald-400',
+                    btnClass: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/20',
+                    pillText: 'POPULAR EU'
+                },
+                'taiwan': {
+                    bannerBg: 'linear-gradient(135deg, #1d4ed8 0%, #0f172a 65%, #111827 100%)',
+                    accentText: 'text-sky-400',
+                    btnClass: 'bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-sky-500/20',
+                    pillText: 'APAC NODE'
+                },
+                'india-intel': {
+                    bannerBg: 'linear-gradient(135deg, #6d28d9 0%, #1e1b4b 60%, #0f172a 100%)',
+                    accentText: 'text-purple-400',
+                    btnClass: 'bg-purple-500 hover:bg-purple-400 text-white shadow-purple-500/20',
+                    pillText: 'DELHI 2 GBPS'
+                },
+                'india-epyc': {
+                    bannerBg: 'linear-gradient(135deg, #0369a1 0%, #0f172a 65%, #111827 100%)',
+                    accentText: 'text-cyan-400',
+                    btnClass: 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-cyan-500/20',
+                    pillText: 'MUMBAI EPYC'
+                },
+                'india-ryzen': {
+                    bannerBg: 'linear-gradient(135deg, #047857 0%, #065f46 45%, #0f172a 100%)',
+                    accentText: 'text-emerald-400',
+                    btnClass: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/25',
+                    pillText: 'OVH DDOS • 5G'
+                },
+                'usa-gpu': {
+                    bannerBg: 'linear-gradient(135deg, #9d174d 0%, #311042 55%, #0f172a 100%)',
+                    accentText: 'text-pink-400',
+                    btnClass: 'bg-gradient-to-r from-purple-500 to-cyan-400 hover:opacity-95 text-slate-950 shadow-purple-500/20',
+                    pillText: 'HOURLY GPU'
+                }
+            };
+
+            grid.innerHTML = Object.values(LOCATIONS).map(loc => {
+                const locPlans = appState.plans.filter(p => p.cat === loc.id);
+                const minPrice = locPlans.length ? Math.min(...locPlans.map(p => Number(p.price) || 0)) : 0;
+                const cycleLabel = loc.id === 'usa-gpu' ? '/hour' : '/month';
+                const isSelected = appState.activeLocation === loc.id;
+                const th = themes[loc.id] || themes['germany'];
+
+                return `
+                    <div onclick="selectLocationAndScroll('${loc.id}')" class="cursor-pointer nova-card rounded-2xl p-5 flex flex-col justify-between gap-4 ${isSelected ? 'ring-2 ring-emerald-400 border-emerald-400/50' : ''}">
+                        <div class="space-y-3.5">
+                            <div class="loc-banner-art" style="background: ${th.bannerBg};">
+                                <div class="loc-banner-grid"></div>
+                                <div class="relative z-10 flex items-center justify-between gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-black/40 border border-white/15 flex items-center justify-center text-base">${loc.flag}</span>
+                                    <span class="text-[10px] font-mono font-extrabold uppercase px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950">${th.pillText}</span>
+                                </div>
+                                <div class="relative z-10 flex items-end justify-between">
+                                    <span class="font-display font-bold text-sm text-white tracking-wide drop-shadow">${loc.city}</span>
+                                    <span class="font-mono text-[10px] text-white/80 bg-black/35 px-2 py-0.5 rounded">${locPlans.length} plans</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <h3 class="font-display text-lg font-bold ${th.accentText}">${loc.name}</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${loc.desc}</p>
+                            </div>
+
+                            <ul class="space-y-1.5 text-xs text-slate-300">
+                                ${loc.highlights.map(h => `<li class="flex items-center gap-2"><i class="fa-regular fa-circle-check ${th.accentText} text-xs shrink-0"></i><span>${h}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="space-y-3 pt-2 border-t border-white/[0.07]">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-[11px] text-slate-400">Starting from</span>
+                                <span class="font-mono text-lg font-extrabold text-white">₹${minPrice.toLocaleString('en-IN')}<span class="text-[11px] font-normal text-slate-400">${cycleLabel}</span></span>
+                            </div>
+                            <button type="button" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs shadow-lg transition flex items-center justify-center gap-1.5 ${th.btnClass}">
+                                <span>Get Started</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectLocationAndScroll(locId) {
+            if (!LOCATIONS[locId]) return;
+            appState.activeLocation = locId;
+            saveStateToStorage();
+            renderLocationCards();
+            renderPlansGrid();
+            scrollToElement('pricing-section');
+        }
+
+        // Step 2: Plans Grid
+        function renderPlansGrid() {
+            const grid = document.getElementById('plans-grid');
+            if (!grid) return;
+
+            const loc = LOCATIONS[appState.activeLocation] || LOCATIONS['india-ryzen'];
+            document.getElementById('active-location-heading').innerText = `${loc.flag} ${loc.name} — ${loc.city}`;
+            document.getElementById('active-location-meta').innerText = `${loc.tag} • Select any plan to buy directly`;
+
+            const query = (document.getElementById('plan-search-input')?.value || '').trim().toLowerCase();
+            const sortVal = document.getElementById('plan-sort-select')?.value || 'default';
+
+            let list = appState.plans.filter(p => p.cat === appState.activeLocation);
+            if (query) {
+                list = list.filter(p =>
+                    p.name.toLowerCase().includes(query) ||
+                    p.specs.toLowerCase().includes(query) ||
+                    String(p.price).includes(query)
+                );
+            }
+            if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
+            if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full nova-card rounded-2xl p-8 text-center text-sm text-slate-400">No plans match your filter in this location.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(plan => {
+                const specParts = plan.specs.split('•').map(s => s.trim()).filter(Boolean);
+                return `
+                    <div class="nova-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-display font-bold text-base text-white">${plan.name}</h3>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-slate-300">${loc.flag}</span>
+                            </div>
+
+                            <div class="font-mono text-2xl font-extrabold text-white">
+                                ₹${Number(plan.price).toLocaleString('en-IN')}<span class="text-xs font-normal text-slate-400">${plan.cycle}</span>
+                            </div>
+
+                            <ul class="space-y-1.5 text-xs text-slate-300 pt-1 border-t border-white/[0.06]">
+                                ${specParts.map(sp => `<li class="flex items-start gap-2"><i class="fa-solid fa-bolt accent-text text-[10px] mt-1"></i><span>${sp}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <button onclick="openBuyModal('${plan.id}')" class="w-full py-2.5 rounded-xl accent-btn font-bold text-xs transition">
+                            Buy Plan Now
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Sliding Reviews
+        function renderSlidingReviews() {
+            const track = document.getElementById('sliding-reviews-track');
+            if (!track) return;
+            const source = appState.reviews.length ? [...appState.reviews, ...appState.reviews] : [];
+            track.innerHTML = source.map(r => {
+                const stars = '★'.repeat(r.rating) + '☆'.repeat(Math.max(0, 5 - r.rating));
+                return `
+                    <div class="w-72 sm:w-80 shrink-0 nova-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-amber-400 font-mono tracking-wider">${stars}</span>
+                                <span class="text-[10px] font-mono accent-text">${r.plan}</span>
+                            </div>
+                            <p class="text-xs text-slate-200 leading-relaxed">"${r.text}"</p>
+                        </div>
+                        <div class="text-xs font-bold text-white border-t border-white/[0.06] pt-2">— ${r.name}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleAddReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('review-name').value.trim();
+            const plan = document.getElementById('review-plan').value.trim();
+            const rating = Number(document.getElementById('review-rating').value) || 5;
+            const text = document.getElementById('review-comment').value.trim();
+            if (!name || !text) return;
+
+            appState.reviews.unshift({ name, plan, rating, text });
+            renderSlidingReviews();
+            addLog('REVIEW_ADDED', `${name} posted a ${rating}★ review for ${plan}`);
+            e.target.reset();
+            showToast('Review added to the sliding showcase!', 'success');
+        }
+
+        // Modals & Auth
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        }
+
+        function openAuthModal(mode = 'login') {
+            setAuthTab(mode);
+            openModal('auth-modal');
+        }
+
+        function setAuthTab(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('auth-modal-title').innerText = isLogin ? 'Sign In to Nova Cloud' : 'Create Nova Cloud Account';
+            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+            document.getElementById('register-form').classList.toggle('hidden', isLogin);
+            document.getElementById('tab-login').className = isLogin ? 'py-2 rounded-lg accent-btn' : 'py-2 rounded-lg text-slate-400 hover:text-white';
+            document.getElementById('tab-register').className = !isLogin ? 'py-2 rounded-lg accent-btn' : 'py-2 rounded-lg text-slate-400 hover:text-white';
+        }
+
+        function syncAuthUi() {
+            enforceLockedAdmin();
+            const loggedIn = Boolean(appState.currentUser);
+            document.getElementById('auth-buttons').classList.toggle('hidden', loggedIn);
+            const pill = document.getElementById('user-pill');
+            pill.classList.toggle('hidden', !loggedIn);
+            pill.classList.toggle('flex', loggedIn);
+            if (loggedIn) {
+                const roleLabel = appState.currentUser.role === 'main_admin'
+                    ? 'Main Admin'
+                    : appState.currentUser.role === 'normal_admin'
+                        ? 'Normal Admin'
+                        : 'Client';
+                document.getElementById('user-pill-name').innerText = `${appState.currentUser.name} (${roleLabel})`;
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            enforceLockedAdmin();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+            const found = appState.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+            if (!found) {
+                showToast('Invalid email or password!', 'error');
+                return;
+            }
+            appState.currentUser = found;
+            syncAuthUi();
+            closeModal('auth-modal');
+            addLog('USER_LOGIN', `${found.email} logged in (${found.role})`);
+            showToast(`Welcome back, ${found.name}!`, 'success');
+            if (isAdminRole(found.role)) {
+                switchView('admin');
+            } else {
+                switchView('dashboard');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+
+            if (appState.users.some(u => u.email.toLowerCase() === email)) {
+                showToast('An account with this email already exists!', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: 'usr-' + Date.now(),
+                name,
+                email,
+                password,
+                role: 'client',
+                createdAt: new Date().toLocaleString()
+            };
+            appState.users.push(newUser);
+            appState.currentUser = newUser;
+            syncAuthUi();
+            closeModal('auth-modal');
+            addLog('USER_REGISTER', `New user registered: ${email}`);
+            showToast('Account created! Welcome to Nova Cloud.', 'success');
+            switchView('dashboard');
+        }
+
+        function logoutUser() {
+            if (appState.currentUser) {
+                addLog('USER_LOGOUT', `${appState.currentUser.email} logged out`);
+            }
+            appState.currentUser = null;
+            syncAuthUi();
+            renderClientDashboard();
+            renderAdminView();
+            showToast('Logged out', 'info');
+        }
+
+        // Password Change in Private Client Panel
+        function handleChangePassword(e) {
+            e.preventDefault();
+            const user = appState.currentUser;
+            if (!user) return;
+            const cur = document.getElementById('current-pass-input').value;
+            const next = document.getElementById('new-pass-input').value;
+
+            if (user.id === LOCKED_MAIN_ADMIN.id) {
+                showToast('Main Admin credentials are locked by configuration.', 'error');
+                return;
+            }
+
+            if (user.password !== cur) {
+                showToast('Current password is incorrect!', 'error');
+                return;
+            }
+            user.password = next;
+            const dbUser = appState.users.find(u => u.id === user.id);
+            if (dbUser) dbUser.password = next;
+
+            e.target.reset();
+            addLog('PASSWORD_CHANGED', `${user.email} updated their password`);
+            showToast('Password changed successfully!', 'success');
+        }
+
+        // Buying a Plan
+        function openBuyModal(planId) {
+            if (!appState.currentUser) {
+                showToast('Please register or log in first to buy a plan.', 'info');
+                openAuthModal('register');
+                return;
+            }
+            const plan = appState.plans.find(p => p.id === planId);
+            if (!plan) return;
+            appState.selectedPlanForBuy = plan;
+            const loc = LOCATIONS[plan.cat] || { flag: '🌐', name: plan.cat };
+
+            document.getElementById('buy-plan-summary').innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-white">${plan.name}</span>
+                    <span class="font-mono font-extrabold accent-text">₹${Number(plan.price).toLocaleString('en-IN')}${plan.cycle}</span>
+                </div>
+                <div class="text-xs text-cyan-400">${loc.flag} ${loc.name}</div>
+                <div class="text-xs text-slate-400">${plan.specs}</div>
+            `;
+            openModal('buy-modal');
+        }
+
+        function confirmPurchase(e) {
+            e.preventDefault();
+            const plan = appState.selectedPlanForBuy;
+            const user = appState.currentUser;
+            if (!plan || !user) return;
+
+            const os = document.getElementById('buy-os').value;
+            const payment = document.getElementById('buy-payment').value;
+            const notes = document.getElementById('buy-notes').value.trim() || 'Standard Setup';
+            const loc = LOCATIONS[plan.cat] || { flag: '🌐', name: plan.cat };
+            const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+            const expiryDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN');
+
+            appState.orders.unshift({
+                id: orderId,
+                userId: user.id,
+                userName: user.name,
+                planName: plan.name,
+                category: `${loc.flag} ${loc.name}`,
+                price: plan.price,
+                cycle: plan.cycle,
+                os,
+                payment,
+                status: 'Pending Provisioning',
+                expiresAt: expiryDate,
+                vpsDetails: {
+                    ip: 'Pending Admin Upload',
+                    username: os.toLowerCase().includes('windows') ? 'Administrator' : 'root',
+                    rootPass: 'Will be uploaded by Admin',
+                    panelOrNotes: notes
+                },
+                createdAt: new Date().toLocaleString()
+            });
+
+            const ticketId = 'TKT-' + Math.floor(1000 + Math.random() * 9000);
+            appState.tickets.unshift({
+                id: ticketId,
+                userId: user.id,
+                userName: user.name,
+                subject: `Order ${orderId} — ${plan.name} (${loc.name})`,
+                priority: 'High',
+                status: 'Open',
+                messages: [
+                    {
+                        sender: user.name,
+                        role: 'client',
+                        text: `Ordered ${plan.name} (₹${plan.price}${plan.cycle}) on ${loc.name}. OS: ${os}, Payment: ${payment}. Note: ${notes}`
+                    },
+                    {
+                        sender: 'Nova Cloud System',
+                        role: 'admin',
+                        text: `Order ${orderId} received! Confirm coin/network/address before sending payment. Admin will upload VPS credentials & expiry in your panel once provisioned.`
+                    }
+                ]
+            });
+
+            addLog('PLAN_BOUGHT', `${user.email} ordered ${plan.name} (${orderId})`);
+            closeModal('buy-modal');
+            e.target.reset();
+            showToast(`Order ${orderId} placed! Check My Panel.`, 'success');
+            switchView('dashboard');
+        }
+
+        // Tickets
+        function openTicketModal(defaultSubject = 'VPS Support') {
+            if (!appState.currentUser) {
+                showToast('Please log in or register to create a ticket.', 'info');
+                openAuthModal('login');
+                return;
+            }
+            document.getElementById('ticket-subject').value = defaultSubject;
+            openModal('ticket-modal');
+        }
+
+        function submitNewTicket(e) {
+            e.preventDefault();
+            const user = appState.currentUser;
+            if (!user) return;
+            const subject = document.getElementById('ticket-subject').value.trim();
+            const priority = document.getElementById('ticket-priority').value;
+            const text = document.getElementById('ticket-message').value.trim();
+            const id = 'TKT-' + Math.floor(1000 + Math.random() * 9000);
+
+            appState.tickets.unshift({
+                id,
+                userId: user.id,
+                userName: user.name,
+                subject,
+                priority,
+                status: 'Open',
+                messages: [{ sender: user.name, role: 'client', text }]
+            });
+
+            addLog('TICKET_CREATED', `${user.email} opened ${id}: ${subject}`);
+            closeModal('ticket-modal');
+            e.target.reset();
+            showToast(`Ticket ${id} created!`, 'success');
+            if (isAdminRole(user.role)) {
+                renderAdminView();
+            } else {
+                switchView('dashboard');
+            }
+        }
+
+        function replyToTicket(ticketId, inputId, roleOverride = null) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+            const ticket = appState.tickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            const isAdminReply = roleOverride === 'admin' || (appState.currentUser && isAdminRole(appState.currentUser.role));
+            const sender = isAdminReply ? (appState.currentUser?.name || 'Admin') : (appState.currentUser?.name || ticket.userName);
+
+            ticket.messages.push({
+                sender,
+                role: isAdminReply ? 'admin' : 'client',
+                text
+            });
+            input.value = '';
+            addLog('TICKET_REPLY', `${sender} replied on ${ticketId}`);
+
+            if (appState.currentUser && isAdminRole(appState.currentUser.role)) {
+                renderAdminView();
+            }
+            renderClientDashboard();
+            showToast('Reply sent!', 'success');
+        }
+
+        function toggleTicketStatus(ticketId) {
+            const t = appState.tickets.find(item => item.id === ticketId);
+            if (!t) return;
+            t.status = t.status === 'Closed' ? 'Open' : 'Closed';
+            addLog('TICKET_STATUS', `${ticketId} marked as ${t.status}`);
+            renderAdminView();
+            renderClientDashboard();
+        }
+
+        // Private Client Dashboard
+        function renderClientDashboard() {
+            const warn = document.getElementById('client-auth-warning');
+            const content = document.getElementById('client-content');
+            if (!appState.currentUser) {
+                warn.classList.remove('hidden');
+                content.classList.add('hidden');
+                return;
+            }
+            warn.classList.add('hidden');
+            content.classList.remove('hidden');
+
+            document.getElementById('client-email-label').innerText = appState.currentUser.email;
+
+            const myOrders = appState.orders.filter(o => o.userId === appState.currentUser.id);
+            document.getElementById('my-orders-list').innerHTML = !myOrders.length
+                ? `<div class="text-xs text-slate-400 py-8 text-center">You have not purchased any plans yet.</div>`
+                : myOrders.map(o => {
+                    const det = o.vpsDetails || {};
+                    return `
+                        <div class="bg-surface-950 border border-white/[0.08] rounded-xl p-4 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold accent-text">${o.id}</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${o.status === 'Active' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${o.status}</span>
+                            </div>
+                            <div class="font-bold text-sm text-white">${o.planName} <span class="text-xs font-normal text-slate-400">• ${o.category}</span></div>
+                            <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-400">
+                                <span>OS: ${o.os}</span>
+                                <span>Payment: ${o.payment}</span>
+                                <span class="font-mono font-bold accent-text">₹${Number(o.price).toLocaleString('en-IN')}${o.cycle}</span>
+                            </div>
+                            <div class="text-xs font-mono text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                                <span>Expiry Date:</span>
+                                <span class="font-bold">${o.expiresAt || 'Pending'}</span>
+                            </div>
+                            <div class="bg-surface-900 border border-white/[0.06] rounded-xl p-3 font-mono text-xs space-y-1">
+                                <div class="text-[10px] uppercase tracking-wider text-cyan-400 font-bold">VPS Credentials (Uploaded by Admin)</div>
+                                <div><span class="text-slate-400">IPv4:</span> <span class="text-white">${det.ip || 'Pending'}</span></div>
+                                <div><span class="text-slate-400">Username:</span> <span class="accent-text">${det.username || 'root'}</span></div>
+                                <div><span class="text-slate-400">Password:</span> <span class="text-amber-300">${det.rootPass || 'Pending'}</span></div>
+                                ${det.panelOrNotes ? `<div><span class="text-slate-400">Notes:</span> <span class="text-slate-200">${det.panelOrNotes}</span></div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            const myTickets = appState.tickets.filter(t => t.userId === appState.currentUser.id);
+            document.getElementById('my-tickets-list').innerHTML = !myTickets.length
+                ? `<div class="text-xs text-slate-400 py-8 text-center">You have no tickets yet.</div>`
+                : myTickets.map(t => `
+                    <div class="bg-surface-950 border border-white/[0.08] rounded-xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-bold text-cyan-400">${t.id}</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${t.status === 'Closed' ? 'bg-slate-700 text-slate-300' : 'bg-emerald-500/20 text-emerald-300'}">${t.status}</span>
+                        </div>
+                        <div class="font-bold text-sm text-white">${t.subject}</div>
+                        <div class="space-y-1.5 max-h-36 overflow-y-auto bg-surface-900 p-2.5 rounded-lg text-xs">
+                            ${t.messages.map(m => `
+                                <div class="${m.role === 'admin' ? 'accent-text' : 'text-slate-300'}">
+                                    <span class="font-bold">${m.sender}:</span> <span>${m.text}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${t.status !== 'Closed' ? `
+                            <div class="flex gap-2">
+                                <input type="text" id="my-tkt-reply-${t.id}" placeholder="Reply to support..." class="flex-1 px-3 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
+                                <button onclick="replyToTicket('${t.id}', 'my-tkt-reply-${t.id}', 'client')" class="px-3 py-1.5 rounded-lg accent-btn font-bold text-xs">Send</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+        }
+
+        // Admin Gate & Workspace
+        function handleAdminGateLogin(e) {
+            e.preventDefault();
+            enforceLockedAdmin();
+            const email = document.getElementById('admin-gate-email').value.trim().toLowerCase();
+            const pass = document.getElementById('admin-gate-pass').value;
+            const adminUser = appState.users.find(u => u.email.toLowerCase() === email && u.password === pass && isAdminRole(u.role));
+            if (!adminUser) {
+                showToast('Invalid Admin credentials!', 'error');
+                return;
+            }
+            appState.currentUser = adminUser;
+            syncAuthUi();
+            addLog('ADMIN_LOGIN', `${adminUser.email} (${adminUser.role}) unlocked Admin Panel`);
+            showToast('Dedicated Admin Panel unlocked!', 'success');
+            renderAdminView();
+        }
+
+        function handleCreateNormalAdmin(e) {
+            e.preventDefault();
+            if (!appState.currentUser || appState.currentUser.role !== 'main_admin') {
+                showToast('Only Main Admin can create Normal Admins!', 'error');
+                return;
+            }
+            const name = document.getElementById('new-staff-name').value.trim();
+            const email = document.getElementById('new-staff-email').value.trim().toLowerCase();
+            const password = document.getElementById('new-staff-pass').value;
+
+            if (appState.users.some(u => u.email.toLowerCase() === email)) {
+                showToast('Email already exists!', 'error');
+                return;
+            }
+
+            appState.users.unshift({
+                id: 'usr-staff-' + Date.now(),
+                name,
+                email,
+                password,
+                role: 'normal_admin',
+                createdAt: new Date().toLocaleString()
+            });
+
+            e.target.reset();
+            addLog('STAFF_CREATED', `Main Admin created Normal Admin: ${email}`);
+            showToast(`Normal Admin (${name}) created!`, 'success');
+            renderAdminView();
+        }
+
+        function removeNormalAdmin(userId) {
+            if (!appState.currentUser || appState.currentUser.role !== 'main_admin') {
+                showToast('Only Main Admin can remove Normal Admins!', 'error');
+                return;
+            }
+            const target = appState.users.find(u => u.id === userId);
+            if (!target || target.role !== 'normal_admin') return;
+            appState.users = appState.users.filter(u => u.id !== userId);
+            addLog('STAFF_REMOVED', `Removed Normal Admin ${target.email}`);
+            showToast('Normal Admin removed', 'info');
+            renderAdminView();
+        }
+
+        function renderAdminView() {
+            const hasAdminAccess = appState.currentUser && isAdminRole(appState.currentUser.role);
+            document.getElementById('admin-login-gate').classList.toggle('hidden', hasAdminAccess);
+            document.getElementById('admin-workspace').classList.toggle('hidden', !hasAdminAccess);
+            if (!hasAdminAccess) return;
+
+            const isMainAdmin = appState.currentUser.role === 'main_admin';
+            document.getElementById('admin-role-badge').innerText = isMainAdmin ? 'MAIN ADMIN' : 'NORMAL ADMIN';
+            document.getElementById('admin-active-identity').innerText = `Signed in as ${appState.currentUser.name} (${appState.currentUser.email})`;
+            document.getElementById('main-admin-staff-box').classList.toggle('hidden', !isMainAdmin);
+
+            const totalUsers = appState.users.length;
+            const totalPlans = appState.plans.length;
+            const totalOrders = appState.orders.length;
+            const openTickets = appState.tickets.filter(t => t.status === 'Open').length;
+
+            document.getElementById('stat-total-users').innerText = totalUsers;
+            document.getElementById('stat-total-plans').innerText = totalPlans;
+            document.getElementById('stat-total-orders').innerText = totalOrders;
+            document.getElementById('stat-open-tickets').innerText = openTickets;
+
+            document.getElementById('adm-badge-users').innerText = totalUsers;
+            document.getElementById('adm-badge-plans').innerText = totalPlans;
+            document.getElementById('adm-badge-orders').innerText = totalOrders;
+            document.getElementById('adm-badge-tickets').innerText = openTickets;
+            document.getElementById('users-count-pill').innerText = `${totalUsers} Total Users`;
+
+            switchAdminTab(appState.activeAdminTab || 'overview');
+
+            document.getElementById('brand-primary-color').value = appState.branding.primaryColor || '#10b981';
+            document.getElementById('brand-secondary-color').value = appState.branding.secondaryColor || '#06b6d4';
+            document.getElementById('brand-logo-url').value = appState.branding.logoUrl || '';
+            document.getElementById('brand-bg-url').value = appState.branding.bgUrl || '';
+            document.getElementById('brand-bg-opacity').value = appState.branding.bgOpacity || 25;
+            document.getElementById('bg-opacity-label').innerText = (appState.branding.bgOpacity || 25) + '%';
+
+            document.getElementById('special-title-input').value = appState.specialOffer.title;
+            document.getElementById('special-desc-input').value = appState.specialOffer.desc;
+            document.getElementById('special-cat-input').value = appState.specialOffer.cat;
+
+            document.getElementById('adm-gemini-key').value = appState.aiConfig.geminiKey || '';
+            document.getElementById('adm-groq-key').value = appState.aiConfig.groqKey || '';
+            document.getElementById('adm-default-provider').value = appState.aiConfig.provider || 'gemini';
+            document.getElementById('adm-auto-model-mode').value = appState.aiConfig.autoSelectModel !== false ? 'auto' : 'manual';
+            document.getElementById('adm-manual-model').value = appState.aiConfig.manualModel || '';
+            toggleManualModelInput();
+
+            document.getElementById('admin-plans-list').innerHTML = appState.plans.map(p => {
+                const loc = LOCATIONS[p.cat] || { flag: '🌐', name: p.cat };
+                return `
+                    <div class="bg-surface-950 border border-white/[0.07] rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white truncate">${p.name}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${loc.flag} ${loc.name} • <span class="accent-text font-mono">₹${p.price}${p.cycle}</span></div>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button onclick="startEditPlan('${p.id}')" title="Edit Plan" class="px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 text-xs"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deletePlan('${p.id}')" title="Delete Plan" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('admin-orders-list').innerHTML = !appState.orders.length
+                ? `<div class="text-xs text-slate-400 py-6 text-center">No orders yet.</div>`
+                : appState.orders.map(o => {
+                    const det = o.vpsDetails || {};
+                    return `
+                        <div class="bg-surface-950 border border-white/[0.08] rounded-xl p-4 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-xs font-bold accent-text">${o.id} • ${o.userName}</span>
+                                <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-[11px] bg-surface-900 border border-white/10 rounded-lg px-2 py-1 text-white">
+                                    <option ${o.status === 'Pending Provisioning' ? 'selected' : ''}>Pending Provisioning</option>
+                                    <option ${o.status === 'Active' ? 'selected' : ''}>Active</option>
+                                    <option ${o.status === 'Expired' ? 'selected' : ''}>Expired</option>
+                                </select>
+                            </div>
+                            <div class="text-xs font-bold text-white">${o.planName} — ₹${o.price}${o.cycle} <span class="font-normal text-slate-400">(${o.category})</span></div>
+                            <div class="pt-2 border-t border-white/[0.06] space-y-2 text-[11px]">
+                                <div class="text-[10px] font-mono uppercase text-cyan-400 font-bold">Upload VPS Details &amp; Expiry for User</div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" id="adm-ip-${o.id}" value="${det.ip || ''}" placeholder="IPv4 Address" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-white">
+                                    <input type="text" id="adm-exp-${o.id}" value="${o.expiresAt || ''}" placeholder="Expiry Date" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-white">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" id="adm-user-${o.id}" value="${det.username || 'root'}" placeholder="Username" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-white">
+                                    <input type="text" id="adm-pass-${o.id}" value="${det.rootPass || ''}" placeholder="Root / RDP Password" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-white">
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" id="adm-note-${o.id}" value="${det.panelOrNotes || ''}" placeholder="Port / Panel / Notes" class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-white">
+                                    <button onclick="saveOrderVpsDetails('${o.id}')" class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold shrink-0">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            document.getElementById('admin-tickets-list').innerHTML = !appState.tickets.length
+                ? `<div class="text-xs text-slate-400 py-6 text-center">No tickets found.</div>`
+                : appState.tickets.map(t => `
+                    <div class="bg-surface-950 border border-white/[0.08] rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-bold text-amber-400">${t.id} • ${t.userName}</span>
+                            <button onclick="toggleTicketStatus('${t.id}')" class="text-[10px] font-mono px-2 py-0.5 rounded-full ${t.status === 'Closed' ? 'bg-slate-700 text-slate-300' : 'bg-emerald-500/20 text-emerald-300'}">${t.status} (Toggle)</button>
+                        </div>
+                        <div class="text-xs font-bold text-white">${t.subject}</div>
+                        <div class="space-y-1 max-h-28 overflow-y-auto bg-surface-900 p-2 rounded-lg text-[11px]">
+                            ${t.messages.map(m => `<div><span class="font-bold accent-text">${m.sender}:</span> <span class="text-slate-300">${m.text}</span></div>`).join('')}
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="adm-tkt-${t.id}" placeholder="Write admin reply..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
+                            <button onclick="replyToTicket('${t.id}', 'adm-tkt-${t.id}', 'admin')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs">Reply</button>
+                        </div>
+                    </div>
+                `).join('');
+
+            document.getElementById('admin-users-list').innerHTML = appState.users.map(u => {
+                const badgeClass = u.role === 'main_admin'
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
+                    : u.role === 'normal_admin'
+                        ? 'bg-purple-500/20 text-purple-300 border border-purple-400/30'
+                        : 'bg-emerald-500/15 text-emerald-300';
+                const roleText = u.role === 'main_admin' ? 'Main Admin (Locked)' : u.role === 'normal_admin' ? 'Normal Admin' : 'User';
+                const canDeleteStaff = isMainAdmin && u.role === 'normal_admin';
+
+                return `
+                    <div class="bg-surface-950 border border-white/[0.07] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <span class="font-bold text-white">${u.name}</span>
+                            <span class="text-slate-400 font-mono ml-2">${u.email}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded ${badgeClass}">${roleText}</span>
+                            ${canDeleteStaff ? `<button onclick="removeNormalAdmin('${u.id}')" title="Remove Normal Admin" class="text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('admin-logs-list').innerHTML = !appState.logs.length
+                ? `<div class="text-slate-500">No logs recorded yet.</div>`
+                : appState.logs.map(l => `
+                    <div class="bg-surface-950 border border-white/[0.06] rounded-lg px-3 py-2 flex items-start justify-between gap-2">
+                        <div>
+                            <span class="accent-text font-bold">[${l.action}]</span>
+                            <span class="text-slate-300 ml-1">${l.detail}</span>
+                        </div>
+                        <span class="text-slate-500 shrink-0">${l.time}</span>
+                    </div>
+                `).join('');
+        }
+
+        // Branding & Special Offer
+        function applyBranding() {
+            setThemeColor(
+                appState.branding.primaryColor || '#10b981',
+                appState.branding.secondaryColor || '#06b6d4'
+            );
+
+            const logoBox = document.getElementById('brand-logo-box');
+            if (logoBox) {
+                if (appState.branding.logoUrl) {
+                    logoBox.innerHTML = `<img src="${appState.branding.logoUrl}" alt="Nova Logo" class="w-full h-full object-cover">`;
+                } else {
+                    logoBox.innerHTML = `<i class="fa-solid fa-server text-sm"></i>`;
+                }
+            }
+
+            const bgLayer = document.getElementById('custom-bg-layer');
+            if (bgLayer) {
+                if (appState.branding.bgUrl) {
+                    bgLayer.style.backgroundImage = `url("${appState.branding.bgUrl}")`;
+                    bgLayer.style.opacity = String((Number(appState.branding.bgOpacity) || 25) / 100);
+                } else {
+                    bgLayer.style.backgroundImage = 'none';
+                    bgLayer.style.opacity = '0';
+                }
+            }
+        }
+
+        function handleSaveBranding(e) {
+            e.preventDefault();
+            appState.branding.primaryColor = document.getElementById('brand-primary-color').value || '#10b981';
+            appState.branding.secondaryColor = document.getElementById('brand-secondary-color').value || '#06b6d4';
+            appState.branding.logoUrl = document.getElementById('brand-logo-url').value.trim();
+            appState.branding.bgUrl = document.getElementById('brand-bg-url').value.trim();
+            appState.branding.bgOpacity = Number(document.getElementById('brand-bg-opacity').value) || 25;
+            applyBranding();
+            saveStateToStorage();
+            addLog('BRANDING_UPDATED', `Updated colors (${appState.branding.primaryColor}), logo & background`);
+            showToast('Colors, Logo & Background applied!', 'success');
+        }
+
+        function clearBranding() {
+            appState.branding = {
+                primaryColor: '#10b981',
+                secondaryColor: '#06b6d4',
+                logoUrl: '',
+                bgUrl: '',
+                bgOpacity: 25
+            };
+            document.getElementById('brand-primary-color').value = '#10b981';
+            document.getElementById('brand-secondary-color').value = '#06b6d4';
+            document.getElementById('brand-logo-url').value = '';
+            document.getElementById('brand-bg-url').value = '';
+            document.getElementById('brand-bg-opacity').value = 25;
+            document.getElementById('bg-opacity-label').innerText = '25%';
+            applyBranding();
+            saveStateToStorage();
+            showToast('Default colors & branding restored', 'info');
+        }
+
+        function applySpecialOffer() {
+            document.getElementById('special-offer-title').innerText = appState.specialOffer.title;
+            document.getElementById('special-offer-desc').innerText = appState.specialOffer.desc;
+            const btn = document.getElementById('special-offer-btn');
+            if (btn) btn.setAttribute('onclick', `selectLocationAndScroll('${appState.specialOffer.cat}')`);
+        }
+
+        function handleSaveSpecialOffer(e) {
+            e.preventDefault();
+            appState.specialOffer = {
+                title: document.getElementById('special-title-input').value.trim(),
+                desc: document.getElementById('special-desc-input').value.trim(),
+                cat: document.getElementById('special-cat-input').value
+            };
+            applySpecialOffer();
+            saveStateToStorage();
+            addLog('SPECIAL_OFFER_UPDATED', appState.specialOffer.title);
+            showToast("Today's Special updated!", 'success');
+        }
+
+        // Plan CRUD
+        function handleSavePlan(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-plan-id').value;
+            const cat = document.getElementById('plan-cat').value;
+            const name = document.getElementById('plan-name').value.trim();
+            const price = Number(document.getElementById('plan-price').value);
+            const cycle = document.getElementById('plan-cycle').value;
+            const specs = document.getElementById('plan-specs').value.trim();
+
+            if (!name || !price || !specs) return;
+
+            if (editId) {
+                const idx = appState.plans.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    appState.plans[idx] = { ...appState.plans[idx], cat, name, price, cycle, specs };
+                    addLog('PLAN_UPDATED', `Updated plan ${name} (₹${price}${cycle})`);
+                    showToast('Plan updated!', 'success');
+                }
+            } else {
+                const newPlan = {
+                    id: 'custom-' + Date.now(),
+                    cat,
+                    name,
+                    price,
+                    cycle,
+                    specs
+                };
+                appState.plans.unshift(newPlan);
+                addLog('PLAN_ADDED', `Added plan ${name} (₹${price}${cycle}) in ${cat}`);
+                showToast('New plan added!', 'success');
+            }
+
+            resetPlanForm();
+            renderLocationCards();
+            renderPlansGrid();
+            renderAdminView();
+        }
+
+        function startEditPlan(planId) {
+            const plan = appState.plans.find(p => p.id === planId);
+            if (!plan) return;
+            document.getElementById('edit-plan-id').value = plan.id;
+            document.getElementById('plan-cat').value = plan.cat;
+            document.getElementById('plan-name').value = plan.name;
+            document.getElementById('plan-price').value = plan.price;
+            document.getElementById('plan-cycle').value = plan.cycle;
+            document.getElementById('plan-specs').value = plan.specs;
+            document.getElementById('plan-form-heading').innerHTML = `<i class="fa-solid fa-pen text-cyan-400"></i> Edit Plan: ${plan.name}`;
+            document.getElementById('plan-submit-btn').innerText = 'Save Changes';
+            document.getElementById('cancel-edit-plan-btn').classList.remove('hidden');
+        }
+
+        function resetPlanForm() {
+            document.getElementById('edit-plan-id').value = '';
+            document.getElementById('plan-name').value = '';
+            document.getElementById('plan-price').value = '';
+            document.getElementById('plan-specs').value = '';
+            document.getElementById('plan-form-heading').innerHTML = `<i class="fa-solid fa-plus-circle accent-text"></i> Add New VPS / GPU Plan`;
+            document.getElementById('plan-submit-btn').innerText = 'Add Plan';
+            document.getElementById('cancel-edit-plan-btn').classList.add('hidden');
+        }
+
+        function deletePlan(planId) {
+            const target = appState.plans.find(p => p.id === planId);
+            appState.plans = appState.plans.filter(p => p.id !== planId);
+            addLog('PLAN_DELETED', `Deleted plan ${target ? target.name : planId}`);
+            renderLocationCards();
+            renderPlansGrid();
+            renderAdminView();
+            showToast('Plan removed', 'info');
+        }
+
+        function resetAllDefaultPlans() {
+            appState.plans = [...DEFAULT_PLANS];
+            resetPlanForm();
+            addLog('PLANS_RESET', 'Restored all 49 default Nova Cloud plans');
+            renderLocationCards();
+            renderPlansGrid();
+            renderAdminView();
+            showToast('All 49 default plans restored!', 'success');
+        }
+
+        // Order & VPS Detail Management by Admin
+        function updateOrderStatus(orderId, newStatus) {
+            const order = appState.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.status = newStatus;
+            addLog('ORDER_STATUS', `${orderId} status changed to ${newStatus}`);
+            showToast(`Order ${orderId} marked as ${newStatus}`, 'info');
+        }
+
+        function saveOrderVpsDetails(orderId) {
+            const order = appState.orders.find(o => o.id === orderId);
+            if (!order) return;
+            const ip = document.getElementById(`adm-ip-${orderId}`)?.value.trim() || '';
+            const expiresAt = document.getElementById(`adm-exp-${orderId}`)?.value.trim() || '';
+            const username = document.getElementById(`adm-user-${orderId}`)?.value.trim() || 'root';
+            const rootPass = document.getElementById(`adm-pass-${orderId}`)?.value.trim() || '';
+            const panelOrNotes = document.getElementById(`adm-note-${orderId}`)?.value.trim() || '';
+
+            order.expiresAt = expiresAt;
+            order.status = 'Active';
+            order.vpsDetails = { ip, username, rootPass, panelOrNotes };
+            addLog('VPS_DETAILS_UPLOADED', `Uploaded VPS details & expiry (${expiresAt}) for ${orderId}`);
+            renderAdminView();
+            renderClientDashboard();
+            showToast(`VPS credentials & expiry saved for ${orderId}!`, 'success');
+        }
+
+        // Nova AI Widget, Admin Key Config & Automatic Model Selection
+        function getAiKeyForProvider(provider) {
+            if (provider === 'groq') {
+                return (appState.aiConfig?.groqKey || '').trim();
+            }
+            return (appState.aiConfig?.geminiKey || '').trim();
+        }
+
+        function getActiveModelForProvider(provider) {
+            if (appState.aiConfig?.autoSelectModel === false && (appState.aiConfig?.manualModel || '').trim()) {
+                return appState.aiConfig.manualModel.trim();
+            }
+            return provider === 'groq'
+                ? (appState.aiConfig?.selectedGroqModel || 'llama-3.3-70b-versatile')
+                : (appState.aiConfig?.selectedGeminiModel || 'gemini-2.5-flash');
+        }
+
+        function toggleManualModelInput() {
+            const mode = document.getElementById('adm-auto-model-mode')?.value || 'auto';
+            const box = document.getElementById('adm-manual-model-box');
+            if (box) box.classList.toggle('hidden', mode !== 'manual');
+        }
+
+        function handleSaveAiConfig(e) {
+            e.preventDefault();
+            appState.aiConfig.geminiKey = document.getElementById('adm-gemini-key').value.trim();
+            appState.aiConfig.groqKey = document.getElementById('adm-groq-key').value.trim();
+            appState.aiConfig.provider = document.getElementById('adm-default-provider').value;
+            appState.aiConfig.autoSelectModel = document.getElementById('adm-auto-model-mode').value === 'auto';
+            appState.aiConfig.manualModel = document.getElementById('adm-manual-model').value.trim();
+
+            const widgetProv = document.getElementById('nova-ai-provider');
+            if (widgetProv) widgetProv.value = appState.aiConfig.provider;
+
+            saveStateToStorage();
+            updateActiveApiKeyDisplay();
+            addLog('AI_CONFIG_UPDATED', `Saved AI keys & mode (${appState.aiConfig.provider}, auto=${appState.aiConfig.autoSelectModel})`);
+            showToast('AI API keys & model settings saved!', 'success');
+            autoSelectAiModel(false);
+        }
+
+        async function autoSelectAiModel(showFeedback = true) {
+            const provider = document.getElementById('nova-ai-provider')?.value || appState.aiConfig.provider || 'gemini';
+            const key = getAiKeyForProvider(provider);
+            if (!key) {
+                if (showFeedback) showToast(`No ${provider.toUpperCase()} API key configured in Admin Panel.`, 'error');
+                updateActiveApiKeyDisplay();
+                return;
+            }
+
+            try {
+                if (provider === 'groq') {
+                    const res = await fetch('https://api.groq.com/openai/v1/models', {
+                        headers: { 'Authorization': `Bearer ${key}` }
+                    });
+                    const data = await res.json();
+                    const models = Array.isArray(data?.data) ? data.data.map(m => m.id) : [];
+                    const preferred = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gemma2-9b-it'];
+                    const picked = preferred.find(p => models.includes(p)) || models[0] || 'llama-3.3-70b-versatile';
+                    appState.aiConfig.selectedGroqModel = picked;
+                } else {
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+                    const data = await res.json();
+                    const available = Array.isArray(data?.models)
+                        ? data.models
+                            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                            .map(m => m.name.replace(/^models\//, ''))
+                        : [];
+                    const preferred = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+                    const picked = preferred.find(p => available.includes(p)) || available[0] || 'gemini-2.5-flash';
+                    appState.aiConfig.selectedGeminiModel = picked;
+                }
+                saveStateToStorage();
+                updateActiveApiKeyDisplay();
+                if (showFeedback) {
+                    showToast(`Auto-selected model: ${getActiveModelForProvider(provider)}`, 'success');
+                }
+            } catch (_) {
+                updateActiveApiKeyDisplay();
+                if (showFeedback) {
+                    showToast(`Using fallback model: ${getActiveModelForProvider(provider)}`, 'info');
+                }
+            }
+        }
+
+        function onWidgetProviderChange() {
+            const prov = document.getElementById('nova-ai-provider')?.value || 'gemini';
+            appState.aiConfig.provider = prov;
+            saveStateToStorage();
+            updateActiveApiKeyDisplay();
+        }
+
+        function maskApiKey(key) {
+            if (!key || key.length < 8) return 'Not Configured';
+            return `${key.slice(0, 8)}...${key.slice(-6)}`;
+        }
+
+        function updateActiveApiKeyDisplay() {
+            const provider = document.getElementById('nova-ai-provider')?.value || appState.aiConfig.provider || 'gemini';
+            const provSelect = document.getElementById('nova-ai-provider');
+            if (provSelect && provSelect.value !== provider) provSelect.value = provider;
+
+            const key = getAiKeyForProvider(provider);
+            const activeModel = getActiveModelForProvider(provider);
+
+            const keyLabel = document.getElementById('nova-ai-active-key-label');
+            if (keyLabel) {
+                keyLabel.innerText = `${provider.toUpperCase()} • ${maskApiKey(key)}`;
+            }
+
+            const modelLabel = document.getElementById('nova-ai-active-model-label');
+            if (modelLabel) {
+                const modeTag = appState.aiConfig.autoSelectModel !== false ? 'Auto' : 'Manual';
+                modelLabel.innerText = `${activeModel} (${modeTag})`;
+            }
+        }
+
+        function toggleAiPanel() {
+            const panel = document.getElementById('nova-ai-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                updateActiveApiKeyDisplay();
+            }
+        }
+
+        function appendAiMessage(sender, htmlText) {
+            const box = document.getElementById('nova-ai-messages');
+            if (!box) return;
+            const el = document.createElement('div');
+            el.className = sender === 'user'
+                ? 'ml-auto accent-btn font-medium rounded-xl p-2.5 max-w-[85%]'
+                : 'mr-auto bg-surface-850 border border-white/[0.06] text-slate-200 rounded-xl p-2.5 max-w-[90%] leading-relaxed';
+            el.innerHTML = htmlText;
+            box.appendChild(el);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function fallbackAiAnswer(q) {
+            const lower = q.toLowerCase();
+            if (lower.includes('gpu') || lower.includes('4090') || lower.includes('rtx') || lower.includes('a6000') || lower.includes('l4') || lower.includes('v100')) {
+                return '<b>USA NVIDIA GPU VPS:</b> Hourly billing starting ₹543/hr (T4 16GB), RTX 4090 24GB at ₹833/hr, A6000 48GB at ₹862/hr, L4 24GB at ₹767/hr, and V100 16GB at ₹710/hr.';
+            }
+            if (lower.includes('india') || lower.includes('ryzen') || lower.includes('epyc') || lower.includes('intel')) {
+                return '<b>India VPS Locations:</b><br>• Noida Ryzen 9 9950X (₹699–₹6,199/mo, 5 Gbps, OVH DDoS Shield)<br>• Mumbai EPYC 7K62 (₹600–₹3,200/mo, 2 Gbps)<br>• Delhi Intel Platinum (₹500–₹2,700/mo, 2 Gbps)';
+            }
+            if (lower.includes('germany') || lower.includes('taiwan')) {
+                return '<b>Budget VPS:</b> Germany starts at ₹699/mo and Taiwan starts at ₹899/mo with Public IPv4 + NAT, NVMe storage, and full root access.';
+            }
+            return 'Nova Cloud offers VPS in Germany, Taiwan, India (Delhi, Mumbai, Noida) and hourly NVIDIA GPUs in USA. Select a location above or open a ticket for custom help!';
+        }
+
+        async function handleAiSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('nova-ai-input');
+            const promptText = input.value.trim();
+            if (!promptText) return;
+            input.value = '';
+            appendAiMessage('user', promptText);
+
+            const provider = document.getElementById('nova-ai-provider')?.value || appState.aiConfig.provider || 'gemini';
+            const activeKey = getAiKeyForProvider(provider);
+            const activeModel = getActiveModelForProvider(provider);
+            updateActiveApiKeyDisplay();
+
+            const thinking = document.createElement('div');
+            thinking.className = 'mr-auto bg-surface-950 text-slate-400 font-mono text-[11px] rounded-xl p-2';
+            thinking.innerText = `Thinking (${activeModel})...`;
+            const box = document.getElementById('nova-ai-messages');
+            box.appendChild(thinking);
+            box.scrollTop = box.scrollHeight;
+
+            const systemPrompt = "You are Nova AI for Nova Cloud VPS & GPU Hosting. Answer concisely using INR (₹). Plans: Germany VPS (₹699–₹2,499/mo), Taiwan VPS (₹899–₹2,699/mo), India Intel Delhi (₹500–₹2,700/mo), India EPYC Mumbai (₹600–₹3,200/mo), India Ryzen 9 9950X Noida (₹699–₹6,199/mo, OVH DDoS Shield), USA GPU VPS (₹543–₹862/hr).";
+
+            try {
+                let reply = '';
+                if (!activeKey) {
+                    throw new Error('Missing API key');
+                }
+                if (provider === 'groq') {
+                    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${activeKey}`
+                        },
+                        body: JSON.stringify({
+                            model: activeModel,
+                            messages: [
+                                { role: 'system', content: systemPrompt },
+                                { role: 'user', content: promptText }
+                            ],
+                            max_tokens: 400
+                        })
+                    });
+                    const data = await res.json();
+                    reply = data?.choices?.[0]?.message?.content || '';
+                } else {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent?key=${encodeURIComponent(activeKey)}`;
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            systemInstruction: { parts: [{ text: systemPrompt }] },
+                            contents: [{ parts: [{ text: promptText }] }]
+                        })
+                    });
+                    const data = await res.json();
+                    reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                }
+                thinking.remove();
+                appendAiMessage('ai', reply ? reply.replace(/\n/g, '<br>') : fallbackAiAnswer(promptText));
+            } catch (_) {
+                thinking.remove();
+                appendAiMessage('ai', fallbackAiAnswer(promptText));
+            }
+        }
+
+        // Initial Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadStateFromStorage();
+                runOpeningLoader();
+                applyBranding();
+                applySpecialOffer();
+                updateActiveApiKeyDisplay();
+                syncAuthUi();
+                renderLocationCards();
+                renderPlansGrid();
+                renderSlidingReviews();
+                addLog('SYSTEM_BOOT', 'Nova Cloud initialized with all 49 VPS & GPU plans');
+            } catch (err) {
+                dismissOpeningLoader();
+                console.error('Initialization error:', err);
+            }
+        });
+    </script>
+</body>
+</html>
