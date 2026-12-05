@@ -96,12 +96,21 @@
             background-position: center;
             background-repeat: no-repeat;
             opacity: 0;
-            transition: opacity 0.35s ease;
+            filter: blur(var(--nova-bg-blur, 0px));
+            transition: opacity 0.35s ease, filter 0.25s ease;
+        }
+
+        /* Keep modal backdrops translucent so the custom background shows behind Login & Modals */
+        #auth-modal,
+        #social-provider-modal,
+        #buy-modal,
+        #ticket-modal {
+            background-color: rgba(3, 7, 18, 0.58) !important;
         }
 
         /* Glassmorphic Cloud Cards */
         .nova-card {
-            background: rgba(10, 15, 28, 0.86);
+            background: color-mix(in srgb, #0a0f1c calc(100% - var(--nova-bg-showthrough, 14%)), transparent);
             border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(14px);
             transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -114,7 +123,7 @@
         }
 
         .nova-card-flat {
-            background: rgba(10, 15, 28, 0.88);
+            background: color-mix(in srgb, #0a0f1c calc(100% - var(--nova-bg-showthrough, 14%)), transparent);
             border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(14px);
         }
@@ -165,7 +174,7 @@
         /* Light Theme Overrides */
         html:not(.dark) .nova-card,
         html:not(.dark) .nova-card-flat {
-            background: rgba(255, 255, 255, 0.94);
+            background: color-mix(in srgb, #ffffff calc(var(--nova-card-alpha, 86%) + 8%), transparent);
             border: 1px solid rgba(15, 23, 42, 0.1);
             box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
         }
@@ -990,54 +999,20 @@
                                     <input type="range" id="brand-bg-opacity" min="5" max="80" value="25" oninput="document.getElementById('bg-opacity-label').innerText = this.value + '%'" class="w-full mt-1 accent-emerald-500">
                                 </div>
 
-                                <div class="flex flex-wrap gap-2.5 pt-1">
-                                    <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn text-xs transition">
-                                        Save Colors &amp; Branding
-                                    </button>
-                                    <button type="button" onclick="clearBranding()" class="px-4 py-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs text-slate-300 transition">
-                                        Reset to Default
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <!-- TAB 5B: AI API KEYS & MODEL SELECTION -->
-                        <div id="adm-section-ai" class="adm-section hidden space-y-4">
-                            <form onsubmit="handleSaveAiConfig(event)" class="bg-surface-950 border border-white/[0.08] rounded-2xl p-5 space-y-4 max-w-2xl">
-                                <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
-                                    <i class="fa-solid fa-robot text-cyan-400"></i> Nova AI API Keys &amp; Model Selector
-                                </h3>
-
                                 <div>
-                                    <label class="text-[11px] text-slate-400">Gemini API Key</label>
-                                    <input type="text" id="adm-gemini-key" placeholder="AIza... or Gemini API token" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                        <span>Background Blur Amount (बैकग्राउंड ब्लर)</span>
+                                        <span id="bg-blur-label" class="font-mono accent-text">0px</span>
+                                    </div>
+                                    <input type="range" id="brand-bg-blur" min="0" max="32" value="0" oninput="document.getElementById('bg-blur-label').innerText = this.value + 'px'" class="w-full mt-1 accent-emerald-500">
                                 </div>
 
                                 <div>
-                                    <label class="text-[11px] text-slate-400">Groq API Key</label>
-                                    <input type="text" id="adm-groq-key" placeholder="gsk_..." class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="text-[11px] text-slate-400">Default AI Provider</label>
-                                        <select id="adm-default-provider" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                                            <option value="gemini">Gemini API</option>
-                                            <option value="groq">Groq API</option>
-                                        </select>
+                                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                        <span>Home &amp; Cards Background Show-Through (होम में बैकग्राउंड शो %)</span>
+                                        <span id="bg-showthrough-label" class="font-mono text-cyan-400">14%</span>
                                     </div>
-                                    <div>
-                                        <label class="text-[11px] text-slate-400">Model Selection Mode</label>
-                                        <select id="adm-auto-model-mode" onchange="toggleManualModelInput()" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white">
-                                            <option value="auto">Auto-Select Best Model</option>
-                                            <option value="manual">Manual Model Override</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div id="adm-manual-model-box" class="hidden">
-                                    <label class="text-[11px] text-slate-400">Manual Model ID</label>
-                                    <input type="text" id="adm-manual-model" placeholder="e.g. gemini-2.5-flash or llama-3.3-70b-versatile" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 font-mono text-xs text-white">
+                                    <input type="range" id="brand-bg-showthrough" min="0" max="85" value="14" oninput="document.getElementById('bg-showthrough-label').innerText = this.value + '%'" class="w-full mt-1 accent-cyan-400">
                                 </div>
 
                                 <div class="flex flex-wrap gap-2.5 pt-1">
@@ -1199,10 +1174,15 @@
     </div>
 
     <!-- ==================== AUTH MODAL ==================== -->
-    <div id="auth-modal" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="auth-modal" class="hidden fixed inset-0 z-[70] bg-black/55 backdrop-blur-[3px] flex items-center justify-center p-4">
         <div class="nova-card-flat rounded-3xl w-full max-w-md p-6 space-y-5 border border-white/15">
             <div class="flex items-center justify-between">
-                <h3 id="auth-modal-title" class="font-display text-xl font-bold text-white">Sign In to Nova Cloud</h3>
+                <div class="flex items-center gap-2.5">
+                    <div id="auth-modal-logo" class="w-8 h-8 rounded-xl accent-btn flex items-center justify-center overflow-hidden shrink-0">
+                        <i class="fa-solid fa-server text-xs"></i>
+                    </div>
+                    <h3 id="auth-modal-title" class="font-display text-xl font-bold text-white">Sign In to Nova Cloud</h3>
+                </div>
                 <button onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
@@ -1533,7 +1513,9 @@
                 secondaryColor: "#06b6d4",
                 logoUrl: "",
                 bgUrl: "",
-                bgOpacity: 25
+                bgOpacity: 25,
+                bgBlur: 0,
+                bgShowThrough: 14
             },
             aiConfig: {
                 geminiKey: NOVA_AI_KEYS.gemini,
@@ -2701,19 +2683,19 @@
             document.getElementById('brand-secondary-color').value = appState.branding.secondaryColor || '#06b6d4';
             document.getElementById('brand-logo-url').value = appState.branding.logoUrl || '';
             document.getElementById('brand-bg-url').value = appState.branding.bgUrl || '';
-            document.getElementById('brand-bg-opacity').value = appState.branding.bgOpacity || 25;
-            document.getElementById('bg-opacity-label').innerText = (appState.branding.bgOpacity || 25) + '%';
-
-            document.getElementById('special-title-input').value = appState.specialOffer.title;
-            document.getElementById('special-desc-input').value = appState.specialOffer.desc;
-            document.getElementById('special-cat-input').value = appState.specialOffer.cat;
-
-            document.getElementById('adm-gemini-key').value = appState.aiConfig.geminiKey || '';
-            document.getElementById('adm-groq-key').value = appState.aiConfig.groqKey || '';
-            document.getElementById('adm-default-provider').value = appState.aiConfig.provider || 'gemini';
-            document.getElementById('adm-auto-model-mode').value = appState.aiConfig.autoSelectModel !== false ? 'auto' : 'manual';
-            document.getElementById('adm-manual-model').value = appState.aiConfig.manualModel || '';
-            toggleManualModelInput();
+            const bgOp = appState.branding.bgOpacity ?? 25;
+            const bgBl = appState.branding.bgBlur ?? 0;
+            const bgShow = appState.branding.bgShowThrough ?? 14;
+            document.getElementById('brand-bg-opacity').value = bgOp;
+            document.getElementById('bg-opacity-label').innerText = bgOp + '%';
+            const blurEl = document.getElementById('brand-bg-blur');
+            const blurLbl = document.getElementById('bg-blur-label');
+            if (blurEl) blurEl.value = bgBl;
+            if (blurLbl) blurLbl.innerText = bgBl + 'px';
+            const showEl = document.getElementById('brand-bg-showthrough');
+            const showLbl = document.getElementById('bg-showthrough-label');
+            if (showEl) showEl.value = bgShow;
+            if (showLbl) showLbl.innerText = bgShow + '%';
 
             document.getElementById('oauth-discord-enabled').checked = appState.oauthConfig.discordEnabled !== false;
             document.getElementById('oauth-discord-client-id').value = appState.oauthConfig.discordClientId || '';
@@ -2815,29 +2797,45 @@
 
         // Branding & Special Offer
         function applyBranding() {
-            setThemeColor(
-                appState.branding.primaryColor || '#10b981',
-                appState.branding.secondaryColor || '#06b6d4'
-            );
+            try {
+                setThemeColor(
+                    appState.branding.primaryColor || '#10b981',
+                    appState.branding.secondaryColor || '#06b6d4'
+                );
 
-            const logoBox = document.getElementById('brand-logo-box');
-            if (logoBox) {
-                if (appState.branding.logoUrl) {
-                    logoBox.innerHTML = `<img src="${appState.branding.logoUrl}" alt="Nova Logo" class="w-full h-full object-cover">`;
-                } else {
-                    logoBox.innerHTML = `<i class="fa-solid fa-server text-sm"></i>`;
-                }
-            }
+                const blurPx = Math.max(0, Number(appState.branding.bgBlur) || 0);
+                const showThroughPct = Math.min(85, Math.max(0, Number(appState.branding.bgShowThrough ?? 14)));
+                document.documentElement.style.setProperty('--nova-bg-blur', `${blurPx}px`);
+                document.documentElement.style.setProperty('--nova-bg-showthrough', `${showThroughPct}%`);
 
-            const bgLayer = document.getElementById('custom-bg-layer');
-            if (bgLayer) {
-                if (appState.branding.bgUrl) {
-                    bgLayer.style.backgroundImage = `url("${appState.branding.bgUrl}")`;
-                    bgLayer.style.opacity = String((Number(appState.branding.bgOpacity) || 25) / 100);
-                } else {
-                    bgLayer.style.backgroundImage = 'none';
-                    bgLayer.style.opacity = '0';
+                const logoHtml = appState.branding.logoUrl
+                    ? `<img src="${appState.branding.logoUrl}" alt="Nova Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=&quot;fa-solid fa-server text-sm&quot;></i>'">`
+                    : `<i class="fa-solid fa-server text-sm"></i>`;
+
+                const logoBox = document.getElementById('brand-logo-box');
+                if (logoBox) logoBox.innerHTML = logoHtml;
+
+                const modalLogoBox = document.getElementById('auth-modal-logo');
+                if (modalLogoBox) {
+                    modalLogoBox.innerHTML = appState.branding.logoUrl
+                        ? `<img src="${appState.branding.logoUrl}" alt="Nova Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=&quot;fa-solid fa-server text-xs&quot;></i>'">`
+                        : `<i class="fa-solid fa-server text-xs"></i>`;
                 }
+
+                const bgLayer = document.getElementById('custom-bg-layer');
+                if (bgLayer) {
+                    const safeUrl = (appState.branding.bgUrl || '').trim();
+                    if (safeUrl) {
+                        const escapedUrl = safeUrl.replace(/"/g, '%22');
+                        bgLayer.style.backgroundImage = `url("${escapedUrl}")`;
+                        bgLayer.style.opacity = String(Math.min(0.95, Math.max(0.05, (Number(appState.branding.bgOpacity) || 25) / 100)));
+                    } else {
+                        bgLayer.style.backgroundImage = 'none';
+                        bgLayer.style.opacity = '0';
+                    }
+                }
+            } catch (err) {
+                console.error('applyBranding error:', err);
             }
         }
 
@@ -2852,10 +2850,12 @@
             appState.branding.logoUrl = document.getElementById('brand-logo-url').value.trim();
             appState.branding.bgUrl = document.getElementById('brand-bg-url').value.trim();
             appState.branding.bgOpacity = Number(document.getElementById('brand-bg-opacity').value) || 25;
+            appState.branding.bgBlur = Number(document.getElementById('brand-bg-blur')?.value) || 0;
+            appState.branding.bgShowThrough = Number(document.getElementById('brand-bg-showthrough')?.value) ?? 14;
             applyBranding();
             saveStateToStorage();
-            addLog('BRANDING_UPDATED', `Updated colors (${appState.branding.primaryColor}), logo & background`);
-            showToast('Colors, Logo & Background saved!', 'success');
+            addLog('BRANDING_UPDATED', `Updated colors, logo, bg blur (${appState.branding.bgBlur}px) & show-through (${appState.branding.bgShowThrough}%)`);
+            showToast('Colors, Logo, Blur & Background Show-Through saved!', 'success');
         }
 
         function clearBranding() {
@@ -2868,7 +2868,9 @@
                 secondaryColor: '#06b6d4',
                 logoUrl: '',
                 bgUrl: '',
-                bgOpacity: 25
+                bgOpacity: 25,
+                bgBlur: 0,
+                bgShowThrough: 14
             };
             document.getElementById('brand-primary-color').value = '#10b981';
             document.getElementById('brand-secondary-color').value = '#06b6d4';
@@ -2876,9 +2878,13 @@
             document.getElementById('brand-bg-url').value = '';
             document.getElementById('brand-bg-opacity').value = 25;
             document.getElementById('bg-opacity-label').innerText = '25%';
+            if (document.getElementById('brand-bg-blur')) document.getElementById('brand-bg-blur').value = 0;
+            if (document.getElementById('bg-blur-label')) document.getElementById('bg-blur-label').innerText = '0px';
+            if (document.getElementById('brand-bg-showthrough')) document.getElementById('brand-bg-showthrough').value = 14;
+            if (document.getElementById('bg-showthrough-label')) document.getElementById('bg-showthrough-label').innerText = '14%';
             applyBranding();
             saveStateToStorage();
-            showToast('Default colors & branding restored', 'info');
+            showToast('Default colors, blur & background show-through restored', 'info');
         }
 
         function applySpecialOffer() {
@@ -3298,6 +3304,7 @@
                 updateActiveApiKeyDisplay();
                 syncSocialAuthButtons();
                 syncAuthUi();
+                setPreviewNode('noida');
                 renderLocationCards();
                 renderPlansGrid();
                 initCalculatorRegions();
