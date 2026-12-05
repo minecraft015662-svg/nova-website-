@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -330,10 +331,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="quickFilterPlans('NVMe')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">NVMe</button>
+                        <button type="button" onclick="quickFilterPlans('DDR5')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">DDR5</button>
+                        <button type="button" onclick="quickFilterPlans('GPU')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">GPU</button>
                         <input type="text" id="plan-search-input" oninput="renderPlansGrid()" placeholder="Filter RAM, vCore, GPU..." class="px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white w-48 focus:outline-none">
-                        <button type="button" onclick="quickFilterPlans('NVMe')" class="px-2.5 py-2 rounded-xl bg-surface-900 hover:bg-surface-800 border border-white/10 text-[11px] font-mono text-slate-300 transition">NVMe</button>
-                        <button type="button" onclick="quickFilterPlans('DDR5')" class="px-2.5 py-2 rounded-xl bg-surface-900 hover:bg-surface-800 border border-white/10 text-[11px] font-mono text-slate-300 transition">DDR5</button>
-                        <button type="button" onclick="quickFilterPlans('GPU')" class="px-2.5 py-2 rounded-xl bg-surface-900 hover:bg-surface-800 border border-white/10 text-[11px] font-mono text-slate-300 transition">GPU</button>
                         <select id="plan-sort-select" onchange="renderPlansGrid()" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white focus:outline-none">
                             <option value="default">Default Order</option>
                             <option value="price-asc">Price: Low to High</option>
@@ -342,44 +343,44 @@
                     </div>
                 </div>
 
-                <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-                <!-- Processor & Node Architecture Overview -->
+                <!-- Processor & Hardware Spec Matrix -->
                 <div class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] font-mono uppercase tracking-widest accent-text">Hardware &amp; Silicon Matrix</span>
-                            <h3 class="font-display text-lg font-bold text-white">Processor &amp; Node Architecture Comparison</h3>
-                        </div>
-                        <span class="text-[11px] font-mono text-slate-400">Dedicated Root • KVM Virtualization</span>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-mono uppercase tracking-wider accent-text">Processor &amp; Node Architecture Matrix</h3>
+                        <span class="text-[11px] text-slate-400">Compare CPUs, uplinks &amp; ideal workloads</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr class="border-b border-white/[0.08] text-slate-400 font-mono">
-                                    <th class="py-2.5 pr-3">Processor / Node</th>
-                                    <th class="py-2.5 px-3">Region</th>
-                                    <th class="py-2.5 px-3">Uplink</th>
-                                    <th class="py-2.5 px-3">Storage</th>
-                                    <th class="py-2.5 pl-3">Best Workload</th>
+                                <tr class="border-b border-white/[0.08] text-slate-400 font-mono text-[11px]">
+                                    <th class="py-2 pr-3">Processor</th>
+                                    <th class="py-2 px-3">Region</th>
+                                    <th class="py-2 px-3">Uplink</th>
+                                    <th class="py-2 px-3">Storage</th>
+                                    <th class="py-2 pl-3">Best For</th>
                                 </tr>
                             </thead>
-                            <tbody id="processor-matrix-body" class="divide-y divide-white/[0.05] text-slate-200"></tbody>
+                            <tbody id="processor-matrix-body" class="divide-y divide-white/[0.05]"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- Estimator -->
-            <div id="calculator-section" class="nova-card-flat rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-widest accent-text">Interactive Planning Tool</span>
-                    <h2 class="font-display text-2xl font-bold text-white">Plan Cost &amp; Duration Estimator</h2>
+            <!-- Interactive Billing & Usage Estimator -->
+            <div id="calculator-section" class="nova-card-flat rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/[0.07] pb-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Interactive Planning Tool</span>
+                        <h2 class="font-display text-2xl font-bold text-white">Plan Cost &amp; Duration Estimator</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">Calculate total cost across any catalog plan for multiple billing months or GPU hours.</p>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label class="text-xs text-slate-400">Region</label>
                                 <select id="calc-region-select" onchange="populateCalculatorPlans(); updateCalculator();" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white"></select>
@@ -388,21 +389,14 @@
                                 <label class="text-xs text-slate-400">Server Plan</label>
                                 <select id="calc-plan-select" onchange="updateCalculator()" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white"></select>
                             </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="text-xs text-slate-400">Operating System</label>
+                                <label class="text-xs text-slate-400">OS Image</label>
                                 <select id="calc-os-select" onchange="updateCalculator()" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
                                     <option value="Ubuntu 24.04 LTS">Ubuntu 24.04 LTS</option>
                                     <option value="Debian 12 Bookworm">Debian 12 Bookworm</option>
                                     <option value="AlmaLinux 9">AlmaLinux 9</option>
                                     <option value="Windows Server 2022">Windows Server 2022</option>
                                 </select>
-                            </div>
-                            <div>
-                                <label class="text-xs text-slate-400">Promo Code (try NOVA10)</label>
-                                <input type="text" id="calc-promo-input" oninput="updateCalculator()" placeholder="Enter promo code..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white uppercase">
                             </div>
                         </div>
 
@@ -412,188 +406,215 @@
                                 <span id="calc-units-value" class="font-mono font-bold accent-text">1 Month</span>
                             </div>
                             <input type="range" id="calc-units-range" min="1" max="24" value="1" oninput="updateCalculator()" class="w-full accent-emerald-500 cursor-pointer">
-                            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                                <button type="button" onclick="setEstimatorPreset(1)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">1x</button>
-                                <button type="button" onclick="setEstimatorPreset(6)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">6x</button>
-                                <button type="button" onclick="setEstimatorPreset(12)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">12x</button>
-                                <button type="button" onclick="setEstimatorPreset(24)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 transition">24x</button>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="setEstimatorPreset(1)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-300">1x</button>
+                                    <button type="button" onclick="setEstimatorPreset(6)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-300">6x</button>
+                                    <button type="button" onclick="setEstimatorPreset(12)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-300">12x</button>
+                                    <button type="button" onclick="setEstimatorPreset(24)" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-300">24x</button>
+                                </div>
+                                <input type="text" id="calc-promo-input" oninput="updateCalculator()" placeholder="Promo (NOVA10 / NOVA20)" class="px-3 py-1.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white font-mono w-44">
                             </div>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 bg-surface-950 border border-white/10 rounded-2xl p-5 space-y-3">
+                    <div class="lg:col-span-5 bg-surface-950/90 border border-white/10 rounded-2xl p-5 space-y-3">
                         <div class="flex items-center justify-between text-xs text-slate-400">
                             <span>Selected Plan</span>
                             <span id="calc-summary-plan" class="font-bold text-white">—</span>
                         </div>
                         <div class="flex items-center justify-between text-xs text-slate-400">
-                            <span>OS &amp; Est. Latency</span>
-                            <span id="calc-summary-os-ping" class="font-mono text-slate-200">Ubuntu 24.04 LTS • ~18ms</span>
+                            <span>OS &amp; Est. Ping</span>
+                            <span id="calc-summary-os-ping" class="font-mono text-slate-200">—</span>
                         </div>
                         <div class="flex items-center justify-between text-xs text-slate-400">
-                            <span>Base Rate</span>
+                            <span>Unit Rate</span>
                             <span id="calc-summary-rate" class="font-mono text-cyan-400">—</span>
                         </div>
-                        <div class="flex items-center justify-between text-xs text-emerald-300">
+                        <div class="flex items-center justify-between text-xs text-slate-400">
                             <span>Promo Savings</span>
-                            <span id="calc-summary-savings" class="font-mono font-semibold">0</span>
+                            <span id="calc-summary-savings" class="font-mono accent-text">0</span>
                         </div>
-                        <div class="border-t border-white/[0.07] pt-3 flex items-baseline justify-between">
+                        <div class="border-t border-white/[0.08] pt-3 flex items-baseline justify-between">
                             <span class="text-xs font-semibold text-slate-300">Estimated Total</span>
-                            <span id="calc-total" class="font-mono text-2xl font-extrabold accent-text">₹699</span>
+                            <span id="calc-total" class="font-mono text-2xl font-extrabold accent-text">₹0</span>
                         </div>
                         <button type="button" onclick="deployFromEstimator()" class="w-full py-2.5 rounded-xl accent-btn text-xs font-bold transition">
-                            Deploy Estimated Config
+                            Add Estimated Config to Card →
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Customer Reviews Section -->
-            <div id="reviews-section" class="space-y-5 pt-2">
+            <!-- Customer Reviews Carousel & Form -->
+            <div id="reviews-section" class="space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
-                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Client Feedback</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Customer Reviews</h2>
+                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Community Feedback</span>
+                        <h2 class="font-display text-2xl font-bold text-white">Trusted by Developers &amp; Hosts</h2>
                     </div>
                 </div>
 
-                <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-surface-950/60 p-4">
-                    <div id="reviews-track" class="review-track gap-4"></div>
+                <div class="overflow-hidden rounded-2xl">
+                    <div id="reviews-track" class="review-track gap-4 py-1"></div>
                 </div>
 
-                <form onsubmit="handleAddReview(event)" class="nova-card-flat rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                    <div class="sm:col-span-3">
-                        <label class="text-xs text-slate-400">Your Name</label>
-                        <input type="text" id="rev-name" required placeholder="Alex Rivera" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                    </div>
-                    <div class="sm:col-span-3">
-                        <label class="text-xs text-slate-400">Role / Workload</label>
-                        <input type="text" id="rev-role" placeholder="Game / App Host" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                    </div>
-                    <div class="sm:col-span-4">
-                        <label class="text-xs text-slate-400">Review</label>
-                        <input type="text" id="rev-text" required placeholder="Fast nodes and great support..." class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <button type="submit" class="w-full py-2 px-3 rounded-xl accent-btn text-xs font-bold">Post Review</button>
-                    </div>
+                <form onsubmit="handleAddReview(event)" class="nova-card-flat rounded-2xl p-5 border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <input type="text" id="rev-name" required placeholder="Your Name" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    <input type="text" id="rev-role" placeholder="Role (e.g. DevOps, Host)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    <input type="text" id="rev-text" required placeholder="Share your experience with Nova Cloud..." class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                    <button type="submit" class="sm:col-span-2 py-2.5 px-4 rounded-xl accent-btn text-xs font-bold">Post Review</button>
                 </form>
             </div>
         </section>
 
-        <!-- Client Dashboard View -->
+        <!-- Client Panel View -->
         <section id="view-dashboard" class="hidden space-y-6">
-            <div class="nova-card-flat rounded-2xl p-6 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
-                    <div>
-                        <span class="text-xs font-mono uppercase tracking-widest accent-text">Client Control Panel</span>
-                        <h2 class="font-display text-2xl font-bold text-white">My Orders &amp; Support Tickets</h2>
-                        <p id="dashboard-status-msg" class="text-xs text-slate-400 mt-0.5"></p>
-                    </div>
-                    <button type="button" onclick="openTicketModal('Client Panel Request')" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold self-start sm:self-auto">
-                        <i class="fa-solid fa-plus mr-1"></i>New Ticket
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest accent-text">Client Console</span>
+                    <h2 class="font-display text-2xl font-bold text-white">My Servers, Orders &amp; Tickets</h2>
+                    <p id="dashboard-status-msg" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="startInstantChatTicket()" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold">
+                        <i class="fa-solid fa-comments mr-1"></i>Start Support Chat
+                    </button>
+                    <button type="button" onclick="switchView('home')" class="px-4 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold text-white">
+                        ← Back to Plans
                     </button>
                 </div>
+            </div>
 
-                <div class="space-y-3">
-                    <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400">Active &amp; Queued Orders</h3>
-                    <div id="dashboard-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                </div>
+            <div class="space-y-3">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400">Active &amp; Recent Orders</h3>
+                <div id="dashboard-orders-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
 
-                <div class="space-y-3 pt-2">
-                    <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400">Support Tickets</h3>
-                    <div id="dashboard-tickets-list" class="space-y-2.5"></div>
-                </div>
+            <div class="space-y-3">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-amber-300">Support &amp; Order Tickets</h3>
+                <div id="dashboard-tickets-list" class="space-y-2.5"></div>
             </div>
         </section>
 
-        <!-- Admin Console View (Admin-Only) -->
+        <!-- Admin Panel View -->
         <section id="view-admin" class="hidden space-y-6">
-            <div id="admin-locked-box" class="nova-card-flat rounded-2xl p-8 text-center space-y-4 border border-amber-400/20">
-                <i class="fa-solid fa-lock text-2xl text-amber-300"></i>
-                <h2 class="font-display text-xl font-bold text-white">Admin Access Required</h2>
-                <p class="text-xs text-slate-400 max-w-md mx-auto">Sign in with an authorized administrator account to customize branding, Discord link, background media, special offers, plans, and customer orders.</p>
-                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                    <button type="button" onclick="openAuthModal('login')" class="px-4 py-2.5 rounded-xl accent-btn text-xs font-bold">Sign In as Admin</button>
-                    <button type="button" onclick="quickAdminDemoLogin()" class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/30 text-xs font-bold transition">
-                        <i class="fa-solid fa-key mr-1.5"></i>Demo Admin Login
+            <div id="admin-locked-box" class="nova-card-flat rounded-3xl p-8 text-center space-y-4 border border-amber-400/20">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-300 flex items-center justify-center mx-auto text-xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="font-display text-xl font-bold text-white">Admin Authentication Required</h2>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">Sign in with an administrator account to customize branding, background media, plans, users, password, orders, and tickets.</p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button type="button" onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-bold">
+                        Sign In as Admin
+                    </button>
+                    <button type="button" onclick="quickAdminDemoLogin()" class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/30 text-xs font-bold">
+                        Demo Admin Login
                     </button>
                 </div>
             </div>
 
-            <div id="admin-controls-box" class="hidden nova-card-flat rounded-2xl p-6 space-y-6 border border-amber-400/25">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+            <div id="admin-controls-box" class="hidden space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
                     <div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-amber-300">Restricted Controls</span>
-                        <h2 class="font-display text-2xl font-bold text-white">Nova Cloud Admin Panel</h2>
-                        <p id="admin-session-badge" class="text-xs text-slate-400 mt-0.5">Active Admin Session</p>
+                        <span class="text-xs font-mono uppercase tracking-widest text-amber-300">Restricted Control Room</span>
+                        <h2 class="font-display text-2xl font-bold text-white">Admin Console</h2>
+                        <p id="admin-session-badge" class="text-xs text-slate-400 mt-0.5"></p>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="presetServerPhoto()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">Sample Server BG</button>
-                        <button type="button" onclick="exportAdminSnapshot()" class="px-3 py-2 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 text-xs font-semibold text-cyan-300 border border-cyan-400/25">Export JSON</button>
-                        <button type="button" onclick="resetAdminCustomization()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-300">Reset Defaults</button>
-                    </div>
-                </div>
-
-                <!-- Admin Live Telemetry Strip -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-surface-950/90 border border-white/[0.07] rounded-xl p-3.5">
-                        <div class="text-[10px] font-mono uppercase text-slate-400">Regions</div>
-                        <div id="adm-stat-regions" class="font-mono text-lg font-bold text-white mt-0.5">5</div>
-                    </div>
-                    <div class="bg-surface-950/90 border border-white/[0.07] rounded-xl p-3.5">
-                        <div class="text-[10px] font-mono uppercase text-slate-400">Total Plans</div>
-                        <div id="adm-stat-plans" class="font-mono text-lg font-bold accent-text mt-0.5">11</div>
-                    </div>
-                    <div class="bg-surface-950/90 border border-white/[0.07] rounded-xl p-3.5">
-                        <div class="text-[10px] font-mono uppercase text-slate-400">Orders</div>
-                        <div id="adm-stat-orders" class="font-mono text-lg font-bold text-cyan-400 mt-0.5">1</div>
-                    </div>
-                    <div class="bg-surface-950/90 border border-white/[0.07] rounded-xl p-3.5">
-                        <div class="text-[10px] font-mono uppercase text-slate-400">Open Tickets</div>
-                        <div id="adm-stat-tickets" class="font-mono text-lg font-bold text-amber-300 mt-0.5">0</div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="presetServerPhoto()" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-slate-200 border border-white/10">
+                            Sample Server BG
+                        </button>
+                        <button type="button" onclick="exportAdminSnapshot()" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-cyan-300 border border-white/10">
+                            Export JSON
+                        </button>
+                        <button type="button" onclick="resetAdminCustomization()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-300 border border-rose-500/30">
+                            Reset Defaults
+                        </button>
                     </div>
                 </div>
 
-                <!-- Admin Section Tabs -->
-                <div class="flex flex-wrap gap-2 border-b border-white/[0.07] pb-3 text-xs font-bold">
-                    <button type="button" id="adm-tab-brand" onclick="switchAdminTab('brand')" class="adm-tab-btn px-3.5 py-2 rounded-xl accent-btn transition">Branding &amp; BG</button>
-                    <button type="button" id="adm-tab-plans" onclick="switchAdminTab('plans')" class="adm-tab-btn px-3.5 py-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white transition">Plans &amp; Offers</button>
-                    <button type="button" id="adm-tab-orders" onclick="switchAdminTab('orders')" class="adm-tab-btn px-3.5 py-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white transition">Orders &amp; Tickets</button>
+                <!-- Overview Stats Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div class="nova-card-flat rounded-2xl p-3.5 border border-white/10">
+                        <div class="text-[11px] text-slate-400">Regions</div>
+                        <div id="adm-stat-regions" class="font-mono text-xl font-extrabold text-white mt-0.5">5</div>
+                    </div>
+                    <div class="nova-card-flat rounded-2xl p-3.5 border border-white/10">
+                        <div class="text-[11px] text-slate-400">Active Plans</div>
+                        <div id="adm-stat-plans" class="font-mono text-xl font-extrabold accent-text mt-0.5">12</div>
+                    </div>
+                    <div class="nova-card-flat rounded-2xl p-3.5 border border-white/10">
+                        <div class="text-[11px] text-slate-400">Users</div>
+                        <div id="adm-stat-users" class="font-mono text-xl font-extrabold text-indigo-300 mt-0.5">1</div>
+                    </div>
+                    <div class="nova-card-flat rounded-2xl p-3.5 border border-white/10">
+                        <div class="text-[11px] text-slate-400">Orders</div>
+                        <div id="adm-stat-orders" class="font-mono text-xl font-extrabold text-cyan-400 mt-0.5">1</div>
+                    </div>
+                    <div class="nova-card-flat rounded-2xl p-3.5 border border-white/10">
+                        <div class="text-[11px] text-slate-400">Open Tickets</div>
+                        <div id="adm-stat-tickets" class="font-mono text-xl font-extrabold text-amber-300 mt-0.5">0</div>
+                    </div>
                 </div>
 
-                <!-- Tab 1: Branding, Discord & Background -->
-                <div id="adm-panel-brand" class="space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                <!-- Admin Navigation Tabs -->
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <button type="button" id="adm-tab-brand" onclick="switchAdminTab('brand')" class="adm-tab-btn px-3.5 py-2 rounded-xl accent-btn">
+                        1. Branding &amp; Background
+                    </button>
+                    <button type="button" id="adm-tab-plans" onclick="switchAdminTab('plans')" class="adm-tab-btn px-3.5 py-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white">
+                        2. Offers, Promos &amp; Plans
+                    </button>
+                    <button type="button" id="adm-tab-orders" onclick="switchAdminTab('orders')" class="adm-tab-btn px-3.5 py-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white">
+                        3. Users, Orders &amp; Tickets
+                    </button>
+                    <button type="button" id="adm-tab-security" onclick="switchAdminTab('security')" class="adm-tab-btn px-3.5 py-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white">
+                        4. Admin Security &amp; Password
+                    </button>
+                </div>
+
+                <!-- Tab 1: Branding, Discord & Background Controls -->
+                <div id="adm-panel-brand" class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                         <div>
-                            <label class="text-slate-400">Brand Logo URL</label>
-                            <input type="url" id="adm-logo-url" placeholder="https://.../logo.png" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                            <label class="text-slate-400">Custom Logo URL</label>
+                            <input type="text" id="adm-logo-url" oninput="applyAdminCustomization(false)" placeholder="https://..." class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
                         </div>
                         <div>
                             <label class="text-slate-400">Discord Server Invite Link</label>
-                            <input type="url" id="adm-discord-url" placeholder="https://discord.gg/your-invite" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                            <input type="text" id="adm-discord-url" oninput="applyAdminCustomization(false)" placeholder="https://discord.gg/..." class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
                         </div>
                         <div>
                             <label class="text-slate-400">Background Photo / GIF URL</label>
-                            <input type="url" id="adm-bg-url" placeholder="https://.../server-bg.jpg" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                            <input type="text" id="adm-bg-url" oninput="applyAdminCustomization(false)" placeholder="https://.../server.gif" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
                         </div>
                         <div>
-                            <label class="text-slate-400">Accent Color (Hex)</label>
-                            <input type="text" id="adm-accent-color" value="#10b981" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white font-mono">
+                            <label class="text-slate-400">Accent Color</label>
+                            <input type="color" id="adm-accent-color" value="#10b981" oninput="applyAdminCustomization(false)" class="w-full mt-1 h-9 rounded-xl bg-surface-950 border border-white/10 cursor-pointer">
                         </div>
-                        <div>
-                            <label class="text-slate-400">Background Blur (px)</label>
-                            <input type="number" id="adm-bg-blur" min="0" max="24" value="2" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white font-mono">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1">
+                        <div class="bg-surface-950/80 border border-white/[0.07] rounded-xl p-3.5">
+                            <label class="text-slate-300 font-semibold flex items-center justify-between">
+                                <span>Background Blur</span>
+                                <span id="adm-blur-readout" class="font-mono text-cyan-400">2px</span>
+                            </label>
+                            <input type="range" id="adm-bg-blur" min="0" max="24" value="2" oninput="previewSliderReadouts()" class="w-full mt-2 accent-emerald-500 cursor-pointer">
                         </div>
-                        <div>
-                            <label class="text-slate-400">Card Show-Through (%)</label>
-                            <input type="number" id="adm-bg-showthrough" min="0" max="60" value="14" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white font-mono">
+                        <div class="bg-surface-950/80 border border-white/[0.07] rounded-xl p-3.5">
+                            <label class="text-slate-300 font-semibold flex items-center justify-between">
+                                <span>Card Show-Through</span>
+                                <span id="adm-showthrough-readout" class="font-mono text-cyan-400">14%</span>
+                            </label>
+                            <input type="range" id="adm-bg-showthrough" min="0" max="60" value="14" oninput="previewSliderReadouts()" class="w-full mt-2 accent-emerald-500 cursor-pointer">
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <span class="text-[11px] text-slate-400">Tip: Paste any direct image or GIF URL and click Save &amp; Apply Changes.</span>
+                        <span class="text-[11px] text-slate-400">Tip: Paste any direct image or GIF URL and slide blur or card show-through live.</span>
                         <button type="button" onclick="applyAdminCustomization(true)" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-bold">
                             Save &amp; Apply Changes
                         </button>
@@ -601,7 +622,7 @@
                 </div>
 
                 <!-- Tab 2: Offers, Promos & Custom Plans -->
-                <div id="adm-panel-plans" class="hidden space-y-5">
+                <div id="adm-panel-plans" class="hidden nova-card-flat rounded-2xl p-5 border border-white/10 space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                         <div>
                             <label class="text-slate-400">Today's Special Title</label>
@@ -638,18 +659,33 @@
                             </button>
                         </div>
                     </div>
+
+                    <div class="border-t border-white/[0.08] pt-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-300">Manage &amp; Edit Existing Plans</h3>
+                            <span class="text-[11px] text-slate-400">Edit RAM, vCore, storage, price, or delete any plan</span>
+                        </div>
+                        <div id="admin-plans-manager-list" class="space-y-2.5 text-xs"></div>
+                    </div>
                 </div>
 
-                <!-- Tab 3: Orders & Tickets Manager -->
-                <div id="adm-panel-orders" class="hidden space-y-5">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-xs font-mono uppercase tracking-wider text-amber-300">Recent Customer Orders</h3>
-                        <button type="button" onclick="clearDemoTickets()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-slate-300">Clear Resolved Tickets</button>
+                <!-- Tab 3: Users, Orders & Tickets Manager -->
+                <div id="adm-panel-orders" class="hidden nova-card-flat rounded-2xl p-5 border border-white/10 space-y-5">
+                    <div class="space-y-2.5">
+                        <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-300">Registered Users &amp; Sessions</h3>
+                        <div id="admin-users-list" class="space-y-2 text-xs"></div>
                     </div>
-                    <div id="admin-orders-table" class="space-y-2 text-xs"></div>
+
+                    <div class="border-t border-white/[0.08] pt-4 space-y-2.5">
+                        <h3 class="text-xs font-mono uppercase tracking-wider text-amber-300">Recent Customer Orders</h3>
+                        <div id="admin-orders-table" class="space-y-2 text-xs"></div>
+                    </div>
 
                     <div class="border-t border-white/[0.08] pt-4 space-y-3">
-                        <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400">Customer Tickets, Plan Details &amp; Admin Reply</h3>
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400">Customer Tickets, Plan Details &amp; Admin Reply</h3>
+                            <button type="button" onclick="clearDemoTickets()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-slate-300">Clear Resolved Tickets</button>
+                        </div>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                             <div id="admin-tickets-list" class="lg:col-span-5 space-y-2 text-xs"></div>
                             <div id="admin-ticket-workspace" class="lg:col-span-7 bg-surface-950/90 border border-white/10 rounded-2xl p-4 space-y-3 text-xs">
@@ -657,6 +693,29 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Tab 4: Admin Security & Password Change -->
+                <div id="adm-panel-security" class="hidden nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
+                    <div>
+                        <h3 class="text-xs font-mono uppercase tracking-wider text-amber-300">Change Admin Password</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Update the password for your logged-in administrator account.</p>
+                    </div>
+                    <form onsubmit="handleAdminPasswordChange(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs max-w-2xl">
+                        <div>
+                            <label class="text-slate-400">New Password</label>
+                            <input type="password" id="adm-new-password" required minlength="4" placeholder="Enter new password" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                        </div>
+                        <div>
+                            <label class="text-slate-400">Confirm Password</label>
+                            <input type="password" id="adm-confirm-password" required minlength="4" placeholder="Confirm new password" class="w-full mt-1 px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full py-2 px-4 rounded-xl accent-btn text-xs font-bold">
+                                Update Password
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -937,6 +996,10 @@
         const state = {
             selectedLocationId: 'india-ryzen',
             currentUser: null,
+            users: [
+                { name: 'Sarthak Admin', email: 'sarthak@gmail.com', role: 'Admin', joined: '2026-01-01' },
+                { name: 'Aarav Sharma', email: 'aarav@example.com', role: 'Client', joined: '2026-02-14' }
+            ],
             orders: [
                 { id: 'ORD-1042', planName: 'Ryzen - 4', regionName: '🇮🇳 India AMD Ryzen 9 9950X', priceText: '₹699/mo', status: 'Active', daysLeft: 28 }
             ],
@@ -1702,6 +1765,18 @@
                 isAdmin
             };
 
+            const existingUser = state.users.find(u => u.email.toLowerCase() === email);
+            if (!existingUser) {
+                state.users.unshift({
+                    name: state.currentUser.name,
+                    email,
+                    role: isAdmin ? 'Admin' : 'Client',
+                    joined: new Date().toISOString().slice(0, 10)
+                });
+            } else if (isAdmin) {
+                existingUser.role = 'Admin';
+            }
+
             document.getElementById('auth-buttons')?.classList.add('hidden');
             const pill = document.getElementById('user-pill');
             const pillName = document.getElementById('user-pill-name');
@@ -1728,6 +1803,37 @@
                 switchView('dashboard');
                 showToast(`Signed in as ${email}`);
             }
+        }
+
+        function handleAdminPasswordChange(event) {
+            event.preventDefault();
+            if (!state.currentUser?.isAdmin) {
+                showToast('Admin login required');
+                return;
+            }
+            const newPass = (document.getElementById('adm-new-password')?.value || '').trim();
+            const confirmPass = (document.getElementById('adm-confirm-password')?.value || '').trim();
+            if (newPass.length < 4) {
+                showToast('Password must be at least 4 characters');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showToast('Passwords do not match');
+                return;
+            }
+            const cred = ADMIN_CREDENTIALS.find(c => c.email.toLowerCase() === state.currentUser.email.toLowerCase());
+            if (cred) {
+                cred.password = newPass;
+            } else {
+                ADMIN_CREDENTIALS.push({ email: state.currentUser.email, password: newPass });
+            }
+            const p1 = document.getElementById('adm-new-password');
+            const p2 = document.getElementById('adm-confirm-password');
+            if (p1) p1.value = '';
+            if (p2) p2.value = '';
+            persistState();
+            renderAdminPanel();
+            showToast('Admin password updated');
         }
 
         function logoutUser() {
@@ -1818,12 +1924,57 @@
                             </button>
                         </div>
                     </div>
-                `).join('') : `<div class="text-xs text-slate-400">No support tickets yet.</div>`;
+                `).join('') : `
+                    <div class="nova-card-flat rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <span class="text-slate-400">No support tickets yet.</span>
+                        <button type="button" onclick="startInstantChatTicket()" class="px-3 py-1.5 rounded-lg accent-btn text-[11px] font-bold">
+                            Start Support Chat
+                        </button>
+                    </div>
+                `;
             }
         }
 
+        function startInstantChatTicket() {
+            const ticketId = 'TCK-' + Math.floor(1000 + Math.random() * 9000);
+            const newTicket = {
+                id: ticketId,
+                subject: 'Live Support & Plan Discussion',
+                message: 'Started direct support chat.',
+                status: 'Open',
+                totalPayment: 'Discussion',
+                planDetails: [`Active Region: ${state.selectedLocationId}`],
+                senderEmail: state.currentUser?.email || 'Guest Client',
+                messages: [
+                    {
+                        sender: 'admin',
+                        author: 'Nova Cloud Support',
+                        text: 'Hi! How can we help you with your VPS or GPU plan today?',
+                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    }
+                ]
+            };
+            state.tickets.unshift(newTicket);
+            state.selectedAdminTicketId = ticketId;
+            persistState();
+            renderDashboard();
+            renderAdminPanel();
+            openTicketChatModal(ticketId);
+        }
+
+        function previewSliderReadouts() {
+            const blurVal = Math.min(24, Math.max(0, parseInt(document.getElementById('adm-bg-blur')?.value ?? 2, 10) || 0));
+            const showVal = Math.min(60, Math.max(0, parseInt(document.getElementById('adm-bg-showthrough')?.value ?? 14, 10) || 0));
+            const blurReadout = document.getElementById('adm-blur-readout');
+            const showReadout = document.getElementById('adm-showthrough-readout');
+            if (blurReadout) blurReadout.textContent = `${blurVal}px`;
+            if (showReadout) showReadout.textContent = `${showVal}%`;
+            document.documentElement.style.setProperty('--nova-bg-blur', `${blurVal}px`);
+            document.documentElement.style.setProperty('--nova-bg-showthrough', `${showVal}%`);
+        }
+
         function switchAdminTab(tabName) {
-            ['brand', 'plans', 'orders'].forEach(t => {
+            ['brand', 'plans', 'orders', 'security'].forEach(t => {
                 const btn = document.getElementById(`adm-tab-${t}`);
                 const panel = document.getElementById(`adm-panel-${t}`);
                 const active = t === tabName;
@@ -1901,10 +2052,87 @@
             }
 
             updateCalculator();
+            previewSliderReadouts();
             persistState();
             if (notify) {
                 showToast('Admin settings saved and applied');
             }
+        }
+
+        function renderAdminPlansManager() {
+            const box = document.getElementById('admin-plans-manager-list');
+            if (!box) return;
+            const regionId = document.getElementById('adm-target-region')?.value || state.selectedLocationId;
+            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
+
+            box.innerHTML = loc.plans.map(p => `
+                <div class="bg-surface-950/90 border border-white/[0.08] rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] accent-text">${esc(loc.name)} • ID: ${esc(p.id)}</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="saveEditedPlan('${loc.id}', '${p.id}')" class="px-2.5 py-1 rounded-lg accent-btn text-[11px] font-bold">
+                                Save Plan
+                            </button>
+                            <button type="button" onclick="deletePlanFromAdmin('${loc.id}', '${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-[11px] font-bold">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <input type="text" id="edit-plan-name-${p.id}" value="${esc(p.name)}" placeholder="Plan Name" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
+                        <input type="text" id="edit-plan-ram-${p.id}" value="${esc(p.ram)}" placeholder="RAM" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
+                        <input type="text" id="edit-plan-cpu-${p.id}" value="${esc(p.cpu)}" placeholder="vCore / GPU" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
+                        <input type="text" id="edit-plan-storage-${p.id}" value="${esc(p.storage)}" placeholder="Storage" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
+                        <input type="number" id="edit-plan-price-${p.id}" step="0.01" value="${esc(p.price)}" placeholder="Price" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white font-mono">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveEditedPlan(regionId, planId) {
+            const loc = LOCATIONS.find(l => l.id === regionId);
+            const plan = loc?.plans.find(p => p.id === planId);
+            if (!loc || !plan) return;
+
+            const name = (document.getElementById(`edit-plan-name-${planId}`)?.value || '').trim();
+            const ram = (document.getElementById(`edit-plan-ram-${planId}`)?.value || '').trim();
+            const cpu = (document.getElementById(`edit-plan-cpu-${planId}`)?.value || '').trim();
+            const storage = (document.getElementById(`edit-plan-storage-${planId}`)?.value || '').trim();
+            const price = parseFloat(document.getElementById(`edit-plan-price-${planId}`)?.value || '0');
+
+            if (!name || !(price > 0)) {
+                showToast('Plan name and valid price are required');
+                return;
+            }
+
+            plan.name = name;
+            if (ram) plan.ram = ram;
+            if (cpu) plan.cpu = cpu;
+            if (storage) plan.storage = storage;
+            plan.price = price;
+
+            persistState();
+            renderLocationCards();
+            renderPlansGrid();
+            populateCalculatorPlans();
+            renderAdminPanel();
+            showToast(`Updated plan ${name}`);
+        }
+
+        function deletePlanFromAdmin(regionId, planId) {
+            const loc = LOCATIONS.find(l => l.id === regionId);
+            if (!loc) return;
+            if (loc.plans.length <= 1) {
+                showToast('At least one plan must remain in a region');
+                return;
+            }
+            loc.plans = loc.plans.filter(p => p.id !== planId);
+            persistState();
+            renderLocationCards();
+            renderPlansGrid();
+            populateCalculatorPlans();
+            renderAdminPanel();
+            showToast('Plan removed');
         }
 
         function addCustomPlanFromAdmin() {
@@ -1965,6 +2193,7 @@
             const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
             setText('adm-stat-regions', LOCATIONS.length);
             setText('adm-stat-plans', totalPlans);
+            setText('adm-stat-users', state.users.length);
             setText('adm-stat-orders', state.orders.length);
             setText('adm-stat-tickets', state.tickets.filter(t => t.status !== 'Resolved').length);
 
@@ -1973,12 +2202,30 @@
                 badge.textContent = `Logged in as ${state.currentUser.email} • Full Control Active`;
             }
 
+            const usersBox = document.getElementById('admin-users-list');
+            if (usersBox) {
+                usersBox.innerHTML = state.users.length ? state.users.map(u => `
+                    <div class="bg-surface-950/90 border border-white/[0.07] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-bold text-white">${esc(u.name || u.email)}</span>
+                            <span class="text-slate-400 ml-2 font-mono text-[11px]">${esc(u.email)}</span>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-[11px]">
+                            <span class="text-slate-400">${esc(u.joined || 'Active')}</span>
+                            <span class="px-2 py-0.5 rounded-lg ${u.role === 'Admin' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/15 accent-text'}">${esc(u.role || 'Client')}</span>
+                        </div>
+                    </div>
+                `).join('') : `<div class="text-slate-400">No users registered yet.</div>`;
+            }
+
             const targetSelect = document.getElementById('adm-target-region');
             if (targetSelect) {
                 const prev = targetSelect.value || state.selectedLocationId;
                 targetSelect.innerHTML = LOCATIONS.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('');
                 targetSelect.value = prev;
+                targetSelect.onchange = () => renderAdminPlansManager();
             }
+            renderAdminPlansManager();
 
             const ordersBox = document.getElementById('admin-orders-table');
             if (ordersBox) {
@@ -2131,6 +2378,8 @@
             try {
                 localStorage.setItem('novacloud_state_v2', JSON.stringify({
                     currentUser: state.currentUser,
+                    users: state.users,
+                    adminCredentials: ADMIN_CREDENTIALS,
                     orders: state.orders,
                     cart: state.cart,
                     tickets: state.tickets,
@@ -2220,6 +2469,14 @@
                 if (raw) {
                     const saved = JSON.parse(raw);
                     if (saved.branding) state.branding = { ...state.branding, ...saved.branding };
+                    if (Array.isArray(saved.users) && saved.users.length) state.users = saved.users;
+                    if (Array.isArray(saved.adminCredentials) && saved.adminCredentials.length) {
+                        saved.adminCredentials.forEach(ac => {
+                            const found = ADMIN_CREDENTIALS.find(c => c.email.toLowerCase() === String(ac.email || '').toLowerCase());
+                            if (found) found.password = ac.password;
+                            else if (ac.email && ac.password) ADMIN_CREDENTIALS.push(ac);
+                        });
+                    }
                     if (Array.isArray(saved.orders) && saved.orders.length) state.orders = saved.orders;
                     if (Array.isArray(saved.cart)) state.cart = saved.cart;
                     if (Array.isArray(saved.tickets)) state.tickets = saved.tickets;
@@ -2278,6 +2535,7 @@
             setVal('adm-promo-discount', state.branding.promoDiscount);
             setVal('adm-bg-blur', state.branding.blur);
             setVal('adm-bg-showthrough', state.branding.showthrough);
+            previewSliderReadouts();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
