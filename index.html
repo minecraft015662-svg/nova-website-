@@ -565,12 +565,20 @@
                             <span>Base Rate</span>
                             <span id="calc-summary-rate" class="font-mono text-cyan-400">—</span>
                         </div>
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span>Simulated Edge Latency</span>
+                            <span id="calc-summary-ping" class="font-mono text-emerald-400">—</span>
+                        </div>
                         <div class="border-t border-white/[0.07] pt-3 flex items-baseline justify-between">
-                            <span class="text-xs font-semibold text-slate-300">Estimated Total</span>
+                            <div>
+                                <span class="text-xs font-semibold text-slate-300">Estimated Total</span>
+                                <span id="calc-discount-badge" class="hidden ml-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></span>
+                            </div>
                             <span id="calc-summary-total" class="font-mono text-2xl font-extrabold accent-text">₹0</span>
                         </div>
+                        <div id="calc-quick-presets" class="flex flex-wrap gap-1.5 pt-1"></div>
                         <button id="calc-order-btn" onclick="orderFromCalculator()" class="w-full py-2.5 rounded-xl accent-btn text-xs font-extrabold transition">
-                            Order This Configuration →
+                            Order This Plan Now →
                         </button>
                     </div>
                 </div>
@@ -709,6 +717,7 @@
                     <button onclick="switchAdminTab('tickets')" data-admtab="tickets" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Tickets</button>
                     <button onclick="switchAdminTab('branding')" data-admtab="branding" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Logo, GIF, Blur &amp; Colors</button>
                     <button onclick="switchAdminTab('oauth')" data-admtab="oauth" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Discord &amp; Google Auth</button>
+                    <button onclick="switchAdminTab('promos')" data-admtab="promos" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Promos &amp; Nodes</button>
                     <button onclick="switchAdminTab('ai')" data-admtab="ai" class="adm-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-surface-850 text-slate-300 shrink-0">Nova AI Settings</button>
                 </div>
 
@@ -847,6 +856,31 @@
                         </div>
                         <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-extrabold">Save OAuth Settings</button>
                     </form>
+                </div>
+
+                <!-- TAB: PROMOS & NODES -->
+                <div id="adm-tab-promos" class="adm-tab-pane hidden space-y-6">
+                    <form onsubmit="savePromoSettings(event)" class="nova-card-flat rounded-2xl p-6 border border-white/10 space-y-4">
+                        <h3 class="font-display font-bold text-base text-white">Promo Code &amp; Multi-Month Estimator Discount</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <input type="text" id="adm-promo-code" placeholder="Promo Code (e.g., NOVA15)" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                            <input type="number" min="0" max="80" id="adm-promo-discount" placeholder="Discount % (e.g., 15)" class="px-3.5 py-2 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
+                            <button type="submit" class="px-4 py-2 rounded-xl accent-btn text-xs font-extrabold">Save Promo Settings</button>
+                        </div>
+                    </form>
+
+                    <div class="nova-card-flat rounded-2xl p-6 border border-white/10 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-display font-bold text-base text-white">Region Status &amp; Ping Overrides</h3>
+                                <p class="text-xs text-slate-400">Adjust status labels and simulated latency per region.</p>
+                            </div>
+                            <button type="button" onclick="randomizeNodePings()" class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold accent-text">
+                                <i class="fa-solid fa-rotate mr-1"></i>Test Live Pings
+                            </button>
+                        </div>
+                        <div id="adm-nodes-list" class="space-y-2.5"></div>
+                    </div>
                 </div>
 
                 <!-- TAB 6: NOVA AI SETTINGS -->
@@ -1239,6 +1273,11 @@
                 desc: 'DDR5 RAM, high-speed NVMe SSD, Dedicated IPv4 & rapid deployment.',
                 locId: 'india-ryzen'
             },
+            promo: {
+                code: 'NOVA10',
+                discountPercent: 10
+            },
+            nodeOverrides: {},
             branding: {
                 brandName: 'Nova Cloud',
                 accentColor: '#10b981',
@@ -1271,6 +1310,8 @@
                     ...structuredClone(DEFAULT_STATE),
                     ...parsed,
                     specialOffer: { ...DEFAULT_STATE.specialOffer, ...(parsed.specialOffer || {}) },
+                    promo: { ...DEFAULT_STATE.promo, ...(parsed.promo || {}) },
+                    nodeOverrides: { ...DEFAULT_STATE.nodeOverrides, ...(parsed.nodeOverrides || {}) },
                     branding: { ...DEFAULT_STATE.branding, ...(parsed.branding || {}) },
                     oauth: {
                         discord: { ...DEFAULT_STATE.oauth.discord, ...(parsed.oauth?.discord || {}) },
@@ -1749,25 +1790,61 @@
 
             const isHourly = plan.unit === '/hr';
             const range = document.getElementById('calc-units-range');
+            const presetsBox = document.getElementById('calc-quick-presets');
+
             if (isHourly) {
                 range.max = '168';
                 if (Number(range.value) > 168) range.value = '24';
                 document.getElementById('calc-units-label').textContent = 'GPU Usage Duration (Hours)';
                 document.getElementById('calc-max-label').textContent = '168h';
                 document.getElementById('calc-units-value').textContent = `${range.value} Hours`;
+                if (presetsBox) {
+                    presetsBox.innerHTML = [6, 24, 72, 168].map(h => `
+                        <button type="button" onclick="setCalculatorUnits(${h})" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-900 hover:bg-surface-800 border border-white/10 text-slate-300">${h}h</button>
+                    `).join('');
+                }
             } else {
                 range.max = '24';
                 if (Number(range.value) > 24) range.value = '1';
                 document.getElementById('calc-units-label').textContent = 'Billing Duration (Months)';
                 document.getElementById('calc-max-label').textContent = '24m';
                 document.getElementById('calc-units-value').textContent = `${range.value} ${Number(range.value) === 1 ? 'Month' : 'Months'}`;
+                if (presetsBox) {
+                    presetsBox.innerHTML = [1, 3, 6, 12].map(m => `
+                        <button type="button" onclick="setCalculatorUnits(${m})" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-surface-900 hover:bg-surface-800 border border-white/10 text-slate-300">${m}M</button>
+                    `).join('');
+                }
             }
 
             const units = Number(range.value || 1);
-            const total = (Number(plan.price) * units).toLocaleString(undefined, { maximumFractionDigits: 2 });
+            const discPct = units >= 3 ? Number(state.promo?.discountPercent || 0) : 0;
+            const rawTotal = Number(plan.price) * units;
+            const finalTotal = rawTotal * (1 - discPct / 100);
+
+            const badge = document.getElementById('calc-discount-badge');
+            if (badge) {
+                if (discPct > 0) {
+                    badge.textContent = `-${discPct}% ${state.promo?.code || 'PROMO'}`;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            const pingMs = state.nodeOverrides?.[loc.id]?.pingMs || (loc.id.startsWith('india') ? 24 : loc.id.startsWith('germany') ? 118 : 165);
+            const pingEl = document.getElementById('calc-summary-ping');
+            if (pingEl) pingEl.textContent = `~${pingMs} ms (${state.nodeOverrides?.[loc.id]?.status || 'ONLINE'})`;
+
             document.getElementById('calc-summary-plan').textContent = `${plan.name} • ${loc.city}`;
             document.getElementById('calc-summary-rate').textContent = `${loc.currency}${plan.price}${plan.unit}`;
-            document.getElementById('calc-summary-total').textContent = `${loc.currency}${total}`;
+            document.getElementById('calc-summary-total').textContent = `${loc.currency}${finalTotal.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+        }
+
+        function setCalculatorUnits(val) {
+            const range = document.getElementById('calc-units-range');
+            if (!range) return;
+            range.value = String(val);
+            updateCalculator();
         }
 
         function orderFromCalculator() {
@@ -2022,6 +2099,45 @@
             showToast('Discord & Google OAuth settings saved!', 'success');
         }
 
+        function savePromoSettings(event) {
+            event.preventDefault();
+            if (!isAdmin()) return;
+            state.promo = {
+                code: (document.getElementById('adm-promo-code').value.trim() || 'NOVA10').toUpperCase(),
+                discountPercent: Math.min(80, Math.max(0, Number(document.getElementById('adm-promo-discount').value || 0)))
+            };
+            saveState();
+            updateCalculator();
+            showToast('Promo code & estimator discount saved!', 'success');
+        }
+
+        function randomizeNodePings() {
+            if (!isAdmin()) return;
+            LOCATIONS.forEach(loc => {
+                const base = loc.id.startsWith('india') ? 18 : loc.id.startsWith('germany') ? 105 : 155;
+                const jitter = Math.floor(Math.random() * 28);
+                state.nodeOverrides[loc.id] = {
+                    ...(state.nodeOverrides[loc.id] || {}),
+                    pingMs: base + jitter,
+                    status: state.nodeOverrides[loc.id]?.status || 'ONLINE'
+                };
+            });
+            saveState();
+            updateCalculator();
+            renderAdmin();
+            showToast('Refreshed live latency readings across all regions.', 'success');
+        }
+
+        function updateNodeOverride(locId) {
+            if (!isAdmin()) return;
+            const status = document.getElementById(`adm-node-status-${locId}`)?.value || 'ONLINE';
+            const pingMs = Number(document.getElementById(`adm-node-ping-${locId}`)?.value || 35);
+            state.nodeOverrides[locId] = { status, pingMs };
+            saveState();
+            updateCalculator();
+            showToast(`Updated ${locId} node telemetry.`, 'success');
+        }
+
         function saveAiSettings(event) {
             event.preventDefault();
             if (!isAdmin()) return;
@@ -2160,6 +2276,33 @@
             document.getElementById('adm-oauth-google-enabled').checked = Boolean(state.oauth?.google?.enabled);
             document.getElementById('adm-oauth-google-id').value = state.oauth?.google?.clientId || '';
             document.getElementById('adm-oauth-google-redirect').value = state.oauth?.google?.redirectUri || '';
+
+            const promoCodeEl = document.getElementById('adm-promo-code');
+            const promoDiscEl = document.getElementById('adm-promo-discount');
+            if (promoCodeEl) promoCodeEl.value = state.promo?.code || 'NOVA10';
+            if (promoDiscEl) promoDiscEl.value = state.promo?.discountPercent ?? 10;
+
+            const nodesList = document.getElementById('adm-nodes-list');
+            if (nodesList) {
+                nodesList.innerHTML = LOCATIONS.map(l => {
+                    const ov = state.nodeOverrides?.[l.id] || {};
+                    const st = ov.status || 'ONLINE';
+                    const ms = ov.pingMs || (l.id.startsWith('india') ? 24 : 120);
+                    return `
+                        <div class="nova-card-flat rounded-xl p-3.5 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-white">${esc(l.name)}</span>
+                            <div class="flex items-center gap-2">
+                                <select id="adm-node-status-${esc(l.id)}" class="px-2.5 py-1.5 rounded-lg bg-surface-950 border border-white/10 text-xs text-white">
+                                    <option value="ONLINE" ${st === 'ONLINE' ? 'selected' : ''}>ONLINE</option>
+                                    <option value="MAINTENANCE" ${st === 'MAINTENANCE' ? 'selected' : ''}>MAINTENANCE</option>
+                                </select>
+                                <input type="number" id="adm-node-ping-${esc(l.id)}" value="${esc(ms)}" class="w-20 px-2.5 py-1.5 rounded-lg bg-surface-950 border border-white/10 text-xs text-white font-mono">
+                                <button type="button" onclick="updateNodeOverride('${esc(l.id)}')" class="px-3 py-1.5 rounded-lg accent-btn font-extrabold text-[11px]">Update</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
             document.getElementById('adm-ai-key').value = state.ai?.apiKey || '';
             document.getElementById('adm-ai-model').value = state.ai?.model || 'gemini-2.5-flash';
