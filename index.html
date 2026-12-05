@@ -209,68 +209,77 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 backdrop-blur-xl bg-surface-950/85 border-b border-white/[0.08]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-3">
-                <button type="button" onclick="switchView('home')" class="flex items-center gap-2.5 shrink-0 text-left group">
-                    <div id="brand-logo-box" class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center shadow-md overflow-hidden transition group-hover:scale-105">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <button type="button" onclick="switchView('home')" class="flex items-center gap-2 shrink-0 text-left group">
+                    <div id="brand-logo-box" class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center shadow-md overflow-hidden transition group-hover:scale-105 shrink-0">
                         <i class="fa-solid fa-server text-sm"></i>
                     </div>
-                    <div class="leading-tight">
-                        <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
+                    <div class="leading-tight whitespace-nowrap">
+                        <div class="font-display font-bold text-base tracking-tight text-white flex items-center gap-1.5">
                             <span>Nova Cloud</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 accent-text border border-white/10">CLOUD</span>
+                            <span class="hidden xl:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 accent-text border border-white/10">CLOUD</span>
                         </div>
                     </div>
                 </button>
 
-                <nav class="hidden md:flex items-center gap-1 text-sm">
-                    <button type="button" onclick="switchView('home')" id="nav-home" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-semibold bg-white/[0.07] text-white transition">
+                <nav class="hidden lg:flex items-center gap-0.5 text-xs">
+                    <button type="button" onclick="switchView('home')" id="nav-home" class="nav-btn whitespace-nowrap px-2.5 py-2 rounded-xl font-semibold bg-white/[0.07] text-white transition">
                         VPS &amp; GPU
                     </button>
-                    <button type="button" onclick="switchView('home', 'locations-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('home', 'locations-section')" class="whitespace-nowrap px-2.5 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         Locations
                     </button>
-                    <button type="button" onclick="switchView('home', 'calculator-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('home', 'calculator-section')" class="whitespace-nowrap px-2.5 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         Estimator
                     </button>
-                    <button type="button" onclick="switchView('home', 'reviews-section')" class="whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('home', 'reviews-section')" class="whitespace-nowrap px-2.5 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         Reviews
                     </button>
-                    <button type="button" onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn whitespace-nowrap px-3 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                    <button type="button" onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn whitespace-nowrap px-2.5 py-2 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         My Panel
                     </button>
-                    <button type="button" onclick="switchView('admin')" id="nav-admin" class="nav-btn hidden whitespace-nowrap px-3 py-2 rounded-xl font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 transition">
-                        <i class="fa-solid fa-shield-halved mr-1 text-xs"></i>Admin
+                    <button type="button" onclick="switchView('admin')" id="nav-admin" class="nav-btn hidden whitespace-nowrap px-2.5 py-2 rounded-xl font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 transition">
+                        <i class="fa-solid fa-shield-halved mr-1 text-[11px]"></i>Admin
                     </button>
                 </nav>
 
-                <div class="flex items-center gap-2 shrink-0">
-                    <a id="header-discord-link" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 transition">
-                        <i class="fa-brands fa-discord"></i>Discord
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <a id="header-discord-link" href="https://discord.com" target="_blank" rel="noopener noreferrer" title="Join Discord" class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 transition">
+                        <i class="fa-brands fa-discord"></i><span class="hidden xl:inline">Discord</span>
                     </a>
-                    <button type="button" onclick="toggleCartDrawer(true)" class="relative whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-cyan-300 border border-white/10 transition">
-                        <i class="fa-solid fa-cart-shopping mr-1"></i>Cart
+                    <button type="button" onclick="toggleCartDrawer(true)" class="relative inline-flex items-center whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-cyan-300 border border-white/10 transition">
+                        <i class="fa-solid fa-cart-shopping mr-1"></i><span class="hidden sm:inline">Cart</span>
                         <span id="header-cart-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-mono text-[10px] font-extrabold">0</span>
                     </button>
-                    <button type="button" onclick="openTicketModal('General Support')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 accent-text border border-white/10 transition">
-                        <i class="fa-solid fa-ticket mr-1"></i>Ticket
+                    <button type="button" onclick="openTicketModal('General Support')" class="inline-flex items-center whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 accent-text border border-white/10 transition">
+                        <i class="fa-solid fa-ticket mr-1"></i><span class="hidden sm:inline">Ticket</span>
                     </button>
-                    <button type="button" onclick="toggleTheme()" title="Toggle Theme" class="w-9 h-9 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center text-amber-300 transition shrink-0">
-                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    <button type="button" onclick="toggleTheme()" title="Toggle Theme" class="w-8 h-8 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 flex items-center justify-center text-amber-300 transition shrink-0">
+                        <i id="theme-icon" class="fa-solid fa-sun text-xs"></i>
                     </button>
 
-                    <div id="auth-buttons" class="flex items-center gap-1.5">
-                        <button type="button" onclick="openAuthModal('login')" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold accent-btn transition">
-                            <i class="fa-solid fa-user mr-1.5"></i>Account
+                    <div id="auth-buttons" class="flex items-center">
+                        <button type="button" onclick="openAuthModal('login')" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold accent-btn transition">
+                            <i class="fa-solid fa-user mr-1"></i>Account
                         </button>
                     </div>
 
-                    <div id="user-pill" class="hidden items-center gap-2 bg-surface-850 border border-white/10 rounded-xl px-2.5 py-1.5">
-                        <span id="user-pill-name" class="text-xs font-semibold accent-text max-w-[135px] truncate"></span>
+                    <div id="user-pill" class="hidden items-center gap-1.5 bg-surface-850 border border-white/10 rounded-xl px-2.5 py-1.5">
+                        <span id="user-pill-name" class="text-xs font-semibold accent-text max-w-[110px] truncate"></span>
                         <button type="button" onclick="logoutUser()" title="Logout" class="text-xs text-slate-400 hover:text-rose-400 transition">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
                 </div>
+            </div>
+
+            <!-- Compact Navigation Bar for Mobile & Tablet -->
+            <div class="flex lg:hidden items-center justify-between py-2 border-t border-white/[0.06] gap-1 text-[11px] overflow-x-auto">
+                <button type="button" onclick="switchView('home')" class="flex-1 whitespace-nowrap py-1.5 px-2 rounded-lg font-semibold bg-white/[0.07] text-white">VPS &amp; GPU</button>
+                <button type="button" onclick="switchView('home', 'locations-section')" class="flex-1 whitespace-nowrap py-1.5 px-2 rounded-lg font-medium text-slate-400 hover:text-white">Locations</button>
+                <button type="button" onclick="switchView('home', 'calculator-section')" class="flex-1 whitespace-nowrap py-1.5 px-2 rounded-lg font-medium text-slate-400 hover:text-white">Estimator</button>
+                <button type="button" onclick="switchView('dashboard')" class="flex-1 whitespace-nowrap py-1.5 px-2 rounded-lg font-medium text-slate-400 hover:text-white">My Panel</button>
+                <button type="button" id="mobile-nav-admin" onclick="switchView('admin')" class="hidden flex-1 whitespace-nowrap py-1.5 px-2 rounded-lg font-medium text-amber-300">Admin</button>
             </div>
         </div>
     </header>
@@ -298,13 +307,13 @@
             <div class="space-y-4">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 accent-text text-xs font-medium">
                     <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--nova-accent);"></span>
-                    <span>Frankfurt • Delhi • Mumbai • Noida • USA NVIDIA GPU</span>
+                    <span>Noida • Mumbai • Delhi • Taiwan • Germany • USA NVIDIA GPU</span>
                 </div>
                 <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12] max-w-4xl">
                     Next-Gen <span class="accent-gradient-text">VPS &amp; GPU Cloud</span> Engineered for Speed
                 </h1>
                 <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-                    Select any region below to explore NVMe VPS and NVIDIA GPU plans, estimate multi-month costs, or manage orders and support tickets.
+                    Select any region below to explore NVMe VPS and NVIDIA GPU plans, estimate multi-month or hourly costs, or manage orders and support tickets.
                 </p>
             </div>
 
@@ -332,7 +341,8 @@
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="quickFilterPlans('NVMe')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">NVMe</button>
                         <button type="button" onclick="quickFilterPlans('DDR5')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">DDR5</button>
-                        <button type="button" onclick="quickFilterPlans('GPU')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">GPU</button>
+                        <button type="button" onclick="quickFilterPlans('RTX')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">RTX</button>
+                        <button type="button" onclick="quickFilterPlans('A100')" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-mono text-slate-200 border border-white/10">A100 / H100</button>
                         <input type="text" id="plan-search-input" oninput="renderPlansGrid()" placeholder="Filter RAM, vCore, GPU..." class="px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white w-48 focus:outline-none">
                         <select id="plan-sort-select" onchange="renderPlansGrid()" class="px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white focus:outline-none">
                             <option value="default">Default Order</option>
@@ -881,7 +891,8 @@
             ryzen: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=900&q=75',
             mumbai: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=75',
             delhi: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=75',
-            frankfurt: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=75',
+            taiwan: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=75',
+            frankfurt: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=75',
             gpu: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=75',
             epyc: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=75'
         };
@@ -892,1148 +903,327 @@
                 name: '🇮🇳 India AMD Ryzen 9 9950X',
                 processor: 'AMD Ryzen 9 9950X',
                 workload: 'Game servers, high-CPS apps & low-latency Indian workloads',
-                city: 'Noida, India',
+                city: 'India, Noida',
                 code: 'in-noid',
                 currency: '₹',
                 uplink: '5 Gbps',
                 storage: 'NVMe SSD',
-                shield: 'OVH DDoS',
+                shield: 'OVH DDoS Shield',
                 photo: SERVER_PHOTOS.ryzen,
-                summary: 'High-clock Ryzen 9 9950X compute with DDR5 RAM, NVMe storage, and low Indian latency.',
+                summary: 'Processor: AMD Ryzen 9 9950X • Dedicated IPv4 • Unmetered Bandwidth • 5 Gbps • OVH DDoS Shield.',
                 plans: [
-                    { id: 'ryz-4', name: 'Ryzen - 4', ram: '8 GB DDR5', cpu: '4 vCore Ryzen 9', storage: '80 GB NVMe', net: '5 Gbps • OVH Shield', price: 699, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
-                    { id: 'ryz-8', name: 'Ryzen - 8', ram: '16 GB DDR5', cpu: '6 vCore Ryzen 9', storage: '160 GB NVMe', net: '5 Gbps • OVH Shield', price: 1299, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
-                    { id: 'ryz-16', name: 'Ryzen - 16', ram: '32 GB DDR5', cpu: '8 vCore Ryzen 9', storage: '320 GB NVMe', net: '5 Gbps • OVH Shield', price: 2399, unit: '/mo', photo: SERVER_PHOTOS.ryzen }
+                    { id: 'ryz-4', name: 'Ryzen - 4', ram: '4GB DDR5 RAM', cpu: '1 vCore', storage: '50GB NVMe SSD', net: '5 Gbps • OVH DDoS Shield', price: 699, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-8', name: 'Ryzen - 8', ram: '8GB DDR5 RAM', cpu: '2 vCores', storage: '80GB NVMe SSD', net: '5 Gbps • OVH DDoS Shield', price: 1199, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-16', name: 'Ryzen - 16', ram: '16GB DDR5 RAM', cpu: '4 vCores', storage: '150GB NVMe SSD', net: '5 Gbps • OVH DDoS Shield', price: 1899, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-24', name: 'Ryzen - 24', ram: '24GB DDR5 RAM', cpu: '5 vCores', storage: '180GB NVMe SSD', net: '5 Gbps • OVH DDoS Shield', price: 2599, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-32', name: 'Ryzen - 32', ram: '32GB DDR5 RAM', cpu: '6 vCores', storage: '200GB NVMe SSD', net: '5 Gbps • OVH DDoS Shield', price: 3499, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-48', name: 'Ryzen - 48', ram: '48GB DDR5 RAM', cpu: '8 vCores', storage: '250GB NVMe SSD', net: '5 Gbps • OVH DDoS Shield', price: 4799, unit: '/mo', photo: SERVER_PHOTOS.ryzen },
+                    { id: 'ryz-64', name: 'Ryzen - 64', ram: '64GB DDR5 RAM', cpu: '10 vCores', storage: '300GB NVMe SSD', net: '5 Gbps • OVH DDoS Shield', price: 6199, unit: '/mo', photo: SERVER_PHOTOS.ryzen }
                 ]
             },
             {
                 id: 'india-mumbai',
-                name: '🇮🇳 India Mumbai Edge NVMe',
-                processor: 'Intel Xeon / Edge Compute',
+                name: '🇮🇳 India AMD EPYC 7K62',
+                processor: 'AMD EPYC 7K62',
                 workload: 'Fintech APIs, real-time web backends & West India routing',
-                city: 'Mumbai, India',
+                city: 'India, Mumbai',
                 code: 'in-bom',
                 currency: '₹',
-                uplink: '4 Gbps',
+                uplink: '2 Gbps',
                 storage: 'NVMe SSD',
-                shield: 'Edge DDoS Guard',
+                shield: 'Dedicated IPv4',
                 photo: SERVER_PHOTOS.mumbai,
-                summary: 'West coast Indian routing for fintech, APIs, game lobbies, and real-time web services.',
+                summary: 'Processor: AMD EPYC 7K62 • Dedicated IPv4 • Unmetered Bandwidth • 2 Gbps Network Speed.',
                 plans: [
-                    { id: 'bom-1', name: 'Mumbai Starter', ram: '4 GB RAM', cpu: '2 vCore Compute', storage: '50 GB NVMe', net: '4 Gbps • Edge Guard', price: 649, unit: '/mo', photo: SERVER_PHOTOS.mumbai },
-                    { id: 'bom-2', name: 'Mumbai Pro', ram: '12 GB RAM', cpu: '4 vCore Compute', storage: '120 GB NVMe', net: '4 Gbps • Edge Guard', price: 1199, unit: '/mo', photo: SERVER_PHOTOS.mumbai }
+                    { id: 'bom-8', name: 'Milan - 8', ram: '8GB DDR4 RAM', cpu: '2 vCores', storage: '50GB NVMe SSD', net: '2 Gbps • Dedicated IPv4', price: 600, unit: '/mo', photo: SERVER_PHOTOS.mumbai },
+                    { id: 'bom-16', name: 'Milan - 16', ram: '16GB DDR4 RAM', cpu: '4 vCores', storage: '80GB NVMe SSD', net: '2 Gbps • Dedicated IPv4', price: 1200, unit: '/mo', photo: SERVER_PHOTOS.mumbai },
+                    { id: 'bom-32', name: 'Milan - 32', ram: '32GB DDR4 RAM', cpu: '8 vCores', storage: '120GB NVMe SSD', net: '2 Gbps • Dedicated IPv4', price: 1900, unit: '/mo', photo: SERVER_PHOTOS.mumbai },
+                    { id: 'bom-48', name: 'Milan - 48', ram: '48GB DDR4 RAM', cpu: '10 vCores', storage: '150GB NVMe SSD', net: '2 Gbps • Dedicated IPv4', price: 2400, unit: '/mo', photo: SERVER_PHOTOS.mumbai },
+                    { id: 'bom-64', name: 'Milan - 64', ram: '64GB DDR4 RAM', cpu: '12 vCores', storage: '200GB NVMe SSD', net: '2 Gbps • Dedicated IPv4', price: 2700, unit: '/mo', photo: SERVER_PHOTOS.mumbai },
+                    { id: 'bom-64u', name: 'Milan - 64 Upgraded', ram: '64GB DDR4 RAM', cpu: '16 vCores', storage: '200GB NVMe SSD', net: '2 Gbps • Dedicated IPv4', price: 3200, unit: '/mo', photo: SERVER_PHOTOS.mumbai }
                 ]
             },
             {
                 id: 'india-delhi',
-                name: '🇮🇳 India Delhi NCR Compute',
-                processor: 'High-Frequency Compute Core',
+                name: '🇮🇳 India Intel Platinum Plans',
+                processor: 'Intel Platinum 8269-CY',
                 workload: 'Discord/Telegram bots, microservices, databases & staging',
-                city: 'Delhi NCR, India',
+                city: 'India, Delhi',
                 code: 'in-del',
                 currency: '₹',
-                uplink: '3 Gbps',
+                uplink: '2 Gbps',
                 storage: 'NVMe SSD',
-                shield: 'DDoS Scrubbing',
+                shield: '1x Dedicated IPv4',
                 photo: SERVER_PHOTOS.delhi,
-                summary: 'Balanced North India cloud nodes for bots, microservices, staging clusters, and databases.',
+                summary: 'Processor: Intel Platinum 8269-CY • 1x Dedicated IPv4 • Unmetered Bandwidth • 2 Gbps Network Speed.',
                 plans: [
-                    { id: 'del-1', name: 'Delhi Lite', ram: '4 GB RAM', cpu: '2 vCore High-Freq', storage: '40 GB NVMe', net: '3 Gbps • Scrubbed', price: 449, unit: '/mo', photo: SERVER_PHOTOS.delhi },
-                    { id: 'del-2', name: 'Delhi Plus', ram: '8 GB RAM', cpu: '4 vCore High-Freq', storage: '80 GB NVMe', net: '3 Gbps • Scrubbed', price: 799, unit: '/mo', photo: SERVER_PHOTOS.delhi }
+                    { id: 'del-8', name: 'Platinum - 8', ram: '8GB DDR4 RAM', cpu: '2 vCores', storage: '50GB NVMe SSD', net: '2 Gbps • 1x Dedicated IPv4', price: 500, unit: '/mo', photo: SERVER_PHOTOS.delhi },
+                    { id: 'del-16', name: 'Platinum - 16', ram: '16GB DDR4 RAM', cpu: '4 vCores', storage: '80GB NVMe SSD', net: '2 Gbps • 1x Dedicated IPv4', price: 1000, unit: '/mo', photo: SERVER_PHOTOS.delhi },
+                    { id: 'del-32', name: 'Platinum - 32', ram: '32GB DDR4 RAM', cpu: '8 vCores', storage: '120GB NVMe SSD', net: '2 Gbps • 1x Dedicated IPv4', price: 1600, unit: '/mo', photo: SERVER_PHOTOS.delhi },
+                    { id: 'del-48', name: 'Platinum - 48', ram: '48GB DDR4 RAM', cpu: '10 vCores', storage: '150GB NVMe SSD', net: '2 Gbps • 1x Dedicated IPv4', price: 2100, unit: '/mo', photo: SERVER_PHOTOS.delhi },
+                    { id: 'del-64', name: 'Platinum - 64', ram: '64GB DDR4 RAM', cpu: '12 vCores', storage: '200GB NVMe SSD', net: '2 Gbps • 1x Dedicated IPv4', price: 2200, unit: '/mo', photo: SERVER_PHOTOS.delhi },
+                    { id: 'del-64u', name: 'Platinum - 64 Upgraded', ram: '64GB DDR4 RAM', cpu: '16 vCores', storage: '200GB NVMe SSD', net: '2 Gbps • 1x Dedicated IPv4', price: 2700, unit: '/mo', photo: SERVER_PHOTOS.delhi }
+                ]
+            },
+            {
+                id: 'taiwan-vps',
+                name: '🇹🇼 Taiwan Budget VPS Hosting',
+                processor: 'Taiwan Virtual Server Core',
+                workload: 'Pterodactyl panels, APAC apps, Public IPv4 + NAT VPS & crypto-ready hosting',
+                city: 'Taipei, Taiwan',
+                code: 'tw-tpe',
+                currency: '₹',
+                uplink: 'High-Speed',
+                storage: 'NVMe Storage',
+                shield: 'Public IPv4 + NAT',
+                photo: SERVER_PHOTOS.taiwan,
+                summary: 'Public IPv4 + NAT Ports • Full Root Access • High-Speed NVMe • Pterodactyl Supported • Crypto Accepted (BTC/ETH/LTC/USDT/USDC/TRX/BNB).',
+                plans: [
+                    { id: 'tw-starter', name: 'STARTER (Taiwan)', ram: '8GB RAM', cpu: '3 vCore', storage: '60GB NVMe', net: 'Public IPv4 + NAT Ports', price: 899, unit: '/mo', photo: SERVER_PHOTOS.taiwan },
+                    { id: 'tw-basic', name: 'BASIC (Taiwan)', ram: '12GB RAM', cpu: '4 vCore', storage: '80GB NVMe', net: 'Public IPv4 + NAT Ports', price: 949, unit: '/mo', photo: SERVER_PHOTOS.taiwan },
+                    { id: 'tw-adv', name: 'ADVANCED (Taiwan)', ram: '16GB RAM', cpu: '4 vCore', storage: '100GB NVMe', net: 'Public IPv4 + NAT Ports', price: 999, unit: '/mo', photo: SERVER_PHOTOS.taiwan },
+                    { id: 'tw-pro', name: 'PRO (Taiwan)', ram: '20GB RAM', cpu: '6 vCore', storage: '160GB NVMe', net: 'Public IPv4 + NAT Ports', price: 1099, unit: '/mo', photo: SERVER_PHOTOS.taiwan },
+                    { id: 'tw-elite', name: 'ELITE (Taiwan)', ram: '32GB RAM', cpu: '8 vCore', storage: '200GB NVMe', net: 'Public IPv4 + NAT Ports', price: 1199, unit: '/mo', photo: SERVER_PHOTOS.taiwan },
+                    { id: 'tw-ultra', name: 'ULTRA (Taiwan)', ram: '64GB RAM', cpu: '16 vCore', storage: '400GB NVMe', net: 'Public IPv4 + NAT Ports', price: 1499, unit: '/mo', photo: SERVER_PHOTOS.taiwan },
+                    { id: 'tw-ult', name: 'ULTIMATE (Taiwan)', ram: '180GB RAM', cpu: '32 vCore', storage: '1TB NVMe', net: 'Public IPv4 + NAT Ports', price: 2699, unit: '/mo', photo: SERVER_PHOTOS.taiwan }
                 ]
             },
             {
                 id: 'germany-eu',
-                name: '🇩🇪 Germany Frankfurt Core',
-                processor: 'AMD EPYC Core Series',
-                workload: 'European web apps, VPN/proxy relays & high-bandwidth nodes',
+                name: '🇩🇪 Germany Budget VPS Hosting',
+                processor: 'Germany Virtual Server Core',
+                workload: 'European web apps, Pterodactyl panels, Public IPv4 + NAT VPS & crypto-ready hosting',
                 city: 'Frankfurt, Germany',
                 code: 'de-fra',
-                currency: '€',
-                uplink: '10 Gbps',
-                storage: 'NVMe RAID',
-                shield: 'EU DDoS Guard',
-                photo: SERVER_PHOTOS.epyc,
-                summary: 'Central European peering hub with high bandwidth allowances and low latency across Europe.',
+                currency: '₹',
+                uplink: 'High-Speed',
+                storage: 'NVMe Storage',
+                shield: 'Public IPv4 + NAT',
+                photo: SERVER_PHOTOS.frankfurt,
+                summary: 'Public IPv4 + NAT Ports • Full Root Access • High-Speed NVMe • Pterodactyl Supported • Crypto Accepted (BTC/ETH/LTC/USDT/USDC/TRX/BNB).',
                 plans: [
-                    { id: 'fra-1', name: 'FRA-2C', ram: '4 GB ECC', cpu: '2 vCore EPYC', storage: '60 GB NVMe', net: '10 Gbps • EU Guard', price: 7.99, unit: '/mo', photo: SERVER_PHOTOS.epyc },
-                    { id: 'fra-2', name: 'FRA-4C', ram: '8 GB ECC', cpu: '4 vCore EPYC', storage: '120 GB NVMe', net: '10 Gbps • EU Guard', price: 14.99, unit: '/mo', photo: SERVER_PHOTOS.epyc }
+                    { id: 'de-starter', name: 'STARTER (Germany)', ram: '8GB RAM', cpu: '3 vCore', storage: '60GB NVMe', net: 'Public IPv4 + NAT Ports', price: 699, unit: '/mo', photo: SERVER_PHOTOS.frankfurt },
+                    { id: 'de-basic', name: 'BASIC (Germany)', ram: '12GB RAM', cpu: '4 vCore', storage: '80GB NVMe', net: 'Public IPv4 + NAT Ports', price: 749, unit: '/mo', photo: SERVER_PHOTOS.frankfurt },
+                    { id: 'de-adv', name: 'ADVANCED (Germany)', ram: '16GB RAM', cpu: '4 vCore', storage: '100GB NVMe', net: 'Public IPv4 + NAT Ports', price: 799, unit: '/mo', photo: SERVER_PHOTOS.frankfurt },
+                    { id: 'de-pro', name: 'PRO (Germany)', ram: '20GB RAM', cpu: '6 vCore', storage: '160GB NVMe', net: 'Public IPv4 + NAT Ports', price: 899, unit: '/mo', photo: SERVER_PHOTOS.frankfurt },
+                    { id: 'de-elite', name: 'ELITE (Germany)', ram: '32GB RAM', cpu: '8 vCore', storage: '200GB NVMe', net: 'Public IPv4 + NAT Ports', price: 999, unit: '/mo', photo: SERVER_PHOTOS.frankfurt },
+                    { id: 'de-ultra', name: 'ULTRA (Germany)', ram: '64GB RAM', cpu: '16 vCore', storage: '400GB NVMe', net: 'Public IPv4 + NAT Ports', price: 1299, unit: '/mo', photo: SERVER_PHOTOS.frankfurt },
+                    { id: 'de-ult', name: 'ULTIMATE (Germany)', ram: '180GB RAM', cpu: '32 vCore', storage: '1TB NVMe', net: 'Public IPv4 + NAT Ports', price: 2499, unit: '/mo', photo: SERVER_PHOTOS.frankfurt }
                 ]
             },
             {
                 id: 'usa-gpu',
-                name: '🇺🇸 USA NVIDIA GPU Cluster',
-                processor: 'NVIDIA Tensor / RTX GPU',
-                workload: 'AI model inference, LLM hosting, 3D rendering & parallel compute',
+                name: '🇺🇸 USA NVIDIA GPU VPS Plans',
+                processor: 'NVIDIA RTX / A-Series / L4 / V100 / H100 / H200',
+                workload: 'AI model training & inference, LLM hosting, 3D rendering & parallel compute',
                 city: 'Ashburn / US East',
                 code: 'us-gpu',
-                currency: '$',
-                uplink: '10 Gbps',
-                storage: 'NVMe Scratch',
-                shield: 'Isolated Tenant',
+                currency: '₹',
+                uplink: 'High-Speed',
+                storage: 'NVMe SSD Storage',
+                shield: 'Dedicated GPU + Root',
                 photo: SERVER_PHOTOS.gpu,
-                summary: 'Dedicated GPU acceleration for AI model inference, rendering pipelines, and parallel compute.',
+                summary: 'Dedicated GPU • Full Root Access • NVMe SSD Storage • High-Speed Network • Hourly Billing • Instant Provisioning • 24/7 Support.',
                 plans: [
-                    { id: 'gpu-1', name: 'RTX Node', ram: '24 GB VRAM', cpu: '8 vCore + GPU', storage: '200 GB NVMe', net: '10 Gbps • Dedicated', price: 1.45, unit: '/hr', photo: SERVER_PHOTOS.gpu },
-                    { id: 'gpu-2', name: 'Pro GPU Node', ram: '48 GB VRAM', cpu: '16 vCore + GPU', storage: '400 GB NVMe', net: '10 Gbps • Dedicated', price: 2.85, unit: '/hr', photo: SERVER_PHOTOS.gpu }
+                    { id: 'gpu-t4', name: 'NVIDIA T4 (16GB)', ram: '16GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 543, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-3060', name: 'NVIDIA RTX 3060 (12GB)', ram: '12GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 552, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-4060', name: 'NVIDIA RTX 4060 (8GB)', ram: '8GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 562, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-3070', name: 'NVIDIA RTX 3070 (8GB)', ram: '8GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 576, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-3080', name: 'NVIDIA RTX 3080 (10GB)', ram: '10GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 605, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-4070', name: 'NVIDIA RTX 4070 (12GB)', ram: '12GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 619, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-a4000', name: 'NVIDIA A4000 (16GB)', ram: '16GB GPU VRAM', cpu: 'RTX Professional', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 633, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-3090', name: 'NVIDIA RTX 3090 (24GB)', ram: '24GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 652, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-4070ti', name: 'NVIDIA RTX 4070 Ti (12GB)', ram: '12GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 652, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-a4500', name: 'NVIDIA A4500 (20GB)', ram: '20GB GPU VRAM', cpu: 'RTX Professional', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 671, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-v100-16', name: 'NVIDIA V100 (16GB)', ram: '16GB GPU VRAM', cpu: 'NVIDIA V100 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 710, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-4080', name: 'NVIDIA RTX 4080 (16GB)', ram: '16GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 719, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-a5000', name: 'NVIDIA A5000 (24GB)', ram: '24GB GPU VRAM', cpu: 'RTX Professional', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 729, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-l4', name: 'NVIDIA L4 (24GB)', ram: '24GB GPU VRAM', cpu: 'NVIDIA L Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 767, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-v100-32', name: 'NVIDIA V100 (32GB)', ram: '32GB GPU VRAM', cpu: 'NVIDIA V100 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 767, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-4090', name: 'NVIDIA RTX 4090 (24GB)', ram: '24GB GPU VRAM', cpu: 'RTX & T4 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 833, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-a6000', name: 'NVIDIA A6000 (48GB)', ram: '48GB GPU VRAM', cpu: 'RTX Professional', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 862, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-a100-40', name: 'NVIDIA A100 (40GB)', ram: '40GB GPU VRAM', cpu: 'NVIDIA A100 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 1024, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-a100-80', name: 'NVIDIA A100 (80GB)', ram: '80GB GPU VRAM', cpu: 'NVIDIA A100 Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 1310, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-h100', name: 'NVIDIA H100 (80GB)', ram: '80GB GPU VRAM', cpu: 'NVIDIA H Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 1643, unit: '/hr', photo: SERVER_PHOTOS.gpu },
+                    { id: 'gpu-h200', name: 'NVIDIA H200 (141GB)', ram: '141GB GPU VRAM', cpu: 'NVIDIA H Series', storage: 'NVMe SSD Storage', net: 'Dedicated GPU • Hourly', price: 2214, unit: '/hr', photo: SERVER_PHOTOS.gpu }
                 ]
             }
         ];
-
-        const REVIEWS = [
-            { name: 'Aarav Sharma', role: 'Game Server Host', rating: '★★★★★', text: 'Low ping across North India and super fast NVMe disk speeds on Ryzen nodes.' },
-            { name: 'Rohan Verma', role: 'Backend Engineer', rating: '★★★★★', text: 'Clean pricing, reliable uptime, and straightforward deployment for Docker workloads.' },
-            { name: 'Lukas Weber', role: 'EU DevOps Lead', rating: '★★★★★', text: 'Frankfurt nodes deliver consistent throughput across Germany and neighboring EU regions.' },
-            { name: 'Maya Patel', role: 'AI Researcher', rating: '★★★★★', text: 'USA GPU instances spin up quickly for model testing and fine-tuning runs.' }
-        ];
-
-        const ADMIN_CREDENTIALS = [
-            { email: 'admin@novacloud.io', password: 'admin123' },
-            { email: 'sarthak@gmail.com', password: 'vizion' }
-        ];
-
-        const state = {
-            selectedLocationId: 'india-ryzen',
-            currentUser: null,
-            users: [
-                { name: 'Sarthak Admin', email: 'sarthak@gmail.com', role: 'Admin', joined: '2026-01-01' },
-                { name: 'Aarav Sharma', email: 'aarav@example.com', role: 'Client', joined: '2026-02-14' }
-            ],
-            orders: [
-                { id: 'ORD-1042', planName: 'Ryzen - 4', regionName: '🇮🇳 India AMD Ryzen 9 9950X', priceText: '₹699/mo', status: 'Active', daysLeft: 28 }
-            ],
-            cart: [],
-            activeChatTicketId: null,
-            selectedAdminTicketId: null,
-            tickets: [],
-            reviews: [...REVIEWS],
-            branding: {
-                logoUrl: '',
-                discordUrl: 'https://discord.com',
-                bgUrl: '',
-                accent: '#10b981',
-                specialTitle: '🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo',
-                announcementText: '',
-                promoDiscount: 0,
-                blur: 2,
-                showthrough: 14
-            }
-        };
-
-        function esc(str) {
-            return String(str || '').replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
-
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const el = document.createElement('div');
-            el.className = 'nova-card-flat rounded-xl px-4 py-3 text-xs font-semibold text-white border border-emerald-500/30 shadow-lg';
-            el.textContent = message;
-            container.appendChild(el);
-            setTimeout(() => el.remove(), 3000);
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            html.classList.toggle('dark');
-            const isDark = html.classList.contains('dark');
-            if (icon) {
-                icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
-            }
-        }
-
-        function switchView(viewName, scrollTargetId = null) {
-            if (viewName === 'admin' && !state.currentUser?.isAdmin) {
-                showToast('Admin login required to access Admin Panel');
-                openAuthModal('login');
-                return;
-            }
-            ['home', 'dashboard', 'admin'].forEach(v => {
-                const sec = document.getElementById(`view-${v}`);
-                if (sec) sec.classList.toggle('hidden', v !== viewName);
-            });
-            if (scrollTargetId) {
-                setTimeout(() => {
-                    const el = document.getElementById(scrollTargetId);
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 50);
-            }
-        }
-
-        function selectLocationAndScroll(locId) {
-            if (LOCATIONS.some(l => l.id === locId)) {
-                state.selectedLocationId = locId;
-            }
-            renderLocationCards();
-            renderPlansGrid();
-            const sec = document.getElementById('pricing-section');
-            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function quickFilterPlans(tag) {
-            const input = document.getElementById('plan-search-input');
-            if (!input) return;
-            input.value = input.value.toLowerCase() === tag.toLowerCase() ? '' : tag;
-            renderPlansGrid();
-        }
-
-        function renderLocationCards() {
-            const grid = document.getElementById('location-cards-grid');
-            if (!grid) return;
-            grid.innerHTML = LOCATIONS.map(loc => {
-                const active = loc.id === state.selectedLocationId;
-                const minPrice = loc.plans[0]?.price ?? '';
-                const unit = loc.plans[0]?.unit ?? '';
-                const imgUrl = esc(loc.photo || SERVER_PHOTOS.ryzen);
-                const fallbackUrl = esc('https://placehold.co/600x240/0a0f1c/10b981?text=VPS+Node');
-                return `
-                    <button type="button" onclick="selectLocationAndScroll('${loc.id}')" class="nova-card text-left rounded-2xl p-5 space-y-3 ${active ? 'ring-2 ring-emerald-400/70' : ''}">
-                        <div class="flex items-center justify-between gap-2 text-xs font-mono">
-                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-200 border border-white/10">${esc(loc.code)}</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] accent-text border border-white/10">${esc(loc.uplink)}</span>
-                        </div>
-                        <div class="font-display font-bold text-lg text-white">${esc(loc.name)}</div>
-                        <p class="text-xs text-slate-400 leading-relaxed">${esc(loc.summary)}</p>
-                        <img src="${imgUrl}" alt="${esc(loc.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
-                        <div class="pt-2 border-t border-white/[0.07] flex items-center justify-between text-xs">
-                            <span class="text-slate-400">${esc(loc.city)}</span>
-                            <span class="font-mono font-bold accent-text">From ${esc(loc.currency)}${minPrice}${esc(unit)}</span>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderPlansGrid() {
-            const loc = LOCATIONS.find(l => l.id === state.selectedLocationId) || LOCATIONS[0];
-            const heading = document.getElementById('active-location-heading');
-            const meta = document.getElementById('active-location-meta');
-            const procImg = document.getElementById('active-processor-img');
-            const grid = document.getElementById('plans-grid');
-            if (heading) heading.textContent = `${loc.name} — ${loc.city}`;
-            if (meta) meta.textContent = `${loc.summary} • Processor: ${loc.processor} • Uplink: ${loc.uplink} • ${loc.shield}`;
-            if (procImg) {
-                procImg.src = loc.photo || SERVER_PHOTOS.ryzen;
-                procImg.alt = loc.processor || loc.name;
-            }
-            renderProcessorMatrix();
-            if (!grid) return;
-
-            const search = (document.getElementById('plan-search-input')?.value || '').trim().toLowerCase();
-            const sort = document.getElementById('plan-sort-select')?.value || 'default';
-
-            let plans = loc.plans.filter(p => {
-                if (!search) return true;
-                return `${p.name} ${p.ram} ${p.cpu} ${p.storage} ${p.net}`.toLowerCase().includes(search);
-            });
-
-            if (sort === 'price-asc') plans = [...plans].sort((a, b) => a.price - b.price);
-            if (sort === 'price-desc') plans = [...plans].sort((a, b) => b.price - a.price);
-
-            if (!plans.length) {
-                grid.innerHTML = `<div class="col-span-full nova-card-flat rounded-2xl p-6 text-center text-xs text-slate-400">No plans match your filter.</div>`;
-                return;
-            }
-
-            grid.innerHTML = plans.map(p => {
-                const imgUrl = esc(p.photo || loc.photo || SERVER_PHOTOS.ryzen);
-                const fallbackUrl = esc('https://placehold.co/600x240/0a0f1c/06b6d4?text=VPS+Plan');
-                return `
-                <div class="nova-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-lg text-white">${esc(p.name)}</h3>
-                            <span class="font-mono text-lg font-extrabold accent-text">${esc(loc.currency)}${p.price}<span class="text-xs text-slate-400">${esc(p.unit)}</span></span>
-                        </div>
-                        <ul class="space-y-1.5 text-xs text-slate-300 font-mono">
-                            <li><i class="fa-solid fa-memory mr-2 accent-text"></i>${esc(p.ram)}</li>
-                            <li><i class="fa-solid fa-microchip mr-2 text-cyan-400"></i>${esc(p.cpu)}</li>
-                            <li><i class="fa-solid fa-hard-drive mr-2 text-amber-300"></i>${esc(p.storage)}</li>
-                            <li><i class="fa-solid fa-network-wired mr-2 text-slate-400"></i>${esc(p.net)}</li>
-                        </ul>
-                        <img src="${imgUrl}" alt="${esc(p.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
-                    </div>
-                    <button type="button" onclick="orderPlan('${loc.id}', '${p.id}')" class="w-full py-2.5 rounded-xl accent-btn text-xs font-bold transition">
-                        Deploy Plan
-                    </button>
-                </div>
-            `;
-            }).join('');
-        }
-
-        function orderPlan(locId, planId) {
-            const loc = LOCATIONS.find(l => l.id === locId);
-            const plan = loc?.plans.find(p => p.id === planId);
-            if (!loc || !plan) return;
-            const existing = state.cart.find(item => item.locId === loc.id && item.planId === plan.id);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                state.cart.push({
-                    itemId: 'CART-' + Date.now() + '-' + Math.floor(Math.random() * 99),
-                    locId: loc.id,
-                    planId: plan.id,
-                    planName: plan.name,
-                    regionName: loc.name,
-                    city: loc.city,
-                    currency: loc.currency,
-                    unitPrice: Number(plan.price) || 0,
-                    unit: plan.unit || '/mo',
-                    ram: plan.ram,
-                    cpu: plan.cpu,
-                    storage: plan.storage,
-                    net: plan.net,
-                    qty: 1
-                });
-            }
-            persistState();
-            renderCartDrawer();
-            toggleCartDrawer(true);
-            showToast(`Added ${plan.name} to card`);
-        }
-
-        function toggleCartDrawer(forceOpen = null) {
-            const drawer = document.getElementById('cart-drawer');
-            if (!drawer) return;
-            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.classList.contains('hidden');
-            drawer.classList.toggle('hidden', !shouldOpen);
-            drawer.classList.toggle('flex', shouldOpen);
-            if (shouldOpen) renderCartDrawer();
-        }
-
-        function updateCartQty(itemId, delta) {
-            const item = state.cart.find(i => i.itemId === itemId);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) {
-                state.cart = state.cart.filter(i => i.itemId !== itemId);
-            }
-            persistState();
-            renderCartDrawer();
-        }
-
-        function removeFromCart(itemId) {
-            state.cart = state.cart.filter(i => i.itemId !== itemId);
-            persistState();
-            renderCartDrawer();
-        }
-
-        function formatMoney(currency, amount) {
-            const num = Number(amount) || 0;
-            const clean = Number.isInteger(num) ? num : num.toFixed(2);
-            return `${currency || '₹'}${clean}`;
-        }
-
-        function renderCartDrawer() {
-            const badge = document.getElementById('header-cart-count');
-            const list = document.getElementById('cart-items-list');
-            const itemsEl = document.getElementById('cart-summary-items');
-            const unitsEl = document.getElementById('cart-summary-units');
-            const totalEl = document.getElementById('cart-total-payment');
-
-            const totalQty = state.cart.reduce((s, i) => s + (i.qty || 1), 0);
-            if (badge) badge.textContent = String(totalQty);
-            if (itemsEl) itemsEl.textContent = String(totalQty);
-
-            if (!list) return;
-            if (!state.cart.length) {
-                list.innerHTML = `<div class="nova-card-flat rounded-2xl p-6 text-center text-xs text-slate-400">Your card is empty. Click <b>Deploy Plan</b> on any plan card to add it here.</div>`;
-                if (unitsEl) unitsEl.textContent = 'None';
-                if (totalEl) totalEl.textContent = '₹0';
-                return;
-            }
-
-            const groupedTotals = {};
-            state.cart.forEach(item => {
-                const cur = item.currency || '₹';
-                groupedTotals[cur] = (groupedTotals[cur] || 0) + (Number(item.unitPrice) || 0) * (item.qty || 1);
-            });
-
-            const summaryParts = Object.entries(groupedTotals).map(([cur, sum]) => formatMoney(cur, sum));
-            if (unitsEl) {
-                unitsEl.textContent = [...new Set(state.cart.map(i => i.unit))].join(', ') || '/mo';
-            }
-            if (totalEl) {
-                totalEl.textContent = summaryParts.join(' + ') || '₹0';
-            }
-
-            list.innerHTML = state.cart.map(item => {
-                const lineTotal = (Number(item.unitPrice) || 0) * (item.qty || 1);
-                return `
-                    <div class="nova-card rounded-2xl p-4 space-y-2.5 border border-white/10">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <div class="font-mono text-[11px] accent-text">${esc(item.regionName)}</div>
-                                <div class="font-display font-bold text-base text-white">${esc(item.planName)}</div>
-                                <div class="text-[11px] font-mono text-slate-400 mt-0.5">${esc(item.ram)} • ${esc(item.cpu)} • ${esc(item.storage)}</div>
-                            </div>
-                            <button type="button" onclick="removeFromCart('${item.itemId}')" title="Remove item" class="text-slate-400 hover:text-rose-400 text-xs">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-white/[0.07]">
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="updateCartQty('${item.itemId}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-white">-</button>
-                                <span class="font-mono text-xs font-bold text-white px-1.5">${item.qty}</span>
-                                <button type="button" onclick="updateCartQty('${item.itemId}', 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-white">+</button>
-                            </div>
-                            <span class="font-mono text-sm font-extrabold text-cyan-400">${formatMoney(item.currency, lineTotal)}${esc(item.unit)}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderProcessorMatrix() {
-            const body = document.getElementById('processor-matrix-body');
-            if (!body) return;
-            const fallbackUrl = esc('https://placehold.co/120x120/0a0f1c/10b981?text=CPU');
-            body.innerHTML = LOCATIONS.map(loc => {
-                const isSelected = loc.id === state.selectedLocationId;
-                return `
-                    <tr class="${isSelected ? 'bg-emerald-500/[0.06]' : ''}">
-                        <td class="py-2.5 pr-3">
-                            <div class="flex items-center gap-2.5">
-                                <img src="${esc(loc.photo || SERVER_PHOTOS.ryzen)}" alt="${esc(loc.processor)}" class="proc-chip-thumb" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
-                                <div>
-                                    <div class="font-bold text-white">${esc(loc.processor)}</div>
-                                    <div class="text-[11px] font-mono accent-text">${esc(loc.code)}</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="py-2.5 px-3 text-slate-300">${esc(loc.name)}</td>
-                        <td class="py-2.5 px-3 font-mono text-cyan-400">${esc(loc.uplink)}</td>
-                        <td class="py-2.5 px-3 font-mono text-slate-300">${esc(loc.storage)}</td>
-                        <td class="py-2.5 pl-3 text-slate-400">${esc(loc.workload)}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function createTicketFromCart() {
-            if (!state.cart.length) {
-                showToast('Add at least one plan to card first');
-                return;
-            }
-            const groupedTotals = {};
-            state.cart.forEach(item => {
-                const cur = item.currency || '₹';
-                groupedTotals[cur] = (groupedTotals[cur] || 0) + (Number(item.unitPrice) || 0) * (item.qty || 1);
-            });
-            const totalText = Object.entries(groupedTotals).map(([cur, sum]) => formatMoney(cur, sum)).join(' + ');
-            const planDetailsList = state.cart.map(i => `${i.qty}x ${i.planName} (${i.regionName}, ${i.ram}, ${i.cpu}, ${i.storage}, ${formatMoney(i.currency, i.unitPrice)}${i.unit})`);
-
-            const ticketId = 'TCK-' + Math.floor(1000 + Math.random() * 9000);
-            const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
-
-            state.cart.forEach(i => {
-                state.orders.unshift({
-                    id: orderId,
-                    planName: `${i.qty}x ${i.planName}`,
-                    regionName: i.regionName,
-                    priceText: `${formatMoney(i.currency, i.unitPrice * i.qty)}${i.unit}`,
-                    status: 'Pending Payment',
-                    daysLeft: 30
-                });
-            });
-
-            const newTicket = {
-                id: ticketId,
-                subject: `New Order & Payment — ${totalText}`,
-                message: `Plans: ${planDetailsList.join(' | ')}`,
-                status: 'Open',
-                totalPayment: totalText,
-                planDetails: planDetailsList,
-                senderEmail: state.currentUser?.email || 'Guest Client',
-                messages: [
-                    {
-                        sender: 'user',
-                        author: state.currentUser?.email || 'Client',
-                        text: `Created order ticket for: ${planDetailsList.join(', ')}. Total Payment: ${totalText}`,
-                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                    },
-                    {
-                        sender: 'admin',
-                        author: 'Nova Cloud Support',
-                        text: 'Ticket received! Our team has your selected plan details and will assist with payment & provisioning right here.',
-                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                    }
-                ]
-            };
-
-            state.tickets.unshift(newTicket);
-            state.selectedAdminTicketId = ticketId;
-            state.cart = [];
-            persistState();
-            renderCartDrawer();
-            toggleCartDrawer(false);
-            renderDashboard();
-            renderAdminPanel();
-            openTicketChatModal(ticketId);
-            showToast(`Ticket ${ticketId} created — chat is open`);
-        }
-
-        function populateCalculatorRegions() {
-            const select = document.getElementById('calc-region-select');
-            if (!select) return;
-            select.innerHTML = LOCATIONS.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('');
-            select.value = state.selectedLocationId;
-            populateCalculatorPlans();
-        }
-
-        function populateCalculatorPlans() {
-            const regionId = document.getElementById('calc-region-select')?.value || LOCATIONS[0].id;
-            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
-            const planSelect = document.getElementById('calc-plan-select');
-            const range = document.getElementById('calc-units-range');
-            const label = document.getElementById('calc-units-label');
-            const isHourly = loc.plans[0]?.unit === '/hr';
-
-            if (planSelect) {
-                planSelect.innerHTML = loc.plans
-                    .map((p, idx) => `<option value="${idx}">${esc(p.name)} — ${esc(loc.currency)}${p.price}${esc(p.unit)}</option>`)
-                    .join('');
-            }
-            if (label) {
-                label.textContent = isHourly ? 'Usage Duration (Hours)' : 'Billing Duration (Months)';
-            }
-            if (range) {
-                range.max = isHourly ? '72' : '24';
-                if (parseInt(range.value || '1', 10) > parseInt(range.max, 10)) {
-                    range.value = '1';
-                }
-            }
-            updateCalculator();
-        }
-
-        function setEstimatorPreset(val) {
-            const slider = document.getElementById('calc-units-range');
-            if (!slider) return;
-            slider.value = String(val);
-            updateCalculator();
-        }
-
-        function updateCalculator() {
-            const regionId = document.getElementById('calc-region-select')?.value || LOCATIONS[0].id;
-            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
-            const planIdx = parseInt(document.getElementById('calc-plan-select')?.value || '0', 10);
-            const plan = loc.plans[planIdx] || loc.plans[0];
-            const units = parseInt(document.getElementById('calc-units-range')?.value || '1', 10);
-            const osName = document.getElementById('calc-os-select')?.value || 'Ubuntu 24.04 LTS';
-            const promoCode = (document.getElementById('calc-promo-input')?.value || '').trim().toUpperCase();
-            const isHourly = plan.unit === '/hr';
-            const adminDiscount = Math.min(50, Math.max(0, parseInt(state.branding.promoDiscount || 0, 10)));
-            const codeDiscount = promoCode === 'NOVA10' ? 10 : promoCode === 'NOVA20' ? 20 : 0;
-            const discountPct = Math.min(60, Math.max(adminDiscount, codeDiscount));
+// ... existing code ... -->
             const pingMap = {
                 'india-ryzen': '~18ms',
                 'india-mumbai': '~24ms',
                 'india-delhi': '~15ms',
+                'taiwan-vps': '~72ms',
                 'germany-eu': '~118ms',
                 'usa-gpu': '~195ms'
             };
-
-            const unitLabel = document.getElementById('calc-units-value');
-            const planEl = document.getElementById('calc-summary-plan');
-            const osPingEl = document.getElementById('calc-summary-os-ping');
-            const rateEl = document.getElementById('calc-summary-rate');
-            const savingsEl = document.getElementById('calc-summary-savings');
-            const totalEl = document.getElementById('calc-total');
-
-            if (unitLabel) unitLabel.textContent = `${units} ${isHourly ? (units > 1 ? 'Hours' : 'Hour') : (units > 1 ? 'Months' : 'Month')}`;
-            if (planEl) planEl.textContent = plan.name;
-            if (osPingEl) osPingEl.textContent = `${osName} • ${pingMap[loc.id] || '~25ms'}`;
-            if (rateEl) rateEl.textContent = `${loc.currency}${plan.price}${plan.unit}${discountPct ? ` (-${discountPct}%)` : ''}`;
-            const rawTotal = plan.price * units;
-            const savedAmt = rawTotal * (discountPct / 100);
-            const finalTotal = rawTotal - savedAmt;
-            if (savingsEl) {
-                savingsEl.textContent = savedAmt > 0
-                    ? `-${loc.currency}${Number.isInteger(savedAmt) ? savedAmt : savedAmt.toFixed(2)}`
-                    : '0';
+// ... existing code ... -->
+        function buildAiReply(prompt) {
+            const q = String(prompt || '').toLowerCase();
+            if (q.includes('gpu') || q.includes('hour') || q.includes('rtx') || q.includes('h100') || q.includes('a100')) {
+                return 'USA NVIDIA GPU VPS plans start at ₹543/hr (NVIDIA T4 16GB) through RTX 3060–4090, A4000–A6000, L4, V100, A100 (₹1,024–₹1,310/hr), up to H100 (₹1,643/hr) and H200 141GB (₹2,214/hr).';
             }
-            if (totalEl) {
-                const formatted = Number.isInteger(finalTotal) ? finalTotal : finalTotal.toFixed(2);
-                totalEl.textContent = `${loc.currency}${formatted}`;
+            if (q.includes('crypto') || q.includes('usdt') || q.includes('btc')) {
+                return 'Taiwan & Germany Budget VPS plans accept BTC, ETH, LTC, USDT, USDC, TRX, and BNB — confirm coin, network, and address via ticket before sending payment.';
             }
+            if (q.includes('renew') || q.includes('order')) {
+                return 'Go to My Panel to view your orders, toggle Active/Provisioning status, or click Renew +30d to extend validity.';
+            }
+            if (q.includes('frankfurt') || q.includes('germany') || q.includes('taiwan') || q.includes('india')) {
+                return 'India Noida Ryzen 9 9950X starts at ₹699/mo, Mumbai AMD EPYC 7K62 starts at ₹600/mo, Delhi Intel Platinum starts at ₹500/mo, Germany Budget VPS starts at ₹699/mo, and Taiwan Budget VPS starts at ₹899/mo.';
+            }
+            return 'Nova Cloud offers NVMe VPS plans in Noida, Mumbai, Delhi, Taiwan & Germany plus 21 USA NVIDIA GPU hourly plans. Try promo code NOVA10 in the estimator for 10% off.';
         }
 
-        function deployFromEstimator() {
+        const STORAGE_KEY = 'novacloud_state_v4';
+        const DEFAULT_BRANDING = {
+            logoUrl: '',
+            discordUrl: 'https://discord.com',
+            bgUrl: '',
+            accentColor: '#10b981',
+            bgBlur: 2,
+            bgShowthrough: 14,
+            specialTitle: '🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo',
+            announcementText: 'DDR5 RAM, high-speed NVMe SSD, Dedicated IPv4 & rapid deployment.',
+            promoDiscount: 0
+        };
+
+        let appState = {
+            activeLocationId: 'india-ryzen',
+            activeAdminTab: 'brand',
+            activeChatTicketId: null,
+            selectedAdminTicketId: null,
+            authMode: 'login',
+            currentUser: null,
+            branding: { ...DEFAULT_BRANDING },
+            users: [
+                { id: 'usr-admin-1', name: 'Nova Admin', email: 'admin@novacloud.io', password: 'admin123', role: 'admin' },
+                { id: 'usr-admin-2', name: 'Sarthak Admin', email: 'sarthak@gmail.com', password: 'vizion', role: 'admin' }
+            ],
+            cart: [],
+            orders: [
+                {
+                    id: 'ORD-8421',
+                    userEmail: 'demo@novacloud.io',
+                    planName: 'Ryzen - 8',
+                    locationName: '🇮🇳 India AMD Ryzen 9 9950X',
+                    specs: '8GB DDR5 RAM • 2 vCores • 80GB NVMe SSD',
+                    priceLabel: '₹1,199/mo',
+                    status: 'Active',
+                    expiresInDays: 28
+                }
+            ],
+            tickets: [
+                {
+                    id: 'TCK-1042',
+                    userEmail: 'demo@novacloud.io',
+                    subject: 'Custom Ryzen 9 9950X Setup',
+                    status: 'Open',
+                    planDetails: 'Ryzen - 16 • 16GB DDR5 • 4 vCores • ₹1,899/mo',
+                    messages: [
+                        { sender: 'User', text: 'Hello, can I get Ubuntu 24.04 pre-installed on Ryzen - 16?', time: '10:15 AM' },
+                        { sender: 'Admin', text: 'Yes! Ubuntu 24.04 LTS with full root access is ready for deployment.', time: '10:18 AM' }
+                    ]
+                }
+            ],
+            reviews: [
+                { name: 'Aarav Sharma', role: 'Game Server Host', text: 'Noida Ryzen 9 9950X nodes deliver rock-solid 18ms ping and zero packet loss.' },
+                { name: 'Rohan Mehta', role: 'AI Engineer', text: 'Spun up an NVIDIA RTX 4090 hourly instance in minutes with full root SSH.' },
+                { name: 'Elena Fischer', role: 'Full-Stack Dev', text: 'Frankfurt Budget VPS with Public IPv4 and NVMe storage runs all our Docker apps smoothly.' }
+            ]
+        };
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-container');
+            if (!box) return;
+            const toast = document.createElement('div');
+            const borderClass = type === 'error'
+                ? 'border-rose-500/40 text-rose-200'
+                : type === 'success'
+                    ? 'border-emerald-400/40 text-emerald-200'
+                    : 'border-white/15 text-slate-100';
+            toast.className = `nova-card-flat rounded-xl px-4 py-2.5 text-xs font-medium border ${borderClass} shadow-lg transition-opacity duration-300`;
+            toast.textContent = msg;
+            box.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function persistState() {
             try {
-                const regionId = document.getElementById('calc-region-select')?.value || LOCATIONS[0].id;
-                const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
-                const planIdx = parseInt(document.getElementById('calc-plan-select')?.value || '0', 10);
-                const plan = loc.plans[planIdx] || loc.plans[0];
-                const units = Math.max(1, parseInt(document.getElementById('calc-units-range')?.value || '1', 10));
-                const osName = document.getElementById('calc-os-select')?.value || 'Ubuntu 24.04 LTS';
-                const promoCode = (document.getElementById('calc-promo-input')?.value || '').trim().toUpperCase();
-                const adminDiscount = Math.min(50, Math.max(0, parseInt(state.branding.promoDiscount || 0, 10)));
-                const codeDiscount = promoCode === 'NOVA10' ? 10 : promoCode === 'NOVA20' ? 20 : 0;
-                const discountPct = Math.min(60, Math.max(adminDiscount, codeDiscount));
-                const effectivePrice = Number((plan.price * (1 - discountPct / 100)).toFixed(2));
-
-                if (!plan) return;
-                state.cart.push({
-                    itemId: 'EST-' + Date.now() + '-' + Math.floor(Math.random() * 99),
-                    locId: loc.id,
-                    planId: plan.id,
-                    planName: `${plan.name} (${units}x ${plan.unit === '/hr' ? 'hr' : 'mo'}, ${osName})`,
-                    regionName: loc.name,
-                    city: loc.city,
-                    currency: loc.currency,
-                    unitPrice: effectivePrice * units,
-                    unit: '',
-                    ram: plan.ram,
-                    cpu: plan.cpu,
-                    storage: plan.storage,
-                    net: plan.net,
-                    qty: 1
-                });
-                persistState();
-                renderCartDrawer();
-                toggleCartDrawer(true);
-                showToast(`Added estimated ${plan.name} to card`);
-            } catch (_) {
-                showToast('Could not add estimated configuration');
+                const payload = {
+                    activeLocationId: appState.activeLocationId,
+                    branding: appState.branding,
+                    users: appState.users,
+                    cart: appState.cart,
+                    orders: appState.orders,
+                    tickets: appState.tickets,
+                    reviews: appState.reviews,
+                    customLocations: LOCATIONS.map(loc => ({ id: loc.id, plans: loc.plans }))
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                console.warn('Unable to persist state:', err);
             }
         }
 
-        function renderReviews() {
-            const track = document.getElementById('reviews-track');
-            if (!track) return;
-            const list = Array.isArray(state.reviews) && state.reviews.length ? state.reviews : REVIEWS;
-            const looped = [...list, ...list];
-            track.innerHTML = looped.map(r => `
-                <div class="nova-card rounded-2xl p-4 w-72 shrink-0 flex flex-col justify-between gap-3 border border-white/10">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-white">${esc(r.name)}</span>
-                            <span class="text-amber-300 font-mono">${esc(r.rating || '★★★★★')}</span>
-                        </div>
-                        <div class="text-[11px] font-mono accent-text">${esc(r.role || 'Verified Client')}</div>
-                        <p class="text-xs text-slate-300 leading-relaxed">"${esc(r.text)}"</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function handleAddReview(event) {
-            event.preventDefault();
-            const nameInput = document.getElementById('rev-name');
-            const roleInput = document.getElementById('rev-role');
-            const textInput = document.getElementById('rev-text');
-            const name = (nameInput?.value || '').trim();
-            const role = (roleInput?.value || '').trim() || 'Cloud Customer';
-            const text = (textInput?.value || '').trim();
-            if (!name || !text) return;
-
-            state.reviews.unshift({ name, role, rating: '★★★★★', text });
-            if (nameInput) nameInput.value = '';
-            if (roleInput) roleInput.value = '';
-            if (textInput) textInput.value = '';
-
-            persistState();
-            renderReviews();
-            showToast('Thank you! Your review has been posted');
-        }
-
-        let currentAuthMode = 'login';
-
-        function setAuthMode(mode) {
-            currentAuthMode = mode === 'register' ? 'register' : 'login';
-            const loginTab = document.getElementById('auth-tab-login');
-            const regTab = document.getElementById('auth-tab-register');
-            const nameWrap = document.getElementById('auth-name-wrap');
-            const submitBtn = document.getElementById('auth-submit-btn');
-
-            if (loginTab) {
-                loginTab.className = currentAuthMode === 'login'
-                    ? 'py-2 rounded-lg accent-btn transition'
-                    : 'py-2 rounded-lg text-slate-400 hover:text-white transition';
-            }
-            if (regTab) {
-                regTab.className = currentAuthMode === 'register'
-                    ? 'py-2 rounded-lg accent-btn transition'
-                    : 'py-2 rounded-lg text-slate-400 hover:text-white transition';
-            }
-            if (nameWrap) nameWrap.classList.toggle('hidden', currentAuthMode !== 'register');
-            if (submitBtn) submitBtn.textContent = currentAuthMode === 'register' ? 'Create Account' : 'Sign In';
-        }
-
-        function openAuthModal(mode = 'login') {
-            setAuthMode(mode);
-            const modal = document.getElementById('auth-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeAuthModal() {
-            const modal = document.getElementById('auth-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function quickAdminDemoLogin() {
-            const emailInput = document.getElementById('auth-email');
-            const passInput = document.getElementById('auth-password');
-            currentAuthMode = 'login';
-            if (emailInput) emailInput.value = ADMIN_CREDENTIALS[0].email;
-            if (passInput) passInput.value = ADMIN_CREDENTIALS[0].password;
-            const form = document.getElementById('auth-form');
-            if (form && typeof form.requestSubmit === 'function') {
-                form.requestSubmit();
-            } else {
-                handleAuthSubmit({ preventDefault() {} });
-            }
-        }
-
-        function openTicketModal(defaultSubject = 'General Support') {
-            const subjectInput = document.getElementById('ticket-subject');
-            if (subjectInput) subjectInput.value = defaultSubject;
-            const modal = document.getElementById('ticket-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeTicketModal() {
-            const modal = document.getElementById('ticket-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function handleTicketSubmit(event) {
-            event.preventDefault();
-            const subjectInput = document.getElementById('ticket-subject');
-            const messageInput = document.getElementById('ticket-message');
-            const subject = (subjectInput?.value || '').trim();
-            const message = (messageInput?.value || '').trim();
-            if (!subject || !message) return;
-
-            const ticketId = 'TCK-' + Math.floor(1000 + Math.random() * 9000);
-            const newTicket = {
-                id: ticketId,
-                subject,
-                message,
-                status: 'Open',
-                totalPayment: 'Custom Inquiry',
-                planDetails: [`Subject: ${subject}`, `Region Focus: ${state.selectedLocationId}`],
-                senderEmail: state.currentUser?.email || 'Guest Client',
-                messages: [
-                    {
-                        sender: 'user',
-                        author: state.currentUser?.email || 'Client',
-                        text: message,
-                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                    },
-                    {
-                        sender: 'admin',
-                        author: 'Nova Cloud Support',
-                        text: 'Your support ticket is now open. Reply here anytime and our team will assist you.',
-                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                    }
-                ]
-            };
-
-            state.tickets.unshift(newTicket);
-            state.selectedAdminTicketId = ticketId;
-            if (messageInput) messageInput.value = '';
-            closeTicketModal();
-            persistState();
-            renderDashboard();
-            renderAdminPanel();
-            openTicketChatModal(ticketId);
-            showToast(`Created ticket ${ticketId}`);
-        }
-
-        function openTicketChatModal(ticketId) {
-            const t = state.tickets.find(item => item.id === ticketId);
-            if (!t) return;
-            state.activeChatTicketId = ticketId;
-
-            const idEl = document.getElementById('chat-ticket-id');
-            const subjEl = document.getElementById('chat-ticket-subject');
-            const planCard = document.getElementById('chat-ticket-plan-card');
-            const msgBox = document.getElementById('chat-messages-box');
-            const modal = document.getElementById('ticket-chat-modal');
-
-            if (idEl) idEl.textContent = `${t.id} • Status: ${t.status || 'Open'}`;
-            if (subjEl) subjEl.textContent = t.subject;
-            if (planCard) {
-                const details = Array.isArray(t.planDetails) && t.planDetails.length
-                    ? t.planDetails.map(d => `<div class="text-slate-200 font-mono text-[11px]">• ${esc(d)}</div>`).join('')
-                    : `<div class="text-slate-300 text-[11px]">${esc(t.message)}</div>`;
-                planCard.innerHTML = `
-                    <div class="flex items-center justify-between text-[11px] font-mono text-cyan-300 font-bold mb-1">
-                        <span>ATTACHED PLAN SUMMARY</span>
-                        <span>${esc(t.totalPayment || '')}</span>
-                    </div>
-                    ${details}
-                `;
-            }
-
-            if (msgBox) {
-                const msgs = Array.isArray(t.messages) ? t.messages : [];
-                msgBox.innerHTML = msgs.map(m => `
-                    <div class="rounded-xl p-2.5 border ${m.sender === 'admin' ? 'bg-amber-500/10 border-amber-400/25' : 'bg-emerald-500/10 border-emerald-400/25'}">
-                        <div class="flex items-center justify-between text-[10px] font-mono mb-0.5">
-                            <span class="${m.sender === 'admin' ? 'text-amber-300 font-bold' : 'accent-text font-bold'}">${esc(m.author || m.sender)}</span>
-                            <span class="text-slate-400">${esc(m.time || '')}</span>
-                        </div>
-                        <div class="text-slate-100">${esc(m.text)}</div>
-                    </div>
-                `).join('');
-                msgBox.scrollTop = msgBox.scrollHeight;
-            }
-
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeTicketChatModal() {
-            state.activeChatTicketId = null;
-            const modal = document.getElementById('ticket-chat-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function handleChatMessageSubmit(event) {
-            event.preventDefault();
-            const ticketId = state.activeChatTicketId;
-            const input = document.getElementById('chat-message-input');
-            const text = (input?.value || '').trim();
-            const t = state.tickets.find(item => item.id === ticketId);
-            if (!text || !t) return;
-
-            const isAdminSender = Boolean(state.currentUser?.isAdmin);
-            if (!Array.isArray(t.messages)) t.messages = [];
-            t.messages.push({
-                sender: isAdminSender ? 'admin' : 'user',
-                author: isAdminSender ? `Admin (${state.currentUser.email})` : (state.currentUser?.email || 'Client'),
-                text,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            });
-            t.message = text;
-            if (input) input.value = '';
-
-            persistState();
-            renderDashboard();
-            renderAdminPanel();
-            openTicketChatModal(ticketId);
-        }
-
-        function handleAuthSubmit(event) {
-            event.preventDefault();
-            const email = (document.getElementById('auth-email')?.value || '').trim().toLowerCase();
-            const password = (document.getElementById('auth-password')?.value || '').trim();
-            const nameInput = (document.getElementById('auth-name')?.value || '').trim();
-
-            if (!email || !password) {
-                showToast('Please enter email and password');
-                return;
-            }
-
-            const matchedAdmin = ADMIN_CREDENTIALS.find(
-                cred => cred.email.toLowerCase() === email && cred.password === password
-            );
-
-            if (currentAuthMode === 'login' && !matchedAdmin && (email.includes('admin') || email === 'sarthak@gmail.com')) {
-                showToast('Invalid admin credentials');
-                return;
-            }
-
-            const isAdmin = Boolean(matchedAdmin);
-            state.currentUser = {
-                email,
-                name: nameInput || email.split('@')[0] || 'Client',
-                isAdmin
-            };
-
-            const existingUser = state.users.find(u => u.email.toLowerCase() === email);
-            if (!existingUser) {
-                state.users.unshift({
-                    name: state.currentUser.name,
-                    email,
-                    role: isAdmin ? 'Admin' : 'Client',
-                    joined: new Date().toISOString().slice(0, 10)
-                });
-            } else if (isAdmin) {
-                existingUser.role = 'Admin';
-            }
-
-            document.getElementById('auth-buttons')?.classList.add('hidden');
-            const pill = document.getElementById('user-pill');
-            const pillName = document.getElementById('user-pill-name');
-            if (pill) {
-                pill.classList.remove('hidden');
-                pill.classList.add('flex');
-            }
-            if (pillName) {
-                pillName.textContent = isAdmin ? `${email} (Admin)` : email;
-            }
-
-            document.getElementById('nav-admin')?.classList.toggle('hidden', !isAdmin);
-            document.getElementById('admin-locked-box')?.classList.toggle('hidden', isAdmin);
-            document.getElementById('admin-controls-box')?.classList.toggle('hidden', !isAdmin);
-
-            closeAuthModal();
-            persistState();
-            renderDashboard();
-            if (isAdmin) {
-                renderAdminPanel();
-                switchView('admin');
-                showToast('Signed in to Admin Panel');
-            } else {
-                switchView('dashboard');
-                showToast(`Signed in as ${email}`);
-            }
-        }
-
-        function handleAdminPasswordChange(event) {
-            event.preventDefault();
-            if (!state.currentUser?.isAdmin) {
-                showToast('Admin login required');
-                return;
-            }
-            const newPass = (document.getElementById('adm-new-password')?.value || '').trim();
-            const confirmPass = (document.getElementById('adm-confirm-password')?.value || '').trim();
-            if (newPass.length < 4) {
-                showToast('Password must be at least 4 characters');
-                return;
-            }
-            if (newPass !== confirmPass) {
-                showToast('Passwords do not match');
-                return;
-            }
-            const cred = ADMIN_CREDENTIALS.find(c => c.email.toLowerCase() === state.currentUser.email.toLowerCase());
-            if (cred) {
-                cred.password = newPass;
-            } else {
-                ADMIN_CREDENTIALS.push({ email: state.currentUser.email, password: newPass });
-            }
-            const p1 = document.getElementById('adm-new-password');
-            const p2 = document.getElementById('adm-confirm-password');
-            if (p1) p1.value = '';
-            if (p2) p2.value = '';
-            persistState();
-            renderAdminPanel();
-            showToast('Admin password updated');
-        }
-
-        function logoutUser() {
-            state.currentUser = null;
-            document.getElementById('auth-buttons')?.classList.remove('hidden');
-            const pill = document.getElementById('user-pill');
-            if (pill) {
-                pill.classList.add('hidden');
-                pill.classList.remove('flex');
-            }
-            document.getElementById('nav-admin')?.classList.add('hidden');
-            document.getElementById('admin-locked-box')?.classList.remove('hidden');
-            document.getElementById('admin-controls-box')?.classList.add('hidden');
-            persistState();
-            switchView('home');
-            showToast('Logged out');
-        }
-
-        function toggleOrderStatus(orderId) {
-            const order = state.orders.find(o => o.id === orderId);
-            if (!order) return;
-            const cycle = ['Active', 'Provisioning', 'Pending Payment'];
-            const idx = cycle.indexOf(order.status);
-            order.status = cycle[(idx + 1) % cycle.length];
-            persistState();
-            renderDashboard();
-        }
-
-        function renewOrder(orderId) {
-            const order = state.orders.find(o => o.id === orderId);
-            if (!order) return;
-            order.daysLeft = (Number(order.daysLeft) || 0) + 30;
-            order.status = 'Active';
-            persistState();
-            renderDashboard();
-            showToast(`Extended ${order.id} by +30 days`);
-        }
-
-        function renderDashboard() {
-            const statusMsg = document.getElementById('dashboard-status-msg');
-            const ordersList = document.getElementById('dashboard-orders-list');
-            const ticketsBox = document.getElementById('dashboard-tickets-list');
-
-            if (statusMsg) {
-                statusMsg.textContent = state.currentUser
-                    ? `Signed in as ${state.currentUser.email} • ${state.orders.length} order(s), ${state.tickets.length} ticket(s)`
-                    : 'Guest session active — sign in anytime to sync your account preferences.';
-            }
-
-            if (ordersList) {
-                ordersList.innerHTML = state.orders.length ? state.orders.map(o => `
-                    <div class="nova-card rounded-2xl p-4 space-y-3">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <div class="font-mono text-[11px] accent-text">${esc(o.id)} • ${esc(o.regionName)}</div>
-                                <div class="font-display font-bold text-base text-white">${esc(o.planName)}</div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/10 font-mono text-[11px] text-amber-300">${esc(o.status)}</span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs border-t border-white/[0.07] pt-2.5">
-                            <span class="font-mono font-bold text-cyan-400">${esc(o.priceText)}</span>
-                            <span class="font-mono text-slate-400">${esc(o.daysLeft)}d remaining</span>
-                        </div>
-                        <div class="flex items-center gap-2 pt-1">
-                            <button type="button" onclick="toggleOrderStatus('${o.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[11px] font-semibold text-slate-200 transition">
-                                Cycle Status
-                            </button>
-                            <button type="button" onclick="renewOrder('${o.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl accent-btn text-[11px] font-bold transition">
-                                Renew +30d
-                            </button>
-                        </div>
-                    </div>
-                `).join('') : `<div class="col-span-full nova-card-flat rounded-xl p-5 text-xs text-slate-400">No orders yet. Add a plan to your card and create a ticket to start.</div>`;
-            }
-
-            if (ticketsBox) {
-                ticketsBox.innerHTML = state.tickets.length ? state.tickets.map(t => `
-                    <div class="nova-card-flat rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-                        <div>
-                            <span class="font-mono text-cyan-400 mr-2">${esc(t.id)}</span>
-                            <span class="font-bold text-white">${esc(t.subject)}</span>
-                            <p class="text-slate-400 mt-0.5">${esc(t.message)}</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 accent-text font-mono">${esc(t.status)}</span>
-                            <button type="button" onclick="openTicketChatModal('${t.id}')" class="px-3 py-1.5 rounded-lg accent-btn text-[11px] font-bold">
-                                Open Chat
-                            </button>
-                        </div>
-                    </div>
-                `).join('') : `
-                    <div class="nova-card-flat rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-                        <span class="text-slate-400">No support tickets yet.</span>
-                        <button type="button" onclick="startInstantChatTicket()" class="px-3 py-1.5 rounded-lg accent-btn text-[11px] font-bold">
-                            Start Support Chat
-                        </button>
-                    </div>
-                `;
-            }
-        }
-
-        function startInstantChatTicket() {
-            const ticketId = 'TCK-' + Math.floor(1000 + Math.random() * 9000);
-            const newTicket = {
-                id: ticketId,
-                subject: 'Live Support & Plan Discussion',
-                message: 'Started direct support chat.',
-                status: 'Open',
-                totalPayment: 'Discussion',
-                planDetails: [`Active Region: ${state.selectedLocationId}`],
-                senderEmail: state.currentUser?.email || 'Guest Client',
-                messages: [
-                    {
-                        sender: 'admin',
-                        author: 'Nova Cloud Support',
-                        text: 'Hi! How can we help you with your VPS or GPU plan today?',
-                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                    }
-                ]
-            };
-            state.tickets.unshift(newTicket);
-            state.selectedAdminTicketId = ticketId;
-            persistState();
-            renderDashboard();
-            renderAdminPanel();
-            openTicketChatModal(ticketId);
-        }
-
-        function previewSliderReadouts() {
-            const blurVal = Math.min(24, Math.max(0, parseInt(document.getElementById('adm-bg-blur')?.value ?? 2, 10) || 0));
-            const showVal = Math.min(60, Math.max(0, parseInt(document.getElementById('adm-bg-showthrough')?.value ?? 14, 10) || 0));
-            const blurReadout = document.getElementById('adm-blur-readout');
-            const showReadout = document.getElementById('adm-showthrough-readout');
-            if (blurReadout) blurReadout.textContent = `${blurVal}px`;
-            if (showReadout) showReadout.textContent = `${showVal}%`;
-            document.documentElement.style.setProperty('--nova-bg-blur', `${blurVal}px`);
-            document.documentElement.style.setProperty('--nova-bg-showthrough', `${showVal}%`);
-        }
-
-        function switchAdminTab(tabName) {
-            ['brand', 'plans', 'orders', 'security'].forEach(t => {
-                const btn = document.getElementById(`adm-tab-${t}`);
-                const panel = document.getElementById(`adm-panel-${t}`);
-                const active = t === tabName;
-                if (btn) {
-                    btn.className = active
-                        ? 'adm-tab-btn px-3.5 py-2 rounded-xl accent-btn transition'
-                        : 'adm-tab-btn px-3.5 py-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white transition';
+        function hydrateState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved.activeLocationId && LOCATIONS.some(l => l.id === saved.activeLocationId)) {
+                    appState.activeLocationId = saved.activeLocationId;
                 }
-                if (panel) {
-                    panel.classList.toggle('hidden', !active);
+                if (saved.branding) {
+                    appState.branding = { ...DEFAULT_BRANDING, ...saved.branding };
                 }
-            });
+                if (Array.isArray(saved.users) && saved.users.length) {
+                    appState.users = saved.users;
+                }
+                if (Array.isArray(saved.cart)) appState.cart = saved.cart;
+                if (Array.isArray(saved.orders)) appState.orders = saved.orders;
+                if (Array.isArray(saved.tickets)) appState.tickets = saved.tickets;
+                if (Array.isArray(saved.reviews) && saved.reviews.length) appState.reviews = saved.reviews;
+                if (Array.isArray(saved.customLocations)) {
+                    saved.customLocations.forEach(savedLoc => {
+                        const target = LOCATIONS.find(l => l.id === savedLoc.id);
+                        if (target && Array.isArray(savedLoc.plans) && savedLoc.plans.length) {
+                            target.plans = savedLoc.plans;
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Unable to hydrate state:', err);
+            }
         }
 
-        function applyAdminCustomization(notify = true) {
-            const logoUrl = (document.getElementById('adm-logo-url')?.value ?? state.branding.logoUrl ?? '').trim();
-            const discordUrl = (document.getElementById('adm-discord-url')?.value ?? state.branding.discordUrl ?? 'https://discord.com').trim();
-            const bgUrl = (document.getElementById('adm-bg-url')?.value ?? state.branding.bgUrl ?? '').trim();
-            const accent = (document.getElementById('adm-accent-color')?.value ?? state.branding.accent ?? '#10b981').trim() || '#10b981';
-            const specialTitle = (document.getElementById('adm-special-title')?.value ?? state.branding.specialTitle ?? '').trim();
-            const announcementText = (document.getElementById('adm-announcement-text')?.value ?? state.branding.announcementText ?? '').trim();
-            const promoDiscount = Math.min(50, Math.max(0, parseInt(document.getElementById('adm-promo-discount')?.value ?? state.branding.promoDiscount ?? 0, 10) || 0));
-            const blur = Math.min(24, Math.max(0, parseInt(document.getElementById('adm-bg-blur')?.value ?? state.branding.blur ?? 2, 10) || 0));
-            const showthrough = Math.min(60, Math.max(0, parseInt(document.getElementById('adm-bg-showthrough')?.value ?? state.branding.showthrough ?? 14, 10) || 0));
+        function isAdminUser() {
+            return Boolean(appState.currentUser && appState.currentUser.role === 'admin');
+        }
 
-            state.branding = {
-                logoUrl,
-                discordUrl: discordUrl || 'https://discord.com',
-                bgUrl,
-                accent,
-                specialTitle: specialTitle || '🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo',
-                announcementText,
-                promoDiscount,
-                blur,
-                showthrough
-            };
-
-            document.documentElement.style.setProperty('--nova-accent', accent);
-            document.documentElement.style.setProperty('--nova-bg-blur', `${blur}px`);
-            document.documentElement.style.setProperty('--nova-bg-showthrough', `${showthrough}%`);
-
-            const discordBtn = document.getElementById('header-discord-link');
-            if (discordBtn) {
-                discordBtn.href = state.branding.discordUrl;
-            }
-
-            const logoBox = document.getElementById('brand-logo-box');
-            if (logoBox) {
-                if (logoUrl) {
-                    const fb = esc('https://placehold.co/72x72/10b981/050810?text=NC');
-                    logoBox.innerHTML = `<img src="${esc(logoUrl)}" alt="Brand Logo" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${fb}';" />`;
-                } else {
-                    logoBox.innerHTML = `<i class="fa-solid fa-server text-sm"></i>`;
-                }
-            }
+        function applyBrandingToDom() {
+            const b = appState.branding;
+            document.documentElement.style.setProperty('--nova-accent', b.accentColor || '#10b981');
+            document.documentElement.style.setProperty('--nova-bg-blur', `${Number(b.bgBlur || 0)}px`);
+            document.documentElement.style.setProperty('--nova-bg-showthrough', `${Number(b.bgShowthrough ?? 14)}%`);
 
             const bgLayer = document.getElementById('custom-bg-layer');
             if (bgLayer) {
-                if (bgUrl) {
-                    bgLayer.style.backgroundImage = `url("${bgUrl.replace(/"/g, '%22')}")`;
+                if (b.bgUrl && b.bgUrl.trim()) {
+                    bgLayer.style.backgroundImage = `url("${b.bgUrl.trim()}")`;
                     bgLayer.style.opacity = '0.45';
                 } else {
                     bgLayer.style.backgroundImage = 'none';
@@ -2041,122 +1231,845 @@
                 }
             }
 
-            const specialTitleEl = document.getElementById('special-offer-title');
-            const specialDescEl = document.getElementById('special-offer-desc');
-            if (specialTitleEl) specialTitleEl.textContent = state.branding.specialTitle;
-            if (specialDescEl) {
-                const baseDesc = 'DDR5 RAM, high-speed NVMe SSD, Dedicated IPv4 & rapid deployment.';
-                const promoNote = promoDiscount > 0 ? ` • Active Admin Discount: ${promoDiscount}%` : '';
-                specialDescEl.textContent = announcementText ? `${announcementText}${promoNote}` : `${baseDesc}${promoNote}`;
+            const logoBox = document.getElementById('brand-logo-box');
+            if (logoBox) {
+                if (b.logoUrl && b.logoUrl.trim()) {
+                    logoBox.innerHTML = `<img src="${escapeHtml(b.logoUrl.trim())}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-server text-sm\\'></i>'">`;
+                } else {
+                    logoBox.innerHTML = '<i class="fa-solid fa-server text-sm"></i>';
+                }
             }
 
-            updateCalculator();
-            previewSliderReadouts();
-            persistState();
-            if (notify) {
-                showToast('Admin settings saved and applied');
+            const discordLink = document.getElementById('header-discord-link');
+            if (discordLink) {
+                discordLink.href = (b.discordUrl && b.discordUrl.trim()) ? b.discordUrl.trim() : 'https://discord.com';
+            }
+
+            const offerTitle = document.getElementById('special-offer-title');
+            const offerDesc = document.getElementById('special-offer-desc');
+            if (offerTitle) offerTitle.textContent = b.specialTitle || DEFAULT_BRANDING.specialTitle;
+            if (offerDesc) offerDesc.textContent = b.announcementText || DEFAULT_BRANDING.announcementText;
+        }
+
+        function updateAuthUi() {
+            const authBtns = document.getElementById('auth-buttons');
+            const userPill = document.getElementById('user-pill');
+            const userPillName = document.getElementById('user-pill-name');
+            const navAdmin = document.getElementById('nav-admin');
+            const mobileAdmin = document.getElementById('mobile-nav-admin');
+
+            if (appState.currentUser) {
+                authBtns?.classList.add('hidden');
+                userPill?.classList.remove('hidden');
+                userPill?.classList.add('flex');
+                if (userPillName) userPillName.textContent = appState.currentUser.name || appState.currentUser.email;
+            } else {
+                authBtns?.classList.remove('hidden');
+                userPill?.classList.add('hidden');
+                userPill?.classList.remove('flex');
+            }
+
+            if (isAdminUser()) {
+                navAdmin?.classList.remove('hidden');
+                mobileAdmin?.classList.remove('hidden');
+            } else {
+                navAdmin?.classList.add('hidden');
+                mobileAdmin?.classList.add('hidden');
             }
         }
 
-        function renderAdminPlansManager() {
-            const box = document.getElementById('admin-plans-manager-list');
-            if (!box) return;
-            const regionId = document.getElementById('adm-target-region')?.value || state.selectedLocationId;
-            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
+        function switchView(viewName, scrollTargetId = '') {
+            if (viewName === 'admin' && !isAdminUser()) {
+                showToast('Admin login required to open Admin Console.', 'error');
+                openAuthModal('login');
+                return;
+            }
 
-            box.innerHTML = loc.plans.map(p => `
-                <div class="bg-surface-950/90 border border-white/[0.08] rounded-xl p-3 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono text-[11px] accent-text">${esc(loc.name)} • ID: ${esc(p.id)}</span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="saveEditedPlan('${loc.id}', '${p.id}')" class="px-2.5 py-1 rounded-lg accent-btn text-[11px] font-bold">
-                                Save Plan
-                            </button>
-                            <button type="button" onclick="deletePlanFromAdmin('${loc.id}', '${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-[11px] font-bold">
-                                Delete
-                            </button>
+            ['home', 'dashboard', 'admin'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.toggle('hidden', v !== viewName);
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white/[0.07]', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const activeNav = document.getElementById(`nav-${viewName}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-white/[0.07]', 'text-white');
+                activeNav.classList.remove('text-slate-400');
+            }
+
+            if (viewName === 'dashboard') renderDashboard();
+            if (viewName === 'admin') renderAdminPanel();
+
+            if (scrollTargetId) {
+                setTimeout(() => {
+                    document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 60);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
+            }
+        }
+
+        function selectLocationAndScroll(locId) {
+            appState.activeLocationId = locId;
+            persistState();
+            renderLocationsGrid();
+            renderPlansGrid();
+            const regionSel = document.getElementById('calc-region-select');
+            if (regionSel) {
+                regionSel.value = locId;
+                populateCalculatorPlans();
+                updateCalculator();
+            }
+            document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function renderLocationsGrid() {
+            const grid = document.getElementById('location-cards-grid');
+            if (!grid) return;
+
+            grid.innerHTML = LOCATIONS.map(loc => {
+                const active = loc.id === appState.activeLocationId;
+                const minPrice = loc.plans.length ? Math.min(...loc.plans.map(p => Number(p.price) || 0)) : 0;
+                const unit = loc.plans[0]?.unit || '/mo';
+                return `
+                    <button type="button" onclick="selectLocationAndScroll('${loc.id}')" class="nova-card text-left rounded-2xl p-4 space-y-3 border ${active ? 'border-emerald-400/70 ring-1 ring-emerald-400/40' : 'border-white/10'}">
+                        <img src="${escapeHtml(loc.photo)}" alt="${escapeHtml(loc.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='https://placehold.co/600x240/0a0f1c/10b981?text=Nova+Cloud+Node';" />
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/[0.07] accent-text border border-white/10">${escapeHtml(loc.code)}</span>
+                            <span class="font-mono text-[11px] text-cyan-400">${escapeHtml(loc.uplink)}</span>
                         </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-white">${escapeHtml(loc.name)}</h3>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">${escapeHtml(loc.summary)}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/[0.07] text-xs">
+                            <span class="text-slate-400">${escapeHtml(loc.city)}</span>
+                            <span class="font-mono font-bold accent-text">From ${escapeHtml(loc.currency)}${minPrice.toLocaleString('en-IN')}${escapeHtml(unit)}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function quickFilterPlans(term) {
+            const input = document.getElementById('plan-search-input');
+            if (!input) return;
+            input.value = input.value.toLowerCase() === term.toLowerCase() ? '' : term;
+            renderPlansGrid();
+        }
+
+        function renderPlansGrid() {
+            const loc = LOCATIONS.find(l => l.id === appState.activeLocationId) || LOCATIONS[0];
+            if (!loc) return;
+
+            const heading = document.getElementById('active-location-heading');
+            const meta = document.getElementById('active-location-meta');
+            const procImg = document.getElementById('active-processor-img');
+            if (heading) heading.textContent = `${loc.name} — ${loc.city}`;
+            if (meta) meta.textContent = loc.summary;
+            if (procImg) procImg.src = loc.photo;
+
+            const search = (document.getElementById('plan-search-input')?.value || '').trim().toLowerCase();
+            const sortBy = document.getElementById('plan-sort-select')?.value || 'default';
+
+            let plans = [...loc.plans];
+            if (search) {
+                plans = plans.filter(p =>
+                    `${p.name} ${p.ram} ${p.cpu} ${p.storage} ${p.net}`.toLowerCase().includes(search)
+                );
+            }
+            if (sortBy === 'price-asc') plans.sort((a, b) => a.price - b.price);
+            if (sortBy === 'price-desc') plans.sort((a, b) => b.price - a.price);
+
+            const grid = document.getElementById('plans-grid');
+            if (!grid) return;
+
+            if (!plans.length) {
+                grid.innerHTML = `<div class="col-span-full nova-card-flat rounded-2xl p-8 text-center text-xs text-slate-400">No plans matched your filter in ${escapeHtml(loc.name)}.</div>`;
+                return;
+            }
+
+            grid.innerHTML = plans.map(plan => `
+                <div class="nova-card rounded-2xl p-4 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <img src="${escapeHtml(plan.photo || loc.photo)}" alt="${escapeHtml(plan.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='https://placehold.co/600x240/0a0f1c/10b981?text=VPS+Node';" />
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-display font-bold text-base text-white">${escapeHtml(plan.name)}</div>
+                                <div class="text-[11px] font-mono text-slate-400">${escapeHtml(loc.city)}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-mono text-lg font-extrabold accent-text">${escapeHtml(loc.currency)}${Number(plan.price).toLocaleString('en-IN')}</div>
+                                <div class="text-[10px] font-mono text-slate-400">${escapeHtml(plan.unit)}</div>
+                            </div>
+                        </div>
+                        <ul class="space-y-1.5 text-xs text-slate-300 border-t border-white/[0.07] pt-3">
+                            <li><i class="fa-solid fa-memory w-4 accent-text"></i> ${escapeHtml(plan.ram)}</li>
+                            <li><i class="fa-solid fa-microchip w-4 text-cyan-400"></i> ${escapeHtml(plan.cpu)}</li>
+                            <li><i class="fa-solid fa-hard-drive w-4 text-indigo-300"></i> ${escapeHtml(plan.storage)}</li>
+                            <li><i class="fa-solid fa-shield-halved w-4 text-amber-300"></i> ${escapeHtml(plan.net)}</li>
+                        </ul>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                        <input type="text" id="edit-plan-name-${p.id}" value="${esc(p.name)}" placeholder="Plan Name" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
-                        <input type="text" id="edit-plan-ram-${p.id}" value="${esc(p.ram)}" placeholder="RAM" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
-                        <input type="text" id="edit-plan-cpu-${p.id}" value="${esc(p.cpu)}" placeholder="vCore / GPU" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
-                        <input type="text" id="edit-plan-storage-${p.id}" value="${esc(p.storage)}" placeholder="Storage" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white">
-                        <input type="number" id="edit-plan-price-${p.id}" step="0.01" value="${esc(p.price)}" placeholder="Price" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-white/10 text-xs text-white font-mono">
-                    </div>
+                    <button type="button" onclick="addPlanToCart('${loc.id}', '${plan.id}')" class="w-full py-2.5 rounded-xl accent-btn text-xs font-bold transition">
+                        <i class="fa-solid fa-cart-plus mr-1.5"></i>Deploy Plan
+                    </button>
                 </div>
             `).join('');
         }
 
-        function saveEditedPlan(regionId, planId) {
-            const loc = LOCATIONS.find(l => l.id === regionId);
+        function renderProcessorMatrix() {
+            const tbody = document.getElementById('processor-matrix-body');
+            if (!tbody) return;
+            tbody.innerHTML = LOCATIONS.map(loc => `
+                <tr class="hover:bg-white/[0.03] transition">
+                    <td class="py-2.5 pr-3 font-semibold text-white">${escapeHtml(loc.processor)}</td>
+                    <td class="py-2.5 px-3 text-slate-300">${escapeHtml(loc.city)}</td>
+                    <td class="py-2.5 px-3 font-mono accent-text">${escapeHtml(loc.uplink)}</td>
+                    <td class="py-2.5 px-3 font-mono text-cyan-400">${escapeHtml(loc.storage)}</td>
+                    <td class="py-2.5 pl-3 text-slate-400">${escapeHtml(loc.workload)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function populateCalculatorRegions() {
+            const regionSel = document.getElementById('calc-region-select');
+            if (!regionSel) return;
+            regionSel.innerHTML = LOCATIONS.map(loc => `<option value="${loc.id}">${escapeHtml(loc.name)}</option>`).join('');
+            regionSel.value = appState.activeLocationId;
+            populateCalculatorPlans();
+        }
+
+        function populateCalculatorPlans() {
+            const regionId = document.getElementById('calc-region-select')?.value || appState.activeLocationId;
+            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
+            const planSel = document.getElementById('calc-plan-select');
+            if (!planSel || !loc) return;
+            planSel.innerHTML = loc.plans.map(p => `<option value="${p.id}">${escapeHtml(p.name)} — ${loc.currency}${p.price}${p.unit}</option>`).join('');
+        }
+
+        function setEstimatorPreset(val) {
+            const range = document.getElementById('calc-units-range');
+            if (range) {
+                range.value = String(val);
+                updateCalculator();
+            }
+        }
+
+        function updateCalculator() {
+            const regionId = document.getElementById('calc-region-select')?.value || appState.activeLocationId;
+            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
+            const planId = document.getElementById('calc-plan-select')?.value;
+            const plan = loc.plans.find(p => p.id === planId) || loc.plans[0];
+            if (!plan) return;
+
+            const isHourly = plan.unit === '/hr';
+            const range = document.getElementById('calc-units-range');
+            const units = Number(range?.value || 1);
+            const unitsLabel = document.getElementById('calc-units-label');
+            const unitsVal = document.getElementById('calc-units-value');
+            if (unitsLabel) unitsLabel.textContent = isHourly ? 'Compute Duration (Hours)' : 'Billing Duration (Months)';
+            if (unitsVal) unitsVal.textContent = `${units} ${isHourly ? (units === 1 ? 'Hour' : 'Hours') : (units === 1 ? 'Month' : 'Months')}`;
+
+            const pingMap = {
+                'india-ryzen': '~18ms',
+                'india-mumbai': '~24ms',
+                'india-delhi': '~15ms',
+                'taiwan-vps': '~72ms',
+                'germany-eu': '~118ms',
+                'usa-gpu': '~195ms'
+            };
+
+            const os = document.getElementById('calc-os-select')?.value || 'Ubuntu 24.04 LTS';
+            const promoCode = (document.getElementById('calc-promo-input')?.value || '').trim().toUpperCase();
+            let discountPct = Number(appState.branding.promoDiscount || 0);
+            if (promoCode === 'NOVA10') discountPct = Math.max(discountPct, 10);
+            if (promoCode === 'NOVA20') discountPct = Math.max(discountPct, 20);
+
+            const subtotal = Number(plan.price) * units;
+            const savings = Math.round(subtotal * (discountPct / 100));
+            const total = Math.max(0, subtotal - savings);
+
+            const sumPlan = document.getElementById('calc-summary-plan');
+            const sumOsPing = document.getElementById('calc-summary-os-ping');
+            const sumRate = document.getElementById('calc-summary-rate');
+            const sumSavings = document.getElementById('calc-summary-savings');
+            const totalEl = document.getElementById('calc-total');
+
+            if (sumPlan) sumPlan.textContent = `${plan.name} (${loc.city})`;
+            if (sumOsPing) sumOsPing.textContent = `${os} • ${pingMap[loc.id] || '~45ms'}`;
+            if (sumRate) sumRate.textContent = `${loc.currency}${Number(plan.price).toLocaleString('en-IN')}${plan.unit}`;
+            if (sumSavings) sumSavings.textContent = savings > 0 ? `-${loc.currency}${savings.toLocaleString('en-IN')} (${discountPct}%)` : `${loc.currency}0`;
+            if (totalEl) totalEl.textContent = `${loc.currency}${total.toLocaleString('en-IN')}`;
+        }
+
+        function deployFromEstimator() {
+            const regionId = document.getElementById('calc-region-select')?.value || appState.activeLocationId;
+            const planId = document.getElementById('calc-plan-select')?.value;
+            const units = Number(document.getElementById('calc-units-range')?.value || 1);
+            const os = document.getElementById('calc-os-select')?.value || 'Ubuntu 24.04 LTS';
+            addPlanToCart(regionId, planId, units, os);
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (!drawer) return;
+            drawer.classList.toggle('hidden', !open);
+            drawer.classList.toggle('flex', open);
+            if (open) renderCartDrawer();
+        }
+
+        function addPlanToCart(locId, planId, qty = 1, os = 'Ubuntu 24.04 LTS') {
+            const loc = LOCATIONS.find(l => l.id === locId);
             const plan = loc?.plans.find(p => p.id === planId);
             if (!loc || !plan) return;
 
-            const name = (document.getElementById(`edit-plan-name-${planId}`)?.value || '').trim();
-            const ram = (document.getElementById(`edit-plan-ram-${planId}`)?.value || '').trim();
-            const cpu = (document.getElementById(`edit-plan-cpu-${planId}`)?.value || '').trim();
-            const storage = (document.getElementById(`edit-plan-storage-${planId}`)?.value || '').trim();
-            const price = parseFloat(document.getElementById(`edit-plan-price-${planId}`)?.value || '0');
-
-            if (!name || !(price > 0)) {
-                showToast('Plan name and valid price are required');
-                return;
+            const existing = appState.cart.find(item => item.planId === plan.id && item.locId === loc.id && item.os === os);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                appState.cart.push({
+                    locId: loc.id,
+                    locationName: loc.name,
+                    planId: plan.id,
+                    planName: plan.name,
+                    specs: `${plan.ram} • ${plan.cpu} • ${plan.storage}`,
+                    currency: loc.currency,
+                    unitPrice: Number(plan.price),
+                    unit: plan.unit,
+                    qty,
+                    os
+                });
             }
-
-            plan.name = name;
-            if (ram) plan.ram = ram;
-            if (cpu) plan.cpu = cpu;
-            if (storage) plan.storage = storage;
-            plan.price = price;
-
             persistState();
-            renderLocationCards();
-            renderPlansGrid();
-            populateCalculatorPlans();
-            renderAdminPanel();
-            showToast(`Updated plan ${name}`);
+            renderCartDrawer();
+            toggleCartDrawer(true);
+            showToast(`Added ${plan.name} to deployment card.`, 'success');
         }
 
-        function deletePlanFromAdmin(regionId, planId) {
-            const loc = LOCATIONS.find(l => l.id === regionId);
-            if (!loc) return;
-            if (loc.plans.length <= 1) {
-                showToast('At least one plan must remain in a region');
+        function updateCartItemQty(index, delta) {
+            if (!appState.cart[index]) return;
+            appState.cart[index].qty += delta;
+            if (appState.cart[index].qty <= 0) {
+                appState.cart.splice(index, 1);
+            }
+            persistState();
+            renderCartDrawer();
+        }
+
+        function renderCartDrawer() {
+            const badge = document.getElementById('header-cart-count');
+            const totalQty = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+            if (badge) badge.textContent = String(totalQty);
+
+            const list = document.getElementById('cart-items-list');
+            const sumItems = document.getElementById('cart-summary-items');
+            const sumUnits = document.getElementById('cart-summary-units');
+            const totalPay = document.getElementById('cart-total-payment');
+
+            if (sumItems) sumItems.textContent = String(totalQty);
+
+            if (!list) return;
+            if (!appState.cart.length) {
+                list.innerHTML = `<div class="bg-surface-950/80 border border-white/[0.07] rounded-2xl p-6 text-center text-xs text-slate-400">Your deployment card is empty. Click <strong>Deploy Plan</strong> on any VPS or GPU plan to add it here.</div>`;
+                if (sumUnits) sumUnits.textContent = '—';
+                if (totalPay) totalPay.textContent = '₹0';
                 return;
             }
-            loc.plans = loc.plans.filter(p => p.id !== planId);
+
+            let grandTotal = 0;
+            list.innerHTML = appState.cart.map((item, idx) => {
+                const lineTotal = item.unitPrice * item.qty;
+                grandTotal += lineTotal;
+                const unitLabel = item.unit === '/hr' ? 'hr' : 'mo';
+                return `
+                    <div class="bg-surface-950/90 border border-white/10 rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-xs text-white">${escapeHtml(item.planName)}</div>
+                                <div class="text-[11px] text-slate-400">${escapeHtml(item.locationName)} • ${escapeHtml(item.os)}</div>
+                            </div>
+                            <div class="font-mono text-xs font-bold accent-text">${escapeHtml(item.currency)}${lineTotal.toLocaleString('en-IN')}</div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400">
+                            <span>${escapeHtml(item.specs)}</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">-</button>
+                                <span class="font-mono text-white px-1">${item.qty} ${unitLabel}</span>
+                                <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (sumUnits) sumUnits.textContent = `${appState.cart.length} plan(s) • ${totalQty} unit(s)`;
+            if (totalPay) totalPay.textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+        }
+
+        function createTicketFromCart() {
+            if (!appState.cart.length) {
+                showToast('Add at least one plan to your card first.', 'error');
+                return;
+            }
+
+            const userEmail = appState.currentUser?.email || 'guest@novacloud.io';
+            const summaryLines = appState.cart.map(i => `${i.planName} (${i.locationName}) x${i.qty} = ₹${(i.unitPrice * i.qty).toLocaleString('en-IN')}`);
+            const grandTotal = appState.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+
+            appState.cart.forEach(item => {
+                appState.orders.unshift({
+                    id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
+                    userEmail,
+                    planName: item.planName,
+                    locationName: item.locationName,
+                    specs: `${item.specs} (${item.os})`,
+                    priceLabel: `₹${(item.unitPrice * item.qty).toLocaleString('en-IN')}`,
+                    status: 'Provisioning',
+                    expiresInDays: item.unit === '/hr' ? 1 : 30 * item.qty
+                });
+            });
+
+            const ticketId = `TCK-${Math.floor(1000 + Math.random() * 9000)}`;
+            const newTicket = {
+                id: ticketId,
+                userEmail,
+                subject: `Order Deployment (${appState.cart.length} Plan${appState.cart.length > 1 ? 's' : ''}) — ₹${grandTotal.toLocaleString('en-IN')}`,
+                status: 'Open',
+                planDetails: `${summaryLines.join(' | ')} • Total: ₹${grandTotal.toLocaleString('en-IN')}`,
+                messages: [
+                    {
+                        sender: 'User',
+                        text: `Created deployment ticket for: ${summaryLines.join(', ')}. Total Payment: ₹${grandTotal.toLocaleString('en-IN')}. Please confirm payment & activation.`,
+                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    }
+                ]
+            };
+
+            appState.tickets.unshift(newTicket);
+            appState.cart = [];
             persistState();
-            renderLocationCards();
-            renderPlansGrid();
-            populateCalculatorPlans();
+            renderCartDrawer();
+            toggleCartDrawer(false);
+            showToast(`Ticket ${ticketId} created! Chat with support below.`, 'success');
+            openTicketChatModal(ticketId);
+        }
+
+        function openAuthModal(mode = 'login') {
+            setAuthMode(mode);
+            const modal = document.getElementById('auth-modal');
+            modal?.classList.remove('hidden');
+            modal?.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal?.classList.add('hidden');
+            modal?.classList.remove('flex');
+        }
+
+        function setAuthMode(mode) {
+            appState.authMode = mode;
+            const isReg = mode === 'register';
+            document.getElementById('auth-name-wrap')?.classList.toggle('hidden', !isReg);
+            const submitBtn = document.getElementById('auth-submit-btn');
+            if (submitBtn) submitBtn.textContent = isReg ? 'Create Account' : 'Sign In';
+
+            const loginTab = document.getElementById('auth-tab-login');
+            const regTab = document.getElementById('auth-tab-register');
+            if (loginTab && regTab) {
+                loginTab.className = !isReg ? 'py-2 rounded-lg accent-btn transition' : 'py-2 rounded-lg text-slate-400 hover:text-white transition';
+                regTab.className = isReg ? 'py-2 rounded-lg accent-btn transition' : 'py-2 rounded-lg text-slate-400 hover:text-white transition';
+            }
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            const email = (document.getElementById('auth-email')?.value || '').trim().toLowerCase();
+            const password = document.getElementById('auth-password')?.value || '';
+            const name = (document.getElementById('auth-name')?.value || '').trim();
+
+            if (!email || !password) return;
+
+            if (appState.authMode === 'register') {
+                if (appState.users.some(u => u.email.toLowerCase() === email)) {
+                    showToast('Account with this email already exists. Please sign in.', 'error');
+                    setAuthMode('login');
+                    return;
+                }
+                const newUser = {
+                    id: `usr-${Date.now()}`,
+                    name: name || email.split('@')[0],
+                    email,
+                    password,
+                    role: 'user'
+                };
+                appState.users.push(newUser);
+                appState.currentUser = newUser;
+                persistState();
+                updateAuthUi();
+                closeAuthModal();
+                showToast(`Welcome to Nova Cloud, ${newUser.name}!`, 'success');
+                return;
+            }
+
+            const found = appState.users.find(u => u.email.toLowerCase() === email && u.password === password);
+            if (!found) {
+                showToast('Invalid email or password.', 'error');
+                return;
+            }
+
+            appState.currentUser = found;
+            updateAuthUi();
+            closeAuthModal();
+            showToast(`Signed in as ${found.name} (${found.role}).`, 'success');
+            if (found.role === 'admin') {
+                switchView('admin');
+            }
+        }
+
+        function quickAdminDemoLogin() {
+            const adminAcc = appState.users.find(u => u.role === 'admin');
+            if (!adminAcc) return;
+            appState.currentUser = adminAcc;
+            updateAuthUi();
             renderAdminPanel();
-            showToast('Plan removed');
+            showToast(`Logged in as ${adminAcc.name}.`, 'success');
+        }
+
+        function logoutUser() {
+            appState.currentUser = null;
+            updateAuthUi();
+            switchView('home');
+            showToast('Signed out.');
+        }
+
+        function openTicketModal(defaultSubject = '') {
+            const modal = document.getElementById('ticket-modal');
+            const subj = document.getElementById('ticket-subject');
+            if (subj && defaultSubject) subj.value = defaultSubject;
+            modal?.classList.remove('hidden');
+            modal?.classList.add('flex');
+        }
+
+        function closeTicketModal() {
+            const modal = document.getElementById('ticket-modal');
+            modal?.classList.add('hidden');
+            modal?.classList.remove('flex');
+        }
+
+        function handleTicketSubmit(event) {
+            event.preventDefault();
+            const subject = (document.getElementById('ticket-subject')?.value || '').trim();
+            const message = (document.getElementById('ticket-message')?.value || '').trim();
+            if (!subject || !message) return;
+
+            const ticketId = `TCK-${Math.floor(1000 + Math.random() * 9000)}`;
+            appState.tickets.unshift({
+                id: ticketId,
+                userEmail: appState.currentUser?.email || 'guest@novacloud.io',
+                subject,
+                status: 'Open',
+                planDetails: 'General / Custom Inquiry',
+                messages: [
+                    {
+                        sender: 'User',
+                        text: message,
+                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    }
+                ]
+            });
+            persistState();
+            const msgEl = document.getElementById('ticket-message');
+            if (msgEl) msgEl.value = '';
+            closeTicketModal();
+            showToast(`Ticket ${ticketId} opened.`, 'success');
+            openTicketChatModal(ticketId);
+        }
+
+        function startInstantChatTicket() {
+            if (appState.tickets.length) {
+                openTicketChatModal(appState.tickets[0].id);
+                return;
+            }
+            openTicketModal('Live Support Chat');
+        }
+
+        function openTicketChatModal(ticketId) {
+            const ticket = appState.tickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+            appState.activeChatTicketId = ticketId;
+
+            const idEl = document.getElementById('chat-ticket-id');
+            const subjEl = document.getElementById('chat-ticket-subject');
+            const planEl = document.getElementById('chat-ticket-plan-card');
+            if (idEl) idEl.textContent = `${ticket.id} • ${ticket.status}`;
+            if (subjEl) subjEl.textContent = ticket.subject;
+            if (planEl) planEl.innerHTML = `<span class="text-cyan-400 font-bold">Plan / Order Details:</span> <span class="text-slate-200">${escapeHtml(ticket.planDetails || 'Standard Inquiry')}</span>`;
+
+            renderChatMessages(ticket);
+            const modal = document.getElementById('ticket-chat-modal');
+            modal?.classList.remove('hidden');
+            modal?.classList.add('flex');
+        }
+
+        function closeTicketChatModal() {
+            const modal = document.getElementById('ticket-chat-modal');
+            modal?.classList.add('hidden');
+            modal?.classList.remove('flex');
+        }
+
+        function renderChatMessages(ticket) {
+            const box = document.getElementById('chat-messages-box');
+            if (!box || !ticket) return;
+            box.innerHTML = ticket.messages.map(m => {
+                const isAdm = m.sender === 'Admin';
+                return `
+                    <div class="flex flex-col ${isAdm ? 'items-start' : 'items-end'}">
+                        <div class="max-w-[82%] rounded-xl px-3.5 py-2 border ${isAdm ? 'bg-amber-500/10 border-amber-400/25 text-amber-100' : 'bg-emerald-500/15 border-emerald-400/25 text-white'}">
+                            <div class="text-[10px] font-mono opacity-75 mb-0.5">${escapeHtml(m.sender)} • ${escapeHtml(m.time || '')}</div>
+                            <div>${escapeHtml(m.text)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function handleChatMessageSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('chat-message-input');
+            const text = (input?.value || '').trim();
+            if (!text || !appState.activeChatTicketId) return;
+
+            const ticket = appState.tickets.find(t => t.id === appState.activeChatTicketId);
+            if (!ticket) return;
+
+            ticket.messages.push({
+                sender: isAdminUser() ? 'Admin' : 'User',
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            if (input) input.value = '';
+            persistState();
+            renderChatMessages(ticket);
+            if (!document.getElementById('view-dashboard')?.classList.contains('hidden')) renderDashboard();
+            if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminPanel();
+        }
+
+        function renderReviews() {
+            const track = document.getElementById('reviews-track');
+            if (!track) return;
+            const items = [...appState.reviews, ...appState.reviews];
+            track.innerHTML = items.map(r => `
+                <div class="nova-card-flat rounded-2xl p-4 w-72 shrink-0 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-xs text-white">${escapeHtml(r.name)}</span>
+                        <span class="text-[10px] font-mono accent-text">${escapeHtml(r.role || 'Verified Client')}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">"${escapeHtml(r.text)}"</p>
+                </div>
+            `).join('');
+        }
+
+        function handleAddReview(event) {
+            event.preventDefault();
+            const name = (document.getElementById('rev-name')?.value || '').trim();
+            const role = (document.getElementById('rev-role')?.value || '').trim() || 'Cloud Customer';
+            const text = (document.getElementById('rev-text')?.value || '').trim();
+            if (!name || !text) return;
+
+            appState.reviews.unshift({ name, role, text });
+            persistState();
+            renderReviews();
+            event.target.reset();
+            showToast('Thank you! Your review has been posted.', 'success');
+        }
+
+        function renderDashboard() {
+            const statusMsg = document.getElementById('dashboard-status-msg');
+            if (statusMsg) {
+                statusMsg.textContent = appState.currentUser
+                    ? `Signed in as ${appState.currentUser.name} (${appState.currentUser.email})`
+                    : 'Viewing guest session — sign in to sync your account.';
+            }
+
+            const ordersBox = document.getElementById('dashboard-orders-list');
+            if (ordersBox) {
+                ordersBox.innerHTML = appState.orders.length
+                    ? appState.orders.map(ord => `
+                        <div class="nova-card-flat rounded-2xl p-4 border border-white/10 space-y-2.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-bold accent-text">${escapeHtml(ord.id)}</span>
+                                <span class="px-2 py-0.5 rounded-full font-mono text-[10px] ${ord.status === 'Active' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${escapeHtml(ord.status)}</span>
+                            </div>
+                            <div class="font-bold text-sm text-white">${escapeHtml(ord.planName)}</div>
+                            <div class="text-slate-400">${escapeHtml(ord.locationName)}</div>
+                            <div class="text-slate-300">${escapeHtml(ord.specs)}</div>
+                            <div class="flex items-center justify-between pt-2 border-t border-white/[0.07]">
+                                <span class="font-mono font-bold text-cyan-400">${escapeHtml(ord.priceLabel)} • ${ord.expiresInDays}d left</span>
+                                <div class="flex gap-1.5">
+                                    <button type="button" onclick="toggleOrderStatus('${ord.id}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-white">Toggle</button>
+                                    <button type="button" onclick="renewOrder('${ord.id}')" class="px-2 py-1 rounded-lg accent-btn text-[11px]">Renew +30d</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')
+                    : `<div class="col-span-full nova-card-flat rounded-2xl p-6 text-center text-xs text-slate-400">No orders yet.</div>`;
+            }
+
+            const ticketsBox = document.getElementById('dashboard-tickets-list');
+            if (ticketsBox) {
+                ticketsBox.innerHTML = appState.tickets.length
+                    ? appState.tickets.map(t => `
+                        <div class="nova-card-flat rounded-2xl p-4 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-bold accent-text">${escapeHtml(t.id)}</span>
+                                    <span class="font-bold text-white">${escapeHtml(t.subject)}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-amber-300">${escapeHtml(t.status)}</span>
+                                </div>
+                                <div class="text-slate-400">${escapeHtml(t.planDetails || '')}</div>
+                            </div>
+                            <button type="button" onclick="openTicketChatModal('${t.id}')" class="px-3.5 py-2 rounded-xl accent-btn text-xs font-bold shrink-0">
+                                Open Chat (${t.messages.length})
+                            </button>
+                        </div>
+                    `).join('')
+                    : `<div class="nova-card-flat rounded-2xl p-6 text-center text-xs text-slate-400">No support tickets yet.</div>`;
+            }
+        }
+
+        function toggleOrderStatus(orderId) {
+            const ord = appState.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = ord.status === 'Active' ? 'Provisioning' : 'Active';
+            persistState();
+            renderDashboard();
+            if (isAdminUser()) renderAdminPanel();
+        }
+
+        function renewOrder(orderId) {
+            const ord = appState.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.expiresInDays = Number(ord.expiresInDays || 0) + 30;
+            ord.status = 'Active';
+            persistState();
+            renderDashboard();
+            showToast(`Extended ${ord.id} by 30 days.`, 'success');
+        }
+
+        function switchAdminTab(tabName) {
+            appState.activeAdminTab = tabName;
+            ['brand', 'plans', 'orders', 'security'].forEach(t => {
+                document.getElementById(`adm-panel-${t}`)?.classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`adm-tab-${t}`);
+                if (btn) {
+                    btn.className = t === tabName
+                        ? 'adm-tab-btn px-3.5 py-2 rounded-xl accent-btn'
+                        : 'adm-tab-btn px-3.5 py-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white';
+                }
+            });
+        }
+
+        function previewSliderReadouts() {
+            const blurVal = document.getElementById('adm-bg-blur')?.value || '0';
+            const showVal = document.getElementById('adm-bg-showthrough')?.value || '14';
+            const blurOut = document.getElementById('adm-blur-readout');
+            const showOut = document.getElementById('adm-showthrough-readout');
+            if (blurOut) blurOut.textContent = `${blurVal}px`;
+            if (showOut) showOut.textContent = `${showVal}%`;
+            applyAdminCustomization(false);
+        }
+
+        function applyAdminCustomization(notify = false) {
+            const b = appState.branding;
+            const logoInput = document.getElementById('adm-logo-url');
+            const discordInput = document.getElementById('adm-discord-url');
+            const bgInput = document.getElementById('adm-bg-url');
+            const accentInput = document.getElementById('adm-accent-color');
+            const blurInput = document.getElementById('adm-bg-blur');
+            const showInput = document.getElementById('adm-bg-showthrough');
+            const specialInput = document.getElementById('adm-special-title');
+            const annInput = document.getElementById('adm-announcement-text');
+            const promoInput = document.getElementById('adm-promo-discount');
+
+            if (logoInput) b.logoUrl = logoInput.value.trim();
+            if (discordInput) b.discordUrl = discordInput.value.trim() || 'https://discord.com';
+            if (bgInput) b.bgUrl = bgInput.value.trim();
+            if (accentInput) b.accentColor = accentInput.value;
+            if (blurInput) b.bgBlur = Number(blurInput.value);
+            if (showInput) b.bgShowthrough = Number(showInput.value);
+            if (specialInput && specialInput.value.trim()) b.specialTitle = specialInput.value.trim();
+            if (annInput && annInput.value.trim()) b.announcementText = annInput.value.trim();
+            if (promoInput) b.promoDiscount = Number(promoInput.value || 0);
+
+            applyBrandingToDom();
+            updateCalculator();
+            persistState();
+            if (notify) showToast('Admin settings saved and applied.', 'success');
+        }
+
+        function presetServerPhoto() {
+            const bgInput = document.getElementById('adm-bg-url');
+            if (bgInput) bgInput.value = SERVER_PHOTOS.frankfurt;
+            applyAdminCustomization(true);
+        }
+
+        function resetAdminCustomization() {
+            appState.branding = { ...DEFAULT_BRANDING };
+            persistState();
+            applyBrandingToDom();
+            renderAdminPanel();
+            showToast('Branding & background reset to defaults.');
+        }
+
+        function exportAdminSnapshot() {
+            const dataStr = JSON.stringify({ branding: appState.branding, locations: LOCATIONS, orders: appState.orders, tickets: appState.tickets }, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'novacloud-config.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported JSON snapshot.', 'success');
         }
 
         function addCustomPlanFromAdmin() {
-            const regionId = document.getElementById('adm-target-region')?.value || state.selectedLocationId;
-            const loc = LOCATIONS.find(l => l.id === regionId) || LOCATIONS[0];
+            const locId = document.getElementById('adm-target-region')?.value || LOCATIONS[0].id;
+            const loc = LOCATIONS.find(l => l.id === locId);
             const name = (document.getElementById('adm-new-plan-name')?.value || '').trim();
-            const ram = (document.getElementById('adm-new-plan-ram')?.value || '').trim() || '16 GB DDR5';
-            const cpu = (document.getElementById('adm-new-plan-cpu')?.value || '').trim() || '6 vCore Compute';
-            const price = parseFloat(document.getElementById('adm-new-plan-price')?.value || '0');
+            const ram = (document.getElementById('adm-new-plan-ram')?.value || '').trim();
+            const cpu = (document.getElementById('adm-new-plan-cpu')?.value || '').trim();
+            const price = Number(document.getElementById('adm-new-plan-price')?.value || 0);
 
-            if (!name || !(price > 0)) {
-                showToast('Enter a valid plan name and price');
+            if (!loc || !name || !ram || !cpu || price <= 0) {
+                showToast('Please enter plan name, RAM, vCore, and valid price.', 'error');
                 return;
             }
 
             loc.plans.push({
-                id: 'custom-' + Date.now(),
+                id: `custom-${Date.now()}`,
                 name,
                 ram,
                 cpu,
-                storage: '160 GB NVMe',
+                storage: '100GB NVMe SSD',
                 net: `${loc.uplink} • ${loc.shield}`,
                 price,
-                unit: loc.plans[0]?.unit || '/mo',
-                photo: loc.photo || SERVER_PHOTOS.ryzen
+                unit: loc.id === 'usa-gpu' ? '/hr' : '/mo',
+                photo: loc.photo
             });
 
             ['adm-new-plan-name', 'adm-new-plan-ram', 'adm-new-plan-cpu', 'adm-new-plan-price'].forEach(id => {
@@ -2164,392 +2077,290 @@
                 if (el) el.value = '';
             });
 
-            state.selectedLocationId = loc.id;
             persistState();
-            renderLocationCards();
+            renderLocationsGrid();
             renderPlansGrid();
             populateCalculatorPlans();
             renderAdminPanel();
-            showToast(`Added ${name} to ${loc.name}`);
+            showToast(`Added ${name} to ${loc.name}.`, 'success');
+        }
+
+        function updateExistingPlanFromAdmin(locId, planId) {
+            const loc = LOCATIONS.find(l => l.id === locId);
+            const plan = loc?.plans.find(p => p.id === planId);
+            if (!plan) return;
+
+            const nameEl = document.getElementById(`edit-plan-name-${planId}`);
+            const ramEl = document.getElementById(`edit-plan-ram-${planId}`);
+            const cpuEl = document.getElementById(`edit-plan-cpu-${planId}`);
+            const priceEl = document.getElementById(`edit-plan-price-${planId}`);
+
+            if (nameEl && nameEl.value.trim()) plan.name = nameEl.value.trim();
+            if (ramEl && ramEl.value.trim()) plan.ram = ramEl.value.trim();
+            if (cpuEl && cpuEl.value.trim()) plan.cpu = cpuEl.value.trim();
+            if (priceEl && Number(priceEl.value) > 0) plan.price = Number(priceEl.value);
+
+            persistState();
+            renderLocationsGrid();
+            renderPlansGrid();
+            populateCalculatorPlans();
+            showToast(`Updated ${plan.name}.`, 'success');
+        }
+
+        function deletePlanFromAdmin(locId, planId) {
+            const loc = LOCATIONS.find(l => l.id === locId);
+            if (!loc || loc.plans.length <= 1) {
+                showToast('Each region must retain at least one plan.', 'error');
+                return;
+            }
+            loc.plans = loc.plans.filter(p => p.id !== planId);
+            persistState();
+            renderLocationsGrid();
+            renderPlansGrid();
+            populateCalculatorPlans();
+            renderAdminPanel();
+            showToast('Plan removed.');
+        }
+
+        function selectAdminTicket(ticketId) {
+            appState.selectedAdminTicketId = ticketId;
+            renderAdminPanel();
+        }
+
+        function sendAdminTicketReply(event, ticketId) {
+            event.preventDefault();
+            const input = document.getElementById('adm-ticket-reply-input');
+            const text = (input?.value || '').trim();
+            const ticket = appState.tickets.find(t => t.id === ticketId);
+            if (!text || !ticket) return;
+
+            ticket.messages.push({
+                sender: 'Admin',
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            persistState();
+            renderAdminPanel();
+            showToast('Reply sent to user.', 'success');
+        }
+
+        function toggleTicketResolved(ticketId) {
+            const ticket = appState.tickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+            ticket.status = ticket.status === 'Resolved' ? 'Open' : 'Resolved';
+            persistState();
+            renderAdminPanel();
         }
 
         function clearDemoTickets() {
-            const before = state.tickets.length;
-            state.tickets = state.tickets.filter(t => t.status !== 'Resolved');
-            if (state.tickets.length && !state.tickets.some(t => t.id === state.selectedAdminTicketId)) {
-                state.selectedAdminTicketId = state.tickets[0].id;
-            } else if (!state.tickets.length) {
-                state.selectedAdminTicketId = null;
-            }
+            appState.tickets = appState.tickets.filter(t => t.status !== 'Resolved');
             persistState();
-            renderDashboard();
             renderAdminPanel();
-            showToast(before !== state.tickets.length ? 'Cleared resolved tickets' : 'No resolved tickets to clear');
+            showToast('Cleared resolved tickets.');
+        }
+
+        function handleAdminPasswordChange(event) {
+            event.preventDefault();
+            if (!isAdminUser()) return;
+            const p1 = document.getElementById('adm-new-password')?.value || '';
+            const p2 = document.getElementById('adm-confirm-password')?.value || '';
+            if (p1.length < 4 || p1 !== p2) {
+                showToast('Passwords must match and be at least 4 characters.', 'error');
+                return;
+            }
+            const user = appState.users.find(u => u.id === appState.currentUser.id);
+            if (user) {
+                user.password = p1;
+                appState.currentUser = user;
+                persistState();
+                event.target.reset();
+                renderAdminPanel();
+                showToast('Admin password updated successfully.', 'success');
+            }
         }
 
         function renderAdminPanel() {
-            const totalPlans = LOCATIONS.reduce((sum, l) => sum + (l.plans?.length || 0), 0);
-            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
-            setText('adm-stat-regions', LOCATIONS.length);
-            setText('adm-stat-plans', totalPlans);
-            setText('adm-stat-users', state.users.length);
-            setText('adm-stat-orders', state.orders.length);
-            setText('adm-stat-tickets', state.tickets.filter(t => t.status !== 'Resolved').length);
+            const lockedBox = document.getElementById('admin-locked-box');
+            const controlsBox = document.getElementById('admin-controls-box');
+            if (!isAdminUser()) {
+                lockedBox?.classList.remove('hidden');
+                controlsBox?.classList.add('hidden');
+                return;
+            }
+            lockedBox?.classList.add('hidden');
+            controlsBox?.classList.remove('hidden');
 
-            const badge = document.getElementById('admin-session-badge');
-            if (badge && state.currentUser) {
-                badge.textContent = `Logged in as ${state.currentUser.email} • Full Control Active`;
+            const sessionBadge = document.getElementById('admin-session-badge');
+            if (sessionBadge) sessionBadge.textContent = `Logged in as ${appState.currentUser.name} (${appState.currentUser.email})`;
+
+            const totalPlans = LOCATIONS.reduce((s, l) => s + l.plans.length, 0);
+            const openTickets = appState.tickets.filter(t => t.status !== 'Resolved').length;
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+            setTxt('adm-stat-regions', LOCATIONS.length);
+            setTxt('adm-stat-plans', totalPlans);
+            setTxt('adm-stat-users', appState.users.length);
+            setTxt('adm-stat-orders', appState.orders.length);
+            setTxt('adm-stat-tickets', openTickets);
+
+            const b = appState.branding;
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            setVal('adm-logo-url', b.logoUrl || '');
+            setVal('adm-discord-url', b.discordUrl || 'https://discord.com');
+            setVal('adm-bg-url', b.bgUrl || '');
+            setVal('adm-accent-color', b.accentColor || '#10b981');
+            setVal('adm-bg-blur', b.bgBlur ?? 2);
+            setVal('adm-bg-showthrough', b.bgShowthrough ?? 14);
+            setVal('adm-special-title', b.specialTitle || '');
+            setVal('adm-announcement-text', b.announcementText || '');
+            setVal('adm-promo-discount', b.promoDiscount ?? 0);
+            setTxt('adm-blur-readout', `${b.bgBlur ?? 2}px`);
+            setTxt('adm-showthrough-readout', `${b.bgShowthrough ?? 14}%`);
+
+            const targetRegion = document.getElementById('adm-target-region');
+            if (targetRegion) {
+                targetRegion.innerHTML = LOCATIONS.map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join('');
             }
 
-            const usersBox = document.getElementById('admin-users-list');
-            if (usersBox) {
-                usersBox.innerHTML = state.users.length ? state.users.map(u => `
-                    <div class="bg-surface-950/90 border border-white/[0.07] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="font-bold text-white">${esc(u.name || u.email)}</span>
-                            <span class="text-slate-400 ml-2 font-mono text-[11px]">${esc(u.email)}</span>
-                        </div>
-                        <div class="flex items-center gap-2 font-mono text-[11px]">
-                            <span class="text-slate-400">${esc(u.joined || 'Active')}</span>
-                            <span class="px-2 py-0.5 rounded-lg ${u.role === 'Admin' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/15 accent-text'}">${esc(u.role || 'Client')}</span>
-                        </div>
-                    </div>
-                `).join('') : `<div class="text-slate-400">No users registered yet.</div>`;
-            }
-
-            const targetSelect = document.getElementById('adm-target-region');
-            if (targetSelect) {
-                const prev = targetSelect.value || state.selectedLocationId;
-                targetSelect.innerHTML = LOCATIONS.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('');
-                targetSelect.value = prev;
-                targetSelect.onchange = () => renderAdminPlansManager();
-            }
-            renderAdminPlansManager();
-
-            const ordersBox = document.getElementById('admin-orders-table');
-            if (ordersBox) {
-                ordersBox.innerHTML = state.orders.length ? state.orders.map(o => `
-                    <div class="bg-surface-950/90 border border-white/[0.07] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="font-mono accent-text mr-2">${esc(o.id)}</span>
-                            <span class="font-bold text-white">${esc(o.planName)}</span>
-                            <span class="text-slate-400 ml-2">(${esc(o.regionName)})</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-mono text-cyan-400">${esc(o.priceText)}</span>
-                            <button type="button" onclick="toggleOrderStatus('${o.id}'); renderAdminPanel();" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-mono text-amber-300">
-                                ${esc(o.status)}
-                            </button>
-                        </div>
-                    </div>
-                `).join('') : `<div class="text-slate-400">No orders found.</div>`;
-            }
-
-            const admTicketsList = document.getElementById('admin-tickets-list');
-            const admWorkspace = document.getElementById('admin-ticket-workspace');
-            if (admTicketsList && admWorkspace) {
-                if (!state.tickets.length) {
-                    admTicketsList.innerHTML = `<div class="bg-surface-950/80 border border-white/[0.07] rounded-xl p-4 text-slate-400">No customer tickets created yet.</div>`;
-                    admWorkspace.innerHTML = `<div class="text-slate-400">When a user creates a ticket from Card or Ticket button, it appears here with full plan details.</div>`;
-                } else {
-                    if (!state.selectedAdminTicketId || !state.tickets.some(t => t.id === state.selectedAdminTicketId)) {
-                        state.selectedAdminTicketId = state.tickets[0].id;
-                    }
-                    admTicketsList.innerHTML = state.tickets.map(t => {
-                        const selected = t.id === state.selectedAdminTicketId;
-                        return `
-                            <button type="button" onclick="selectAdminTicket('${t.id}')" class="w-full text-left rounded-xl p-3 border transition ${selected ? 'bg-amber-500/15 border-amber-400/40' : 'bg-surface-950/85 border-white/[0.07] hover:border-white/20'}">
-                                <div class="flex items-center justify-between font-mono text-[11px]">
-                                    <span class="text-cyan-400 font-bold">${esc(t.id)}</span>
-                                    <span class="text-amber-300">${esc(t.status || 'Open')}</span>
-                                </div>
-                                <div class="font-bold text-white mt-1 truncate">${esc(t.subject)}</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">From: ${esc(t.senderEmail || 'Client')}</div>
-                            </button>
-                        `;
-                    }).join('');
-
-                    const activeTicket = state.tickets.find(t => t.id === state.selectedAdminTicketId) || state.tickets[0];
-                    const msgs = Array.isArray(activeTicket.messages) ? activeTicket.messages : [];
-                    const planLines = Array.isArray(activeTicket.planDetails) && activeTicket.planDetails.length
-                        ? activeTicket.planDetails.map(line => `<div class="text-slate-200 font-mono text-[11px]">• ${esc(line)}</div>`).join('')
-                        : `<div class="text-slate-400 text-[11px]">No specific plan attached.</div>`;
-
-                    admWorkspace.innerHTML = `
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
-                            <div>
-                                <div class="font-mono text-[11px] text-amber-300">${esc(activeTicket.id)} • ${esc(activeTicket.senderEmail || 'Client')}</div>
-                                <div class="font-bold text-sm text-white">${esc(activeTicket.subject)}</div>
-                            </div>
-                            <button type="button" onclick="toggleAdminTicketStatus('${activeTicket.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-mono text-emerald-300">
-                                Status: ${esc(activeTicket.status || 'Open')}
-                            </button>
-                        </div>
-
-                        <div class="bg-surface-900/90 border border-cyan-400/25 rounded-xl p-3 space-y-1">
-                            <div class="flex items-center justify-between text-[11px] font-mono text-cyan-300 font-bold">
-                                <span>SIDE PLAN DETAILS</span>
-                                <span>Total: ${esc(activeTicket.totalPayment || '—')}</span>
-                            </div>
-                            ${planLines}
-                        </div>
-
-                        <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
-                            ${msgs.map(m => `
-                                <div class="rounded-lg p-2.5 border ${m.sender === 'admin' ? 'bg-amber-500/10 border-amber-400/20' : 'bg-white/[0.04] border-white/[0.07]'}">
-                                    <div class="flex items-center justify-between text-[10px] font-mono mb-0.5">
-                                        <span class="${m.sender === 'admin' ? 'text-amber-300 font-bold' : 'accent-text font-bold'}">${esc(m.author || m.sender)}</span>
-                                        <span class="text-slate-400">${esc(m.time || '')}</span>
+            const plansMgr = document.getElementById('admin-plans-manager-list');
+            if (plansMgr) {
+                plansMgr.innerHTML = LOCATIONS.map(loc => `
+                    <div class="bg-surface-950/80 border border-white/[0.08] rounded-xl p-3 space-y-2">
+                        <div class="font-bold text-white">${escapeHtml(loc.name)} (${loc.plans.length} plans)</div>
+                        <div class="space-y-1.5">
+                            ${loc.plans.map(p => `
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-surface-900/90 p-2 rounded-lg border border-white/[0.06]">
+                                    <input id="edit-plan-name-${p.id}" value="${escapeHtml(p.name)}" class="sm:col-span-3 px-2 py-1 rounded bg-surface-950 border border-white/10 text-white">
+                                    <input id="edit-plan-ram-${p.id}" value="${escapeHtml(p.ram)}" class="sm:col-span-3 px-2 py-1 rounded bg-surface-950 border border-white/10 text-white">
+                                    <input id="edit-plan-cpu-${p.id}" value="${escapeHtml(p.cpu)}" class="sm:col-span-2 px-2 py-1 rounded bg-surface-950 border border-white/10 text-white">
+                                    <input id="edit-plan-price-${p.id}" type="number" value="${p.price}" class="sm:col-span-2 px-2 py-1 rounded bg-surface-950 border border-white/10 text-white font-mono">
+                                    <div class="sm:col-span-2 flex gap-1">
+                                        <button type="button" onclick="updateExistingPlanFromAdmin('${loc.id}', '${p.id}')" class="flex-1 py-1 rounded bg-emerald-500/20 text-emerald-300 font-bold">Save</button>
+                                        <button type="button" onclick="deletePlanFromAdmin('${loc.id}', '${p.id}')" class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 font-bold">Del</button>
                                     </div>
-                                    <div class="text-slate-200">${esc(m.text)}</div>
                                 </div>
                             `).join('')}
                         </div>
+                    </div>
+                `).join('');
+            }
 
-                        <form onsubmit="handleAdminTicketReply(event, '${activeTicket.id}')" class="flex gap-2 pt-1">
-                            <input type="text" id="admin-reply-input" required placeholder="Write admin reply to user..." class="flex-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-white focus:outline-none">
-                            <button type="submit" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold">Reply</button>
+            const usersList = document.getElementById('admin-users-list');
+            if (usersList) {
+                usersList.innerHTML = appState.users.map(u => `
+                    <div class="flex items-center justify-between bg-surface-950/80 border border-white/[0.08] rounded-xl px-3.5 py-2.5">
+                        <div>
+                            <span class="font-bold text-white">${escapeHtml(u.name)}</span>
+                            <span class="text-slate-400 ml-2">${escapeHtml(u.email)}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full font-mono text-[10px] ${u.role === 'admin' ? 'bg-amber-500/20 text-amber-300' : 'bg-white/10 text-slate-300'}">${escapeHtml(u.role)}</span>
+                    </div>
+                `).join('');
+            }
+
+            const ordersTable = document.getElementById('admin-orders-table');
+            if (ordersTable) {
+                ordersTable.innerHTML = appState.orders.map(o => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-surface-950/80 border border-white/[0.08] rounded-xl px-3.5 py-2.5">
+                        <div>
+                            <span class="font-mono font-bold accent-text">${escapeHtml(o.id)}</span>
+                            <span class="font-bold text-white ml-2">${escapeHtml(o.planName)}</span>
+                            <span class="text-slate-400 ml-2">${escapeHtml(o.userEmail)} • ${escapeHtml(o.priceLabel)}</span>
+                        </div>
+                        <button type="button" onclick="toggleOrderStatus('${o.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-[11px] text-cyan-300">${escapeHtml(o.status)}</button>
+                    </div>
+                `).join('');
+            }
+
+            const ticketsList = document.getElementById('admin-tickets-list');
+            const workspace = document.getElementById('admin-ticket-workspace');
+            if (ticketsList) {
+                ticketsList.innerHTML = appState.tickets.length
+                    ? appState.tickets.map(t => `
+                        <button type="button" onclick="selectAdminTicket('${t.id}')" class="w-full text-left rounded-xl p-3 border transition ${appState.selectedAdminTicketId === t.id ? 'bg-white/[0.09] border-cyan-400/50' : 'bg-surface-950/80 border-white/[0.08] hover:border-white/20'}">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-bold accent-text">${escapeHtml(t.id)}</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-amber-300">${escapeHtml(t.status)}</span>
+                            </div>
+                            <div class="font-bold text-white mt-1 truncate">${escapeHtml(t.subject)}</div>
+                            <div class="text-[11px] text-slate-400 truncate">${escapeHtml(t.userEmail)}</div>
+                        </button>
+                    `).join('')
+                    : `<div class="text-slate-400">No tickets available.</div>`;
+            }
+
+            if (workspace) {
+                const selected = appState.tickets.find(t => t.id === appState.selectedAdminTicketId) || appState.tickets[0];
+                if (!selected) {
+                    workspace.innerHTML = `<div class="text-slate-400">No ticket selected.</div>`;
+                } else {
+                    appState.selectedAdminTicketId = selected.id;
+                    workspace.innerHTML = `
+                        <div class="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
+                            <div>
+                                <div class="font-mono text-[11px] accent-text">${escapeHtml(selected.id)} • ${escapeHtml(selected.userEmail)}</div>
+                                <div class="font-bold text-sm text-white">${escapeHtml(selected.subject)}</div>
+                            </div>
+                            <button type="button" onclick="toggleTicketResolved('${selected.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-amber-300">
+                                Mark ${selected.status === 'Resolved' ? 'Open' : 'Resolved'}
+                            </button>
+                        </div>
+                        <div class="bg-surface-900/90 border border-cyan-400/20 rounded-xl p-2.5 text-[11px] text-slate-300">
+                            <span class="font-bold text-cyan-400">Plan &amp; Billing Details:</span> ${escapeHtml(selected.planDetails || 'Standard Inquiry')}
+                        </div>
+                        <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                            ${selected.messages.map(m => `
+                                <div class="rounded-xl p-2.5 border ${m.sender === 'Admin' ? 'bg-amber-500/10 border-amber-400/25 text-amber-100' : 'bg-white/[0.04] border-white/10 text-slate-200'}">
+                                    <div class="text-[10px] font-mono opacity-75">${escapeHtml(m.sender)} • ${escapeHtml(m.time || '')}</div>
+                                    <div>${escapeHtml(m.text)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <form onsubmit="sendAdminTicketReply(event, '${selected.id}')" class="flex gap-2 pt-1">
+                            <input type="text" id="adm-ticket-reply-input" required placeholder="Write admin reply..." class="flex-1 px-3 py-2 rounded-xl bg-surface-900 border border-white/10 text-white">
+                            <button type="submit" class="px-4 py-2 rounded-xl accent-btn font-bold">Reply</button>
                         </form>
                     `;
                 }
             }
-        }
 
-        function selectAdminTicket(ticketId) {
-            state.selectedAdminTicketId = ticketId;
-            renderAdminPanel();
-        }
-
-        function toggleAdminTicketStatus(ticketId) {
-            const t = state.tickets.find(item => item.id === ticketId);
-            if (!t) return;
-            t.status = t.status === 'Open' ? 'Resolved' : 'Open';
-            persistState();
-            renderDashboard();
-            renderAdminPanel();
-        }
-
-        function handleAdminTicketReply(event, ticketId) {
-            event.preventDefault();
-            const input = document.getElementById('admin-reply-input');
-            const text = (input?.value || '').trim();
-            const t = state.tickets.find(item => item.id === ticketId);
-            if (!text || !t) return;
-            if (!Array.isArray(t.messages)) t.messages = [];
-            t.messages.push({
-                sender: 'admin',
-                author: `Admin (${state.currentUser?.email || 'Staff'})`,
-                text,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            });
-            t.message = text;
-            if (input) input.value = '';
-            persistState();
-            renderDashboard();
-            renderAdminPanel();
-            if (state.activeChatTicketId === ticketId) {
-                openTicketChatModal(ticketId);
-            }
-            showToast(`Reply sent to ${ticketId}`);
-        }
-
-        function exportAdminSnapshot() {
-            try {
-                const blob = new Blob([JSON.stringify({
-                    branding: state.branding,
-                    orders: state.orders,
-                    tickets: state.tickets,
-                    locations: LOCATIONS
-                }, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'novacloud-snapshot.json';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('Exported Nova Cloud snapshot JSON');
-            } catch (_) {
-                showToast('Export failed');
-            }
-        }
-
-        function persistState() {
-            try {
-                localStorage.setItem('novacloud_state_v2', JSON.stringify({
-                    currentUser: state.currentUser,
-                    users: state.users,
-                    adminCredentials: ADMIN_CREDENTIALS,
-                    orders: state.orders,
-                    cart: state.cart,
-                    tickets: state.tickets,
-                    reviews: state.reviews,
-                    branding: state.branding,
-                    selectedLocationId: state.selectedLocationId,
-                    customPlans: LOCATIONS.map(l => ({ id: l.id, plans: l.plans }))
-                }));
-            } catch (_) {
-                // Ignore storage quota or private mode errors
-            }
-        }
-
-        function presetServerPhoto() {
-            const bgInput = document.getElementById('adm-bg-url');
-            if (bgInput) bgInput.value = SERVER_PHOTOS.ryzen;
-            applyAdminCustomization(true);
-        }
-
-        function resetAdminCustomization() {
-            state.branding = {
-                logoUrl: '',
-                discordUrl: 'https://discord.com',
-                bgUrl: '',
-                accent: '#10b981',
-                specialTitle: '🇮🇳 India Ryzen 9 9950X + OVH DDoS Shield — Starting ₹699/mo',
-                announcementText: '',
-                promoDiscount: 0,
-                blur: 2,
-                showthrough: 14
-            };
-            try { localStorage.removeItem('novacloud_state_v2'); } catch (_) {}
-            syncAdminInputs();
-            applyAdminCustomization(true);
+            switchAdminTab(appState.activeAdminTab || 'brand');
         }
 
         function toggleAiDrawer() {
             const drawer = document.getElementById('ai-drawer');
-            if (drawer) drawer.classList.toggle('hidden');
-        }
-
-        function appendAiBubble(text, fromUser = false) {
-            const box = document.getElementById('ai-messages');
-            if (!box) return;
-            const div = document.createElement('div');
-            div.className = fromUser
-                ? 'ml-auto max-w-[85%] rounded-xl px-3 py-2 bg-emerald-500/20 border border-emerald-400/30 text-white'
-                : 'rounded-xl p-2.5 bg-surface-950/90 border border-white/[0.06] text-slate-300';
-            div.textContent = text;
-            box.appendChild(div);
-            box.scrollTop = box.scrollHeight;
-        }
-
-        function buildAiReply(prompt) {
-            const q = String(prompt || '').toLowerCase();
-            if (q.includes('gpu') || q.includes('hour')) {
-                return 'USA NVIDIA GPU nodes start at $1.45/hr (RTX Node, 24 GB VRAM) up to $2.85/hr (Pro GPU Node, 48 GB VRAM).';
-            }
-            if (q.includes('renew') || q.includes('order')) {
-                return 'Go to My Panel to view your orders, toggle Active/Provisioning status, or click Renew +30d to extend validity.';
-            }
-            if (q.includes('frankfurt') || q.includes('eu') || q.includes('india')) {
-                return 'India Ryzen 9950X nodes start at ₹699/mo in Noida, Mumbai starts at ₹649/mo, Delhi starts at ₹449/mo, and Germany Frankfurt starts at €7.99/mo.';
-            }
-            return 'Nova Cloud offers NVMe VPS plans in India and Germany plus USA GPU nodes. Try promo code NOVA10 in the estimator for 10% off.';
+            if (!drawer) return;
+            drawer.classList.toggle('hidden');
         }
 
         function sendAiPrompt(promptText) {
-            const clean = String(promptText || '').trim();
-            if (!clean) return;
-            appendAiBubble(clean, true);
-            setTimeout(() => appendAiBubble(buildAiReply(clean), false), 150);
+            const box = document.getElementById('ai-messages');
+            if (!box || !promptText) return;
+            box.innerHTML += `<div class="bg-emerald-500/15 border border-emerald-400/25 rounded-xl p-2.5 text-white text-right">${escapeHtml(promptText)}</div>`;
+            const reply = buildAiReply(promptText);
+            box.innerHTML += `<div class="bg-surface-950/90 border border-white/[0.06] rounded-xl p-2.5 text-slate-300">${escapeHtml(reply)}</div>`;
+            box.scrollTop = box.scrollHeight;
         }
 
         function handleAiFormSubmit(event) {
             event.preventDefault();
             const input = document.getElementById('ai-input');
-            const text = (input?.value || '').trim();
-            if (!text) return;
-            if (input) input.value = '';
-            sendAiPrompt(text);
+            const val = (input?.value || '').trim();
+            if (!val) return;
+            input.value = '';
+            sendAiPrompt(val);
         }
 
-        function hydrateState() {
-            try {
-                const raw = localStorage.getItem('novacloud_state_v2');
-                if (raw) {
-                    const saved = JSON.parse(raw);
-                    if (saved.branding) state.branding = { ...state.branding, ...saved.branding };
-                    if (Array.isArray(saved.users) && saved.users.length) state.users = saved.users;
-                    if (Array.isArray(saved.adminCredentials) && saved.adminCredentials.length) {
-                        saved.adminCredentials.forEach(ac => {
-                            const found = ADMIN_CREDENTIALS.find(c => c.email.toLowerCase() === String(ac.email || '').toLowerCase());
-                            if (found) found.password = ac.password;
-                            else if (ac.email && ac.password) ADMIN_CREDENTIALS.push(ac);
-                        });
-                    }
-                    if (Array.isArray(saved.orders) && saved.orders.length) state.orders = saved.orders;
-                    if (Array.isArray(saved.cart)) state.cart = saved.cart;
-                    if (Array.isArray(saved.tickets)) state.tickets = saved.tickets;
-                    if (Array.isArray(saved.reviews) && saved.reviews.length) state.reviews = saved.reviews;
-                    if (saved.selectedLocationId && LOCATIONS.some(l => l.id === saved.selectedLocationId)) {
-                        state.selectedLocationId = saved.selectedLocationId;
-                    }
-                    if (Array.isArray(saved.customPlans)) {
-                        saved.customPlans.forEach(item => {
-                            const loc = LOCATIONS.find(l => l.id === item.id);
-                            if (loc && Array.isArray(item.plans) && item.plans.length) {
-                                loc.plans = item.plans;
-                            }
-                        });
-                    }
-                    if (saved.currentUser && saved.currentUser.email) {
-                        state.currentUser = saved.currentUser;
-                        document.getElementById('auth-buttons')?.classList.add('hidden');
-                        const pill = document.getElementById('user-pill');
-                        const pillName = document.getElementById('user-pill-name');
-                        if (pill) {
-                            pill.classList.remove('hidden');
-                            pill.classList.add('flex');
-                        }
-                        if (pillName) {
-                            pillName.textContent = state.currentUser.isAdmin
-                                ? `${state.currentUser.email} (Admin)`
-                                : state.currentUser.email;
-                        }
-                    }
-                }
-
-                const isAdmin = Boolean(state.currentUser?.isAdmin);
-                document.getElementById('nav-admin')?.classList.toggle('hidden', !isAdmin);
-                document.getElementById('admin-locked-box')?.classList.toggle('hidden', isAdmin);
-                document.getElementById('admin-controls-box')?.classList.toggle('hidden', !isAdmin);
-
-                if (isAdmin) {
-                    renderAdminPanel();
-                } else {
-                    switchView('home');
-                }
-            } catch (_) {
-                // Fallback to default state
-            }
-        }
-
-        function syncAdminInputs() {
-            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
-            setVal('adm-logo-url', state.branding.logoUrl);
-            setVal('adm-discord-url', state.branding.discordUrl);
-            setVal('adm-bg-url', state.branding.bgUrl);
-            setVal('adm-accent-color', state.branding.accent);
-            setVal('adm-special-title', state.branding.specialTitle);
-            setVal('adm-announcement-text', state.branding.announcementText);
-            setVal('adm-promo-discount', state.branding.promoDiscount);
-            setVal('adm-bg-blur', state.branding.blur);
-            setVal('adm-bg-showthrough', state.branding.showthrough);
-            previewSliderReadouts();
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const yr = document.getElementById('footer-year');
-            if (yr) yr.textContent = new Date().getFullYear();
-
+        document.addEventListener('DOMContentLoaded', () => {
             hydrateState();
-            syncAdminInputs();
-            renderLocationCards();
+            applyBrandingToDom();
+            updateAuthUi();
+            renderLocationsGrid();
             renderPlansGrid();
+            renderProcessorMatrix();
             populateCalculatorRegions();
+            updateCalculator();
             renderCartDrawer();
             renderReviews();
-            renderDashboard();
-            applyAdminCustomization(false);
         });
     </script>
 </body>
