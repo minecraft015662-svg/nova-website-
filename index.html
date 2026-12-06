@@ -257,6 +257,61 @@
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .reveal { opacity: 1; transform: none; }
         }
+    
+        /* ===== Upgrade 2: scroll effects & professional polish ===== */
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #050811; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#10b981, #6366f1); border-radius: 9999px; border: 2px solid #050811; }
+
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 130;
+            transform-origin: 0 50%; transform: scaleX(0);
+            background: linear-gradient(90deg, #34d399, #22d3ee, #818cf8);
+            box-shadow: 0 0 12px rgba(52, 211, 153, .6);
+        }
+        #site-header { transition: background .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        #site-header.scrolled { background: rgba(5, 8, 17, .94); box-shadow: 0 12px 30px rgba(0, 0, 0, .4); border-color: rgba(52, 211, 153, .18); }
+
+        #vps-swift-photo-bg { transform: translate3d(0, calc(var(--py, 0) * -1px), 0) scale(1.06); will-change: transform; }
+
+        .rv { opacity: 0; transform: translateY(26px) scale(.98); transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
+        .rv.in { opacity: 1; transform: none; }
+
+        #to-top {
+            position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 44px; height: 44px; border-radius: 9999px;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+        }
+        #to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+        .plan-card-interactive:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+
+        .section-kicker { display: inline-flex; align-items: center; gap: .5rem; }
+        .section-kicker::before { content: ''; width: 22px; height: 2px; border-radius: 9999px; background: linear-gradient(90deg, #34d399, #818cf8); }
+
+        .step-card { position: relative; overflow: hidden; }
+        .step-num {
+            font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 3.2rem; line-height: 1;
+            background: linear-gradient(180deg, rgba(52, 211, 153, .5), rgba(99, 102, 241, .05));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        .faq-item summary { list-style: none; cursor: pointer; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary i { transition: transform .25s ease; }
+        .faq-item[open] summary i { transform: rotate(180deg); }
+        .faq-item[open] .faq-body { animation: fadeUp .3s ease; }
+        .faq-item { transition: border-color .2s ease; }
+        .faq-item:hover, .faq-item[open] { border-color: rgba(52, 211, 153, .35); }
+
+        .auth-logo-glow { animation: logoPulse 3.2s ease-in-out infinite; }
+        .auth-logo-glow i { font-size: 1.15rem; }
+        @keyframes logoPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, .45); } 50% { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0); } }
+
+        .social-btn { transition: transform .15s ease, box-shadow .2s ease, filter .2s ease; }
+        .social-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+        .social-btn:active { transform: scale(.98); }
     </style>
 </head>
 <body class="nova-grid-bg min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
@@ -279,6 +334,10 @@
     <!-- Custom Background Layer -->
     <div id="custom-bg-layer"></div>
 
+    <!-- Scroll progress + back to top -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button type="button" id="to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" class="accent-btn shadow-xl"><i class="fa-solid fa-arrow-up"></i></button>
+
     <!-- Toast Notifications -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-[120] flex flex-col gap-2 max-w-sm"></div>
 
@@ -294,7 +353,7 @@
     </div>
 
     <!-- Main Top Navigation -->
-    <header class="sticky top-0 z-30 border-b border-white/[0.08] bg-surface-950/85 backdrop-blur-xl">
+    <header id="site-header" class="sticky top-0 z-30 border-b border-white/[0.08] bg-surface-950/85 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Brand -->
             <button type="button" onclick="switchView('home')" class="flex items-center gap-2.5 text-left shrink-0">
@@ -319,7 +378,7 @@
 
             <!-- Right Actions -->
             <div class="flex items-center gap-2 shrink-0">
-                <a href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 text-xs font-semibold transition">
+                <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 text-xs font-semibold transition">
                     <i class="fa-brands fa-discord"></i>
                     <span>Discord</span>
                 </a>
@@ -380,12 +439,20 @@
                 </div>
             </div>
 
+            <!-- Stats band -->
+            <div id="stats-band" class="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
+                <div class="bg-surface-950/90 px-5 py-7 text-center"><div id="stat-locations" class="font-display text-3xl sm:text-4xl font-extrabold grad-text" data-count="6">0</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Global locations</div></div>
+                <div class="bg-surface-950/90 px-5 py-7 text-center"><div id="stat-plans" class="font-display text-3xl sm:text-4xl font-extrabold grad-text" data-count="50" data-suffix="+">0</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Hosting plans</div></div>
+                <div class="bg-surface-950/90 px-5 py-7 text-center"><div class="font-display text-3xl sm:text-4xl font-extrabold grad-text" data-count="5" data-suffix=" Gbps">0</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Top network speed</div></div>
+                <div class="bg-surface-950/90 px-5 py-7 text-center"><div class="font-display text-3xl sm:text-4xl font-extrabold grad-text">24/7</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Ticket support</div></div>
+            </div>
+
             <!-- Feature strip -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-bolt text-xl accent-text"></i><div class="font-display font-bold text-sm text-white">Instant Deployment</div><p class="text-[11px] text-slate-400">Servers provisioned fast after your ticket is confirmed.</p></div>
-                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-shield-halved text-xl text-amber-300"></i><div class="font-display font-bold text-sm text-white">DDoS Protection</div><p class="text-[11px] text-slate-400">OVH DDoS Shield on Noida Ryzen plans.</p></div>
-                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-hard-drive text-xl text-indigo-300"></i><div class="font-display font-bold text-sm text-white">NVMe Storage</div><p class="text-[11px] text-slate-400">Fast NVMe SSD across every VPS tier.</p></div>
-                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-headset text-xl text-cyan-400"></i><div class="font-display font-bold text-sm text-white">24/7 Ticket Support</div><p class="text-[11px] text-slate-400">Live chat inside every support ticket.</p></div>
+            <div class="no-reveal feature-strip grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-bolt text-xl accent-text"></i><div class="font-display font-bold text-sm text-white">Instant Deployment</div><p class="text-[11px] text-slate-400">Servers provisioned fast after your ticket is confirmed.</p></div>
+                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-shield-halved text-xl text-amber-300"></i><div class="font-display font-bold text-sm text-white">DDoS Protection</div><p class="text-[11px] text-slate-400">OVH DDoS Shield on Noida Ryzen plans.</p></div>
+                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-hard-drive text-xl text-indigo-300"></i><div class="font-display font-bold text-sm text-white">NVMe Storage</div><p class="text-[11px] text-slate-400">Fast NVMe SSD across every VPS tier.</p></div>
+                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-headset text-xl text-cyan-400"></i><div class="font-display font-bold text-sm text-white">24/7 Ticket Support</div><p class="text-[11px] text-slate-400">Live chat inside every support ticket.</p></div>
             </div>
 
             <!-- Regional Plans Catalog -->
@@ -478,6 +545,34 @@
                 </div>
             </div>
 
+            <!-- How it works -->
+            <div id="how-section" class="no-reveal space-y-6 scroll-mt-24">
+                <div>
+                    <span class="section-kicker text-xs font-mono uppercase tracking-wider accent-text">How it works</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">From order to live server in 3 steps</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="rv step-card nova-card rounded-3xl p-6 space-y-3"><div class="step-num">01</div><div class="font-display font-bold text-white">Pick your region &amp; plan</div><p class="text-xs text-slate-400 leading-relaxed">Browse Ryzen, EPYC, Intel and NVIDIA GPU plans. Open any plan for full specs and billing terms.</p></div>
+                    <div class="rv step-card nova-card rounded-3xl p-6 space-y-3"><div class="step-num">02</div><div class="font-display font-bold text-white">Checkout creates a ticket</div><p class="text-xs text-slate-400 leading-relaxed">Your cart becomes a deployment ticket with the full order summary, so payment and setup stay in one place.</p></div>
+                    <div class="rv step-card nova-card rounded-3xl p-6 space-y-3"><div class="step-num">03</div><div class="font-display font-bold text-white">We confirm &amp; provision</div><p class="text-xs text-slate-400 leading-relaxed">Chat live with our team in the ticket. Once confirmed your server shows up in My Panel.</p></div>
+                </div>
+            </div>
+
+            <div id="faq-section" class="no-reveal space-y-5 scroll-mt-24">
+                <div>
+                    <span class="section-kicker text-xs font-mono uppercase tracking-wider text-cyan-400">FAQ</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Common questions</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">How do I order a server?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Pick a plan, add it to your cart and check out. A ticket is created with your order, and our team confirms payment and provisioning with you in the ticket chat.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">How are GPU servers billed?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">USA NVIDIA GPU plans are billed hourly. Each plan comes with a dedicated GPU and full root access.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Which payment methods are accepted?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Payment details are confirmed in your order ticket. Taiwan and Germany plans accept crypto (BTC, ETH, LTC, USDT, USDC, TRX, BNB).</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Which operating system can I use?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Mention your preferred OS in the ticket, for example Ubuntu 24.04 or Debian 12, and the team will set it up.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Can I close my support ticket?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Yes. Open My Panel, find the ticket and press Close Ticket. You can reopen it any time if you need more help.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Can I change my login ID or password?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Yes. In My Panel use the Profile and Change Password cards to update your name, login ID and password.</p></details>
+                </div>
+            </div>
+
             <!-- Customer Reviews -->
             <div id="reviews-section" class="space-y-6 scroll-mt-24">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -508,10 +603,10 @@
         <section id="view-auth" class="hidden py-6 sm:py-10">
             <div class="max-w-md mx-auto space-y-6">
                 <div class="flex items-center justify-center gap-2.5">
-                    <div id="auth-brand-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg">
+                    <div id="auth-brand-icon" class="auth-logo-glow w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30">
                         <i class="fa-solid fa-bolt text-sm"></i>
                     </div>
-                    <span class="font-display font-bold text-xl tracking-tight text-white">NOVA <span class="text-indigo-400">CLOUD</span></span>
+                    <span class="font-display font-bold text-2xl tracking-tight text-white">NOVA <span class="text-indigo-400">CLOUD</span></span>
                 </div>
 
                 <div class="nova-card-flat rounded-3xl p-7 sm:p-8 border border-white/10 shadow-2xl space-y-5">
@@ -814,7 +909,7 @@
                         </div>
                         <div class="bg-surface-950/80 border border-white/[0.07] rounded-xl p-4 space-y-3 text-xs">
                             <div class="flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white text-slate-900 flex items-center justify-center"><i class="fa-brands fa-google"></i></span><div><div class="font-semibold text-white">Google Login</div><div id="adm-google-status" class="text-[11px] text-slate-400"></div></div></div>
+                                <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><div><div class="font-semibold text-white">Google Login</div><div id="adm-google-status" class="text-[11px] text-slate-400"></div></div></div>
                                 <label class="switch"><input type="checkbox" id="adm-auth-google-toggle" onchange="saveAuthSettings(false)"><span class="slider"></span></label>
                             </div>
                             <input type="text" id="adm-google-client-id" onchange="saveAuthSettings(false)" placeholder="Google OAuth Client ID (xxxx.apps.googleusercontent.com)" class="w-full px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white font-mono">
@@ -951,9 +1046,36 @@
 
     <!-- Footer -->
     <footer class="relative z-10 border-t border-white/[0.08] bg-surface-950/90 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-            <div>© <span id="footer-year">2026</span> Nova Cloud Infrastructure. All rights reserved.</div>
-            <div class="font-mono">NVMe • EPYC • Ryzen • NVIDIA GPU</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-10 text-xs text-slate-400">
+            <div class="md:col-span-2 space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center"><i class="fa-solid fa-bolt text-sm"></i></div>
+                    <div class="font-display font-bold text-base text-white">NOVA <span class="accent-text">CLOUD</span></div>
+                </div>
+                <p class="max-w-sm leading-relaxed">High-performance NVMe VPS and NVIDIA GPU cloud servers with full root access and 24/7 ticket support.</p>
+                <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 font-semibold transition"><i class="fa-brands fa-discord"></i>Join our Discord</a>
+            </div>
+            <div class="space-y-2.5">
+                <div class="font-display font-bold text-white text-sm">Quick links</div>
+                <button type="button" onclick="switchView('home', 'plans-section')" class="block hover:text-white transition">Hosting plans</button>
+                <button type="button" onclick="switchView('home', 'estimator-section')" class="block hover:text-white transition">Estimator</button>
+                <button type="button" onclick="switchView('home', 'faq-section')" class="block hover:text-white transition">FAQ</button>
+                <button type="button" onclick="switchView('dashboard')" class="block hover:text-white transition">My Panel</button>
+                <button type="button" onclick="openTicketModal()" class="block hover:text-white transition">Open a ticket</button>
+            </div>
+            <div class="space-y-2.5">
+                <div class="font-display font-bold text-white text-sm">Locations</div>
+                <div>🇮🇳 Noida, Mumbai, Delhi</div>
+                <div>🇺🇸 Ashburn (GPU)</div>
+                <div>🇹🇼 Taipei</div>
+                <div>🇩🇪 Frankfurt</div>
+            </div>
+        </div>
+        <div class="border-t border-white/[0.06]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div>© <span id="footer-year">2026</span> Nova Cloud Infrastructure. All rights reserved.</div>
+                <div class="font-mono">NVMe • EPYC • Ryzen • NVIDIA GPU</div>
+            </div>
         </div>
     </footer>
 
@@ -1233,7 +1355,21 @@
             }
         }
 
+        function applyAuthLogo() {
+            const w = document.getElementById('auth-brand-icon');
+            if (!w) return;
+            const u = ((appState.branding && appState.branding.logoUrl) || '').trim();
+            if (/^https?:\/\//i.test(u)) {
+                w.innerHTML = `<img src="${escapeHtml(u)}" alt="Logo" class="w-full h-full object-cover rounded-2xl" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-bolt\\'></i>';" />`;
+            } else {
+                w.innerHTML = '<i class="fa-solid fa-bolt"></i>';
+            }
+        }
+
         function applyBrandingToDom() {
+            applyAuthLogo();
+            const dUrl = ((appState.branding && appState.branding.discordUrl) || '').trim();
+            if (/^https?:\/\//i.test(dUrl)) document.querySelectorAll('[data-discord-link]').forEach(a => { a.href = dUrl; });
             const b = appState.branding || DEFAULT_BRANDING;
             document.documentElement.style.setProperty('--nova-accent', b.accentColor || '#10b981');
             document.documentElement.style.setProperty('--nova-bg-blur', `${Number(b.bgBlur ?? 2)}px`);
@@ -1349,7 +1485,7 @@
                 cardsGrid.innerHTML = LOCATIONS.map((loc, li) => {
                     const active = loc.id === appState.activeLocationId;
                     return `
-                        <button type="button" onclick="selectLocation('${loc.id}'); document.getElementById('plans-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });" style="animation-delay:${li * 70}ms" class="${firstLocRender ? 'stagger-in ' : ''}nova-card text-left rounded-2xl p-4 space-y-3 border ${active ? 'border-emerald-400/70 shadow-lg shadow-emerald-500/10' : 'border-white/10 hover:border-white/25'} transition flex flex-col justify-between">
+                        <button type="button" onclick="selectLocation('${loc.id}'); document.getElementById('plans-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });" class="${firstLocRender ? 'rv ' : ''}nova-card text-left rounded-2xl p-4 space-y-3 border ${active ? 'border-emerald-400/70 shadow-lg shadow-emerald-500/10' : 'border-white/10 hover:border-white/25'} transition flex flex-col justify-between">
                             <div class="space-y-3">
                                 <img src="${escapeHtml(loc.photo)}" alt="${escapeHtml(loc.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='https://placehold.co/600x240/0a0f1c/10b981?text=${encodeURIComponent(loc.code || 'NOVA')}';" />
                                 <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
@@ -2659,12 +2795,12 @@
             const s = appState.authSettings;
             if (!s.googleEnabled && !s.discordEnabled) { box.classList.add('hidden'); box.innerHTML = ''; return; }
             box.classList.remove('hidden');
-            const both = s.googleEnabled && s.discordEnabled;
+            const both = false;
             box.innerHTML = `
                 <div class="flex items-center gap-3 text-[11px] font-mono uppercase text-slate-500"><span class="flex-1 h-px bg-white/10"></span>or continue with<span class="flex-1 h-px bg-white/10"></span></div>
                 <div class="grid ${both ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">
-                    ${s.googleEnabled ? `<button type="button" onclick="socialLogin('google')" class="py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 transition"><i class="fa-brands fa-google"></i>Google</button>` : ''}
-                    ${s.discordEnabled ? `<button type="button" onclick="socialLogin('discord')" class="py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 transition hover:brightness-110" style="background:#5865F2"><i class="fa-brands fa-discord"></i>Discord</button>` : ''}
+                    ${s.googleEnabled ? `<button type="button" onclick="socialLogin('google')" class="social-btn py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>` : ''}
+                    ${s.discordEnabled ? `<button type="button" onclick="socialLogin('discord')" class="social-btn py-3 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 hover:brightness-110" style="background:#5865F2"><i class="fa-brands fa-discord text-base"></i>Continue with Discord</button>` : ''}
                 </div>`;
             if (s.googleEnabled && s.googleClientId.trim() && location.protocol !== 'file:') loadGis().catch(() => {});
         }
@@ -2831,15 +2967,88 @@
         }
 
         /* ===================== Visual effects ===================== */
+        function animateCount(el) {
+            const to = Number(el.dataset.count || 0);
+            const suffix = el.dataset.suffix || '';
+            const t0 = performance.now();
+            const dur = 1300;
+            const tick = (t) => {
+                const p = Math.min(1, (t - t0) / dur);
+                const e = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(to * e) + suffix;
+                if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        }
+
+        function spyNav() {
+            const btns = Array.from(document.querySelectorAll('#site-header nav .nav-btn'));
+            if (btns.length < 4) return;
+            const ids = [null, 'plans-section', 'estimator-section', 'reviews-section'];
+            const mid = window.innerHeight * 0.35;
+            let active = 0;
+            ids.forEach((id, i) => {
+                if (!id) return;
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= mid) active = i;
+            });
+            btns.slice(0, 4).forEach((b, i) => b.classList.toggle('bg-white/[0.07]', i === active));
+        }
+
         function setupExtras() {
             firstLocRender = false;
-            const sections = document.querySelectorAll('#view-home > div');
+            const yr = document.getElementById('footer-year');
+            if (yr) yr.textContent = String(new Date().getFullYear());
+
+            const sl = document.getElementById('stat-locations');
+            if (sl) sl.dataset.count = String(LOCATIONS.length);
+            const sp = document.getElementById('stat-plans');
+            if (sp) sp.dataset.count = String(LOCATIONS.reduce((n, l) => n + l.plans.length, 0));
+
+            const sections = document.querySelectorAll('#view-home > div:not(.no-reveal)');
+            sections.forEach(el => el.classList.add('reveal'));
+            const targets = document.querySelectorAll('.reveal, .rv, [data-count]');
             if ('IntersectionObserver' in window) {
                 const io = new IntersectionObserver(entries => {
-                    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-                }, { threshold: 0.08 });
-                sections.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+                    entries.forEach(e => {
+                        if (!e.isIntersecting) return;
+                        const el = e.target;
+                        io.unobserve(el);
+                        if (el.classList.contains('rv')) {
+                            const idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+                            const d = Math.min(idx, 8) * 90;
+                            el.style.transitionDelay = d + 'ms';
+                            requestAnimationFrame(() => el.classList.add('in'));
+                            setTimeout(() => { el.style.transitionDelay = ''; el.classList.remove('rv', 'in'); }, 950 + d);
+                        } else {
+                            el.classList.add('in');
+                        }
+                        if (el.hasAttribute('data-count')) animateCount(el);
+                    });
+                }, { threshold: 0.12 });
+                targets.forEach(el => io.observe(el));
+            } else {
+                targets.forEach(el => { el.classList.remove('rv'); el.classList.add('in'); if (el.hasAttribute('data-count')) animateCount(el); });
             }
+
+            const header = document.getElementById('site-header');
+            const bar = document.getElementById('scroll-progress');
+            const toTop = document.getElementById('to-top');
+            const photoBg = document.getElementById('vps-swift-photo-bg');
+            let ticking = false;
+            const onScroll = () => {
+                ticking = false;
+                const y = window.scrollY || 0;
+                const h = document.documentElement.scrollHeight - window.innerHeight;
+                if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
+                if (header) header.classList.toggle('scrolled', y > 20);
+                if (toTop) toTop.classList.toggle('show', y > 600);
+                if (photoBg) photoBg.style.setProperty('--py', String(Math.min(y * 0.04, 20)));
+                if (currentView === 'home') spyNav();
+            };
+            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+            onScroll();
+
             document.addEventListener('mousemove', e => {
                 const c = e.target.closest ? e.target.closest('.nova-card') : null;
                 if (!c) return;
@@ -2849,14 +3058,14 @@
             });
             document.addEventListener('click', e => {
                 const b = e.target.closest ? e.target.closest('.accent-btn') : null;
-                if (!b) return;
+                if (!b || b.id === 'to-top') return;
                 const r = b.getBoundingClientRect();
                 const size = Math.max(r.width, r.height);
-                const sp = document.createElement('span');
-                sp.className = 'ripple';
-                sp.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-                b.appendChild(sp);
-                setTimeout(() => sp.remove(), 650);
+                const sp2 = document.createElement('span');
+                sp2.className = 'ripple';
+                sp2.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+                b.appendChild(sp2);
+                setTimeout(() => sp2.remove(), 650);
             });
         }
 
