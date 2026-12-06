@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Cloud — High-Performance NVMe VPS &amp; NVIDIA GPU Hosting</title>
+    <title>Nova Cloud | NVMe VPS &amp; GPU Hosting</title>
+    <meta name="description" content="High-performance NVMe VPS and NVIDIA GPU cloud servers in India, USA, Taiwan and Germany with full root access and 24/7 ticket support.">
+    <meta name="theme-color" content="#050811">
+    <meta property="og:title" content="Nova Cloud | NVMe VPS &amp; GPU Hosting">
+    <meta property="og:description" content="Ryzen 9, EPYC and NVIDIA GPU cloud servers with full root access and 24/7 support.">
+    <meta property="og:type" content="website">
+    <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H33z' fill='white'/%3E%3C/svg%3E">
+    <link id="site-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H33z' fill='white'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -406,6 +413,49 @@
         @keyframes shimmer { to { transform: translateX(100%); } }
 
         @media (max-width: 640px) { #ai-fab span { display: none; } #cursor-glow { display: none; } }
+    
+        /* ===== Upgrade 5: navbar, nav pill, glow borders ===== */
+        @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes spinAng { to { --ang: 360deg; } }
+        @keyframes menuIn { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+
+        #site-header { position: sticky; transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        #site-header.hide { transform: translateY(-100%); }
+        #site-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; opacity: .6; pointer-events: none; background: linear-gradient(90deg, transparent, var(--nova-accent), #22d3ee, #818cf8, transparent); background-size: 200% 100%; animation: gradShift 7s linear infinite; }
+
+        #site-header nav { position: relative; }
+        #site-header nav .nav-btn { position: relative; z-index: 1; white-space: nowrap; padding-left: .8rem; padding-right: .8rem; }
+        #site-header nav .nav-btn.bg-white\/\[0\.07\] { background: transparent !important; color: #fff !important; }
+        #site-header nav .nav-btn:hover { color: #fff; }
+        #nav-pill { position: absolute; left: 0; top: 50%; height: 36px; margin-top: -18px; border-radius: .8rem; width: 0; opacity: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.10); box-shadow: 0 0 18px rgba(63,209,106,.12); transition: transform .4s cubic-bezier(.22, 1, .36, 1), width .4s cubic-bezier(.22, 1, .36, 1), opacity .25s ease; }
+
+        .hdr-btn { gap: .4rem; height: 38px; padding: 0 .75rem; border-radius: .8rem; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); color: #e2e8f0; transition: background .2s ease, transform .15s ease, border-color .2s ease; white-space: nowrap; }
+        .hdr-btn:hover { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18); transform: translateY(-1px); }
+
+        html, body { overflow-x: clip; }
+        #user-menu { animation: menuIn .22s ease; background: #070b16 !important; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+        #palette-box, #compare-modal .panel-mock { background: #070b16 !important; }
+        .menu-item { width: 100%; text-align: left; padding: .6rem .75rem; border-radius: .7rem; font-size: 12px; color: #cbd5e1; gap: .7rem; transition: background .15s ease, color .15s ease, padding-left .15s ease; }
+        .menu-item:hover { background: rgba(255,255,255,.08); color: #fff; padding-left: 1rem; }
+        .menu-item i { width: 16px; text-align: center; }
+
+        .glow-border { position: relative; }
+        .glow-border::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+            background: conic-gradient(from var(--ang), transparent 0 62%, var(--nova-accent), #22d3ee, #818cf8, transparent 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: spinAng 6s linear infinite; }
+
+        #announce-bar { max-height: 90px; transition: max-height .4s ease, opacity .3s ease; position: relative; }
+        #announce-bar.announce-hide { max-height: 0; opacity: 0; overflow: hidden; border-width: 0; }
+
+        #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .7; }
+        .fav-btn { width: 40px; flex-shrink: 0; border-radius: .75rem; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #94a3b8; transition: all .2s ease; }
+        .fav-btn:hover { color: #fb7185; background: rgba(255,255,255,.12); }
+        .fav-btn.on { color: #fb7185; background: rgba(251,113,133,.14); border-color: rgba(251,113,133,.35); }
+        .fav-btn.on i { animation: heartPop .35s ease; }
+        @keyframes heartPop { 0% { transform: scale(.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+        .chip-toggle { display: inline-flex; align-items: center; gap: .4rem; padding: 0 .9rem; border-radius: .75rem; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #cbd5e1; font-weight: 600; transition: all .2s ease; white-space: nowrap; }
+        .chip-toggle.on { color: #fb7185; background: rgba(251,113,133,.12); border-color: rgba(251,113,133,.35); }
     </style>
 </head>
 <body class="nova-grid-bg min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
@@ -429,7 +479,7 @@
     <div id="custom-bg-layer"></div>
 
     <!-- Splash -->
-    <div id="splash" aria-hidden="true"><div class="sp-logo accent-btn"><i class="fa-solid fa-bolt"></i></div><div class="font-display font-bold text-white tracking-tight">NOVA <span class="accent-text">CLOUD</span></div><div class="sp-bar"><i></i></div></div>
+    <div id="splash" aria-hidden="true"><div id="splash-logo" class="sp-logo accent-btn overflow-hidden"><i class="fa-solid fa-bolt"></i></div><div class="font-display font-bold text-white tracking-tight">NOVA <span class="accent-text">CLOUD</span></div><div class="sp-bar"><i></i></div></div>
     <div id="cursor-glow" aria-hidden="true"></div>
 
     <!-- AI floating button -->
@@ -473,13 +523,14 @@
     <div id="toast-container" class="fixed bottom-5 left-5 z-[120] flex flex-col gap-2 max-w-sm"></div>
 
     <!-- Top Announcement Bar -->
-    <div class="relative z-20 border-b border-white/[0.07] bg-surface-950/90 backdrop-blur-md">
+    <div id="announce-bar" class="relative z-20 border-b border-white/[0.07] bg-surface-950/90 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-2 text-center text-xs text-slate-300">
             <span class="inline-flex items-center gap-1.5 font-mono text-[11px] accent-text font-semibold">
                 <i class="fa-solid fa-sparkles"></i>
                 <span id="top-announcement-text">Use code NOVA10 • Instant NVMe VPS &amp; NVIDIA GPU Cloud across India, USA, Taiwan &amp; Germany</span>
             </span>
             <button type="button" onclick="switchView('home', 'plans-section')" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-4">View plans →</button>
+            <button type="button" onclick="document.getElementById('announce-bar').classList.add('announce-hide')" aria-label="Close announcement" class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-500 hover:text-white hover:bg-white/10 transition"><i class="fa-solid fa-xmark text-[10px]"></i></button>
         </div>
     </div>
 
@@ -493,52 +544,57 @@
                 </div>
                 <div class="leading-tight">
                     <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white">NOVA <span class="accent-text">CLOUD</span></div>
-                    <div class="text-[10px] font-mono text-slate-400 hidden sm:block">NVME &amp; GPU INFRASTRUCTURE</div>
+                    <div class="text-[10px] font-mono text-slate-400 hidden 2xl:block">NVME &amp; GPU INFRASTRUCTURE</div>
                 </div>
             </button>
 
             <!-- Center Links -->
-            <nav class="hidden md:flex items-center gap-1 text-xs font-medium">
-                <button type="button" id="nav-home" onclick="switchView('home')" class="nav-btn px-3 py-2 rounded-xl bg-white/[0.07] text-white transition">Home</button>
-                <button type="button" onclick="switchView('home', 'services-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Services</button>
-                <button type="button" onclick="switchView('home', 'plans-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Pricing</button>
-                <button type="button" onclick="switchView('home', 'estimator-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Estimator</button>
-                <button type="button" onclick="switchView('home', 'reviews-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Reviews</button>
-                <button type="button" onclick="switchView('home', 'faq-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">FAQ</button>
-                <button type="button" id="nav-dashboard" onclick="switchView('dashboard')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">My Panel</button>
-                <button type="button" id="nav-admin" onclick="switchView('admin')" class="nav-btn hidden px-3 py-2 rounded-xl text-amber-300 hover:text-amber-200 transition">Admin Panel</button>
+            <nav class="hidden xl:flex items-center gap-0.5 text-xs font-medium">
+                <span id="nav-pill" aria-hidden="true"></span>
+                <button type="button" id="nav-home" onclick="switchView('home')" class="nav-btn py-2 rounded-xl bg-white/[0.07] text-white transition">Home</button>
+                <button type="button" onclick="switchView('home', 'services-section')" class="nav-btn py-2 rounded-xl text-slate-400 hover:text-white transition">Services</button>
+                <button type="button" onclick="switchView('home', 'plans-section')" class="nav-btn py-2 rounded-xl text-slate-400 hover:text-white transition">Pricing</button>
+                <button type="button" onclick="switchView('home', 'estimator-section')" class="nav-btn py-2 rounded-xl text-slate-400 hover:text-white transition">Estimator</button>
+                <button type="button" onclick="switchView('home', 'reviews-section')" class="nav-btn py-2 rounded-xl text-slate-400 hover:text-white transition">Reviews</button>
+                <button type="button" onclick="switchView('home', 'faq-section')" class="nav-btn py-2 rounded-xl text-slate-400 hover:text-white transition">FAQ</button>
             </nav>
 
             <!-- Right Actions -->
             <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openPalette()" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs text-slate-400 hover:text-white transition"><i class="fa-solid fa-magnifying-glass"></i>Search<kbd>Ctrl K</kbd></button>
-                <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 text-xs font-semibold transition">
-                    <i class="fa-brands fa-discord"></i>
-                    <span>Discord</span>
-                </a>
-                <button type="button" onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-white transition">
-                    <i class="fa-solid fa-cart-shopping accent-text"></i>
-                    <span class="hidden sm:inline">Cart</span>
-                    <span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-mono text-[10px] font-bold">0</span>
-                </button>
-                <button type="button" onclick="openTicketModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-cyan-300 transition">
-                    <i class="fa-solid fa-ticket"></i>
-                    <span class="hidden sm:inline">Ticket</span>
-                </button>
-                <button type="button" onclick="openAuthModal('login')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl accent-btn text-xs font-bold shadow-md transition">
-                    <i class="fa-solid fa-user"></i>
-                    <span id="auth-btn-label">Sign in</span>
-                </button>
-                <button type="button" id="logout-btn" onclick="logoutUser()" title="Sign out" class="hidden w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 flex items-center justify-center text-xs transition">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </button>
+                <button type="button" onclick="openPalette()" title="Search (Ctrl K)" class="hdr-btn hidden sm:inline-flex items-center justify-center"><i class="fa-solid fa-magnifying-glass"></i><span class="hidden 2xl:inline text-slate-400">Search</span><kbd class="hidden 2xl:inline">Ctrl K</kbd></button>
+                <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" title="Discord" class="hdr-btn hidden sm:inline-flex items-center justify-center !bg-indigo-500/15 !border-indigo-400/25 !text-indigo-300"><i class="fa-brands fa-discord text-sm"></i><span class="hidden 2xl:inline">Discord</span></a>
+                <button type="button" onclick="toggleCartDrawer(true)" class="hdr-btn inline-flex items-center justify-center"><i class="fa-solid fa-cart-shopping accent-text"></i><span class="hidden sm:inline">Cart</span><span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-mono text-[10px] font-bold">0</span></button>
+                <button type="button" onclick="openTicketModal()" title="Support tickets" class="hdr-btn hidden sm:inline-flex items-center justify-center !text-cyan-300"><i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Ticket</span></button>
+                <div class="relative" id="user-wrap">
+                    <button type="button" id="auth-btn" onclick="handleAuthBtn()" class="accent-btn inline-flex items-center gap-2 h-[38px] px-3 rounded-xl text-xs font-bold shadow-md">
+                        <span id="auth-avatar" class="hidden w-6 h-6 rounded-lg bg-black/25 items-center justify-center font-display text-[12px]">S</span>
+                        <i id="auth-user-icon" class="fa-solid fa-user"></i>
+                        <span id="auth-btn-label" class="max-w-[90px] truncate">Sign in</span>
+                        <i id="auth-chevron" class="hidden fa-solid fa-chevron-down text-[9px] opacity-70"></i>
+                    </button>
+                    <div id="user-menu" class="hidden absolute right-0 top-[calc(100%+12px)] w-64 panel-mock p-2 z-50">
+                        <div class="px-3 py-3 mb-1 border-b border-white/[0.08]">
+                            <div id="um-name" class="font-display font-bold text-white text-sm truncate">Guest</div>
+                            <div id="um-email" class="text-[11px] text-slate-400 truncate">-</div>
+                            <span id="um-role" class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-white/[0.07] text-[10px] font-mono uppercase text-slate-300">customer</span>
+                        </div>
+                        <button type="button" id="nav-dashboard" onclick="toggleUserMenu(false); switchView('dashboard')" class="menu-item flex items-center"><i class="fa-solid fa-gauge accent-text"></i>My Panel</button>
+                        <button type="button" id="nav-admin" onclick="toggleUserMenu(false); switchView('admin')" class="menu-item hidden items-center !text-amber-300"><i class="fa-solid fa-shield-halved"></i>Admin Panel</button>
+                        <button type="button" onclick="toggleUserMenu(false); openTicketModal()" class="menu-item flex items-center"><i class="fa-solid fa-ticket text-cyan-400"></i>Support tickets</button>
+                        <button type="button" onclick="toggleUserMenu(false); toggleCartDrawer(true)" class="menu-item flex items-center"><i class="fa-solid fa-cart-shopping text-indigo-300"></i>My cart</button>
+                        <div class="my-1 border-t border-white/[0.08]"></div>
+                        <button type="button" onclick="toggleUserMenu(false); logoutUser()" class="menu-item flex items-center !text-rose-300"><i class="fa-solid fa-right-from-bracket"></i>Sign out</button>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- Mobile Quick Bar -->
-        <div class="md:hidden border-t border-white/[0.06] px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+        <div class="xl:hidden border-t border-white/[0.06] px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px]">
             <button type="button" onclick="switchView('home')" class="px-2.5 py-1 rounded-lg bg-white/[0.07] text-white shrink-0">Home</button>
-            <button type="button" onclick="switchView('home', 'plans-section')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">Plans</button>
+            <button type="button" onclick="switchView('home', 'services-section')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">Services</button>
+            <button type="button" onclick="switchView('home', 'plans-section')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">Pricing</button>
+            <button type="button" onclick="switchView('home', 'faq-section')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">FAQ</button>
             <button type="button" onclick="switchView('home', 'estimator-section')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">Estimator</button>
             <button type="button" onclick="switchView('dashboard')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">My Panel</button>
             <button type="button" id="nav-admin-mobile" onclick="switchView('admin')" class="hidden px-2.5 py-1 rounded-lg text-amber-300 shrink-0">Admin</button>
@@ -552,6 +608,7 @@
             <!-- Hero Section -->
             <div id="hero" class="no-reveal relative">
                 <div class="hero-grid-bg"></div>
+                <canvas id="hero-canvas" aria-hidden="true"></canvas>
                 <div class="hero-orb hero-orb-a"></div><div class="hero-orb hero-orb-b"></div>
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-4 sm:py-8">
                     <div class="lg:col-span-7 space-y-6">
@@ -560,7 +617,7 @@
                             <span id="hero-special-badge">Launch Offer: Instant NVMe &amp; NVIDIA GPU Deployment</span>
                         </div>
                         <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
-                            Fast cloud servers for <span class="grad-text" id="typed-word">game servers</span><span class="caret" aria-hidden="true"></span>
+                            Fast cloud servers for<br><span class="grad-text" id="typed-word" style="display:inline-block;min-height:1.1em;vertical-align:bottom">game servers</span><span class="caret" aria-hidden="true"></span>
                         </h1>
                         <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
                             Ryzen 9, EPYC and NVIDIA GPU cloud servers in India, USA, Taiwan and Germany. Full root access, NVMe storage and a real support team behind every ticket.
@@ -580,7 +637,7 @@
 
                     <!-- Live panel mockup -->
                     <div class="lg:col-span-5 relative hidden sm:block">
-                        <div class="panel-mock float-a p-5 space-y-4">
+                        <div class="panel-mock glow-border float-a p-5 space-y-4">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2 text-xs font-semibold text-white"><i class="fa-solid fa-server accent-text"></i>Server health</div>
                                 <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-300"><span class="live-dot"></span>Online</span>
@@ -653,6 +710,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-3 text-xs">
                         <div class="relative flex-1"><i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i><input id="plan-search" type="text" oninput="planFilter.q = this.value; renderLocationPlans()" placeholder="Filter plans, e.g. 8GB, Ryzen, NVMe..." class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white"></div>
+                        <button type="button" id="fav-filter" onclick="toggleFavFilter()" class="chip-toggle"><i class="fa-solid fa-heart"></i>Saved <b id="fav-count">0</b></button>
                         <select id="plan-sort" onchange="planFilter.sort = this.value; renderLocationPlans()" class="px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-slate-200"><option value="default">Sort: Recommended</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select>
                     </div>
                     <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
@@ -812,7 +870,7 @@
             </div>
 
             <!-- Closing CTA -->
-            <div class="no-reveal cta-band rounded-3xl p-8 sm:p-12 text-center space-y-5">
+            <div class="no-reveal cta-band glow-border rounded-3xl p-8 sm:p-12 text-center space-y-5">
                 <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white">Ready to deploy your server?</h2>
                 <p class="text-sm text-slate-300 max-w-xl mx-auto">Pick a plan in under a minute, or talk to our team on Discord if you need help choosing.</p>
                 <div class="flex flex-wrap justify-center gap-3">
@@ -1274,7 +1332,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 md:grid-cols-12 gap-10 text-xs text-slate-400">
             <div class="col-span-2 md:col-span-4 space-y-4">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl accent-btn flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
+                    <div id="footer-logo-wrap" class="w-10 h-10 rounded-xl accent-btn flex items-center justify-center overflow-hidden"><i class="fa-solid fa-bolt"></i></div>
                     <div class="font-display font-bold text-lg text-white">NOVA <span class="accent-text">CLOUD</span></div>
                 </div>
                 <p class="max-w-xs leading-relaxed">NVMe VPS and NVIDIA GPU cloud servers with full root access and 24/7 ticket support.</p>
@@ -1634,6 +1692,16 @@
                 }
             }
 
+            const logoOk = /^https?:\/\//i.test((b.logoUrl || '').trim());
+            const fav = document.getElementById('site-favicon');
+            if (fav && logoOk) { fav.removeAttribute('type'); fav.href = b.logoUrl.trim(); }
+            const apple = document.getElementById('site-apple-icon');
+            if (apple && logoOk) apple.href = b.logoUrl.trim();
+            ['footer-logo-wrap', 'splash-logo'].forEach(id => {
+                const w = document.getElementById(id);
+                if (!w) return;
+                w.innerHTML = logoOk ? `<img src="${escapeHtml(b.logoUrl.trim())}" alt="Logo" class="w-full h-full object-cover" onerror="this.remove()">` : '<i class="fa-solid fa-bolt"></i>';
+            });
             const logoWrap = document.getElementById('brand-logo-wrap');
             if (logoWrap) {
                 if (b.logoUrl && b.logoUrl.trim()) {
@@ -1672,12 +1740,14 @@
         function nowTime() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
         function updateNavActive(view) {
+            document.querySelectorAll('#site-header nav .nav-btn').forEach(b => b.classList.remove('bg-white/[0.07]'));
             const key = view === 'plan' ? 'home' : view;
             const map = { home: 'nav-home', dashboard: 'nav-dashboard', admin: 'nav-admin' };
             ['nav-home', 'nav-dashboard', 'nav-admin'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('bg-white/[0.07]', map[key] === id);
             });
+            if (key === 'home') spyNav(); else syncNavPill();
         }
 
         function switchView(viewName, scrollTargetId = null) {
@@ -1853,6 +1923,7 @@
                     <div class="flex gap-2">
                         <button type="button" onclick="event.stopPropagation(); openPlanPage('${loc.id}', '${plan.id}')" class="flex-1 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white transition"><i class="fa-solid fa-circle-info mr-1.5 text-cyan-400"></i>View Details</button>
                         <button type="button" data-cmp="${loc.id}|${plan.id}" onclick="event.stopPropagation(); toggleCompare('${loc.id}', '${plan.id}')" title="Add to compare" class="cmp-btn ${isCompared(loc.id, plan.id) ? 'on' : ''}"><i class="fa-solid fa-scale-balanced text-xs"></i></button>
+                        <button type="button" data-fav="${loc.id}|${plan.id}" onclick="event.stopPropagation(); toggleFav('${loc.id}', '${plan.id}')" title="Save plan" class="fav-btn ${isFav(loc.id, plan.id) ? 'on' : ''}"><i class="fa-solid fa-heart text-xs"></i></button>
                     </div>
                     <button type="button" onclick="event.stopPropagation(); triggerPlanShine(this.closest('.plan-card-interactive')); addPlanToCart('${loc.id}', '${plan.id}')" class="w-full py-2.5 rounded-xl accent-btn text-xs font-bold transition">
                         <i class="fa-solid fa-cart-plus mr-1.5"></i>Add to Cart
@@ -1860,6 +1931,7 @@
                 </div>
             `).join('');
             updateCompareUi();
+            updateFavUi();
         }
 
         function triggerPlanShine(cardEl) {
@@ -2285,6 +2357,7 @@
                 adminNav?.classList.add('hidden');
                 logoutBtn?.classList.add('hidden');
             }
+            syncUserMenu();
         }
 
         function logoutUser() {
@@ -3058,6 +3131,10 @@
                 </div>
                 <button type="button" onclick="addPlanToCart('${loc.id}', '${plan.id}', ${planPage.termIdx})" class="w-full py-3 rounded-xl accent-btn text-xs font-bold"><i class="fa-solid fa-cart-plus mr-1.5"></i>Add to Cart</button>
                 <button type="button" onclick="askAboutPlan()" class="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white transition"><i class="fa-solid fa-ticket mr-1.5 text-cyan-400"></i>Ask about this plan</button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-fav="${loc.id}|${plan.id}" onclick="toggleFav('${loc.id}', '${plan.id}')" class="fav-btn !w-full py-2.5 text-xs font-semibold ${isFav(loc.id, plan.id) ? 'on' : ''}"><i class="fa-solid fa-heart mr-1.5"></i>Save</button>
+                    <button type="button" onclick="copyPlanLink()" class="py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-slate-200 transition"><i class="fa-solid fa-link mr-1.5"></i>Copy link</button>
+                </div>
                 <p class="text-[11px] text-slate-500 leading-relaxed">Checkout creates a ticket with your order. Mention your preferred OS there and our team will confirm provisioning.</p>`;
         }
 
@@ -3290,17 +3367,19 @@
                 if (el && el.getBoundingClientRect().top <= mid) active = i;
             });
             btns.slice(0, 6).forEach((b, i) => b.classList.toggle('bg-white/[0.07]', i === active));
+            syncNavPill();
         }
 
         
         /* ===================== Plan filter + compare ===================== */
-        let planFilter = { q: '', sort: 'default' };
+        let planFilter = { q: '', sort: 'default', fav: false };
         let compareList = [];
 
         function visiblePlans(loc) {
             let list = loc.plans.slice();
             const q = planFilter.q.trim().toLowerCase();
             if (q) list = list.filter(p => [p.name, p.ram, p.cpu, p.storage, p.net].join(' ').toLowerCase().includes(q));
+            if (planFilter.fav) list = list.filter(p => isFav(loc.id, p.id));
             if (planFilter.sort === 'asc') list.sort((a, b) => a.price - b.price);
             if (planFilter.sort === 'desc') list.sort((a, b) => b.price - a.price);
             return list;
@@ -3464,7 +3543,140 @@
             setTimeout(tick, 1800);
         }
 
+        
+        /* ===================== Header: nav pill + user menu ===================== */
+        function syncNavPill() {
+            const nav = document.querySelector('#site-header nav');
+            const pill = document.getElementById('nav-pill');
+            if (!nav || !pill) return;
+            const a = Array.from(nav.querySelectorAll('.nav-btn')).find(b => b.classList.contains('bg-white/[0.07]'));
+            if (!a || nav.offsetWidth === 0) { pill.style.opacity = '0'; return; }
+            pill.style.opacity = '1';
+            pill.style.width = a.offsetWidth + 'px';
+            pill.style.transform = `translateX(${a.offsetLeft}px)`;
+        }
+
+        function handleAuthBtn() {
+            if (!appState.currentUser) { openAuthModal('login'); return; }
+            toggleUserMenu();
+        }
+
+        function toggleUserMenu(force) {
+            const m = document.getElementById('user-menu');
+            if (!m) return;
+            const open = force === undefined ? m.classList.contains('hidden') : force;
+            m.classList.toggle('hidden', !open);
+            if (open) { m.style.animation = 'none'; void m.offsetWidth; m.style.animation = ''; }
+            document.getElementById('auth-chevron')?.style.setProperty('transform', open ? 'rotate(180deg)' : '');
+        }
+
+        function syncUserMenu() {
+            const u = appState.currentUser;
+            const av = document.getElementById('auth-avatar');
+            const ic = document.getElementById('auth-user-icon');
+            const ch = document.getElementById('auth-chevron');
+            if (u) {
+                if (av) { av.textContent = (u.name || u.email || '?').trim().charAt(0).toUpperCase(); av.classList.remove('hidden'); av.classList.add('flex'); }
+                ic?.classList.add('hidden'); ch?.classList.remove('hidden');
+                const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                set('um-name', u.name); set('um-email', u.email); set('um-role', u.role === 'admin' ? 'admin' : 'customer');
+            } else {
+                if (av) { av.classList.add('hidden'); av.classList.remove('flex'); }
+                ic?.classList.remove('hidden'); ch?.classList.add('hidden');
+                toggleUserMenu(false);
+            }
+            requestAnimationFrame(syncNavPill);
+        }
+
+        /* ===================== Saved plans ===================== */
+        let favSet = new Set();
+        try { favSet = new Set(JSON.parse(localStorage.getItem('nova_favs') || '[]')); } catch (e) {}
+        function isFav(locId, planId) { return favSet.has(`${locId}|${planId}`); }
+        function saveFavs() { try { localStorage.setItem('nova_favs', JSON.stringify([...favSet])); } catch (e) {} }
+        function updateFavUi() {
+            document.querySelectorAll('[data-fav]').forEach(b => b.classList.toggle('on', favSet.has(b.dataset.fav)));
+            const c = document.getElementById('fav-count'); if (c) c.textContent = String(favSet.size);
+            document.getElementById('fav-filter')?.classList.toggle('on', planFilter.fav);
+        }
+        function toggleFav(locId, planId) {
+            const k = `${locId}|${planId}`;
+            if (favSet.has(k)) { favSet.delete(k); showToast('Removed from saved plans.', 'info'); }
+            else { favSet.add(k); showToast('Plan saved. Use the Saved filter to find it fast.', 'success'); }
+            saveFavs(); updateFavUi();
+            if (planFilter.fav) renderLocationPlans();
+        }
+        function toggleFavFilter() { planFilter.fav = !planFilter.fav; renderLocationPlans(); updateFavUi(); }
+        function copyPlanLink() {
+            const url = location.href;
+            const done = () => showToast('Plan link copied to clipboard.', 'success');
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => showToast(url, 'info'));
+            else showToast(url, 'info');
+        }
+
+        /* ===================== Hero particles + magnetic buttons ===================== */
+        function startParticles() {
+            const cv = document.getElementById('hero-canvas');
+            if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ctx = cv.getContext('2d');
+            let W = 0, H = 0, pts = [], visible = true;
+            const hex = (getComputedStyle(document.documentElement).getPropertyValue('--nova-accent') || '#3fd16a').trim();
+            const rgb = /^#([0-9a-f]{6})$/i.test(hex) ? [0, 2, 4].map(i => parseInt(hex.slice(1 + i, 3 + i), 16)) : [63, 209, 106];
+            const resize = () => {
+                const r = cv.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const n = W < 700 ? 22 : 46;
+                pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: 1 + Math.random() * 1.6 }));
+            };
+            resize();
+            window.addEventListener('resize', resize);
+            if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+            (function frame() {
+                if (visible) {
+                    ctx.clearRect(0, 0, W, H);
+                    for (let i = 0; i < pts.length; i++) {
+                        const p = pts[i];
+                        p.x += p.vx; p.y += p.vy;
+                        if (p.x < 0 || p.x > W) p.vx *= -1;
+                        if (p.y < 0 || p.y > H) p.vy *= -1;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = `rgba(${rgb},.75)`; ctx.fill();
+                        for (let j = i + 1; j < pts.length; j++) {
+                            const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+                            if (d < 12100) { ctx.strokeStyle = `rgba(${rgb},${(1 - d / 12100) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+                        }
+                    }
+                }
+                requestAnimationFrame(frame);
+            })();
+        }
+
+        function setupMagnetic() {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.querySelectorAll('#hero .accent-btn, .cta-band .accent-btn').forEach(b => {
+                b.addEventListener('mousemove', e => {
+                    const r = b.getBoundingClientRect();
+                    b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px, ${((e.clientY - r.top) / r.height - .5) * 8}px)`;
+                });
+                b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+            });
+        }
+
+        function setupHeaderUi() {
+            document.addEventListener('click', e => {
+                const w = document.getElementById('user-wrap');
+                if (w && !w.contains(e.target)) toggleUserMenu(false);
+            });
+            window.addEventListener('resize', syncNavPill);
+            window.addEventListener('load', () => { syncNavPill(); setTimeout(syncNavPill, 300); });
+            setTimeout(syncNavPill, 120);
+            startParticles();
+            setupMagnetic();
+            updateFavUi();
+            syncUserMenu();
+        }
+
         function setupMotion() {
+            setupHeaderUi();
             startTyped();
             updateCompareUi();
             const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -3498,7 +3710,7 @@
                 const pal = document.getElementById('palette');
                 const open = pal && !pal.classList.contains('hidden');
                 if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open ? closePalette() : openPalette(); return; }
-                if (e.key === 'Escape') { closePalette(); closeCompare(); return; }
+                if (e.key === 'Escape') { closePalette(); closeCompare(); toggleUserMenu(false); return; }
                 if (!open) return;
                 if (e.key === 'ArrowDown') { e.preventDefault(); palSel = Math.min(palItems.length - 1, palSel + 1); renderPalette(); document.querySelector('#palette-list .sel')?.scrollIntoView({ block: 'nearest' }); }
                 if (e.key === 'ArrowUp') { e.preventDefault(); palSel = Math.max(0, palSel - 1); renderPalette(); document.querySelector('#palette-list .sel')?.scrollIntoView({ block: 'nearest' }); }
@@ -3556,7 +3768,14 @@
                 const y = window.scrollY || 0;
                 const h = document.documentElement.scrollHeight - window.innerHeight;
                 if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
-                if (header) header.classList.toggle('scrolled', y > 20);
+                if (header) {
+                    header.classList.toggle('scrolled', y > 20);
+                    const last = window.__lastY || 0;
+                    const menuOpen = !document.getElementById('user-menu')?.classList.contains('hidden');
+                    if (y > 520 && y > last + 6 && !menuOpen) header.classList.add('hide');
+                    else if (y < last - 6 || y < 520) header.classList.remove('hide');
+                    window.__lastY = y;
+                }
                 if (toTop) toTop.classList.toggle('show', y > 600);
                 if (photoBg) photoBg.style.setProperty('--py', String(Math.min(y * 0.04, 20)));
                 if (currentView === 'home') spyNav();
