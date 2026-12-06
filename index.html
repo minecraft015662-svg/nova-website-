@@ -201,6 +201,62 @@
             border-radius: 0.85rem;
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
+    
+        /* ===== Upgrade: animations & polish ===== */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        @keyframes floaty { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-18px) scale(1.06); } }
+        @keyframes gradShift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+        @keyframes rippleAnim { to { transform: scale(3.2); opacity: 0; } }
+        @keyframes popIn { 0% { opacity: 0; transform: scale(.94); } 100% { opacity: 1; transform: none; } }
+
+        .view-enter { animation: fadeUp .45s cubic-bezier(.22, 1, .36, 1) backwards; }
+        .stagger-in { animation: fadeUp .5s cubic-bezier(.22, 1, .36, 1) backwards; }
+        .pop-in { animation: popIn .3s ease backwards; }
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
+        .reveal.in { opacity: 1; transform: none; }
+        #toast-container > div { animation: toastIn .3s ease both; }
+
+        .grad-text {
+            background: linear-gradient(90deg, #34d399, #22d3ee, #818cf8, #34d399);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent;
+            animation: gradShift 6s linear infinite;
+        }
+        .hero-orb { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; animation: floaty 9s ease-in-out infinite; }
+        .hero-orb-a { width: 260px; height: 260px; right: -60px; top: -60px; background: rgba(16, 185, 129, .28); }
+        .hero-orb-b { width: 220px; height: 220px; right: 18%; bottom: -90px; background: rgba(99, 102, 241, .3); animation-delay: -4s; }
+
+        .nova-card { position: relative; }
+        .nova-card::before {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+            background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, .13), transparent 60%);
+            transition: opacity .25s ease;
+        }
+        .nova-card:hover::before { opacity: 1; }
+
+        .accent-btn { position: relative; overflow: hidden; transition: transform .15s ease, filter .2s ease, box-shadow .2s ease; }
+        .accent-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(16, 185, 129, .25); }
+        .accent-btn:active { transform: scale(.97); }
+        .ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .45); transform: scale(0); animation: rippleAnim .6s ease-out; pointer-events: none; }
+
+        .feature-tile { transition: transform .25s ease, border-color .25s ease; }
+        .feature-tile:hover { transform: translateY(-4px); border-color: rgba(16, 185, 129, .4); }
+        .feature-tile i { transition: transform .3s ease; }
+        .feature-tile:hover i { transform: scale(1.18) rotate(-6deg); }
+
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .switch .slider { position: absolute; inset: 0; background: rgba(255, 255, 255, .14); border-radius: 9999px; transition: .25s; cursor: pointer; }
+        .switch .slider:before { content: ''; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .25s; }
+        .switch input:checked + .slider { background: var(--nova-accent, #10b981); }
+        .switch input:checked + .slider:before { transform: translateX(20px); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
     </style>
 </head>
 <body class="nova-grid-bg min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
@@ -292,7 +348,7 @@
             <button type="button" onclick="switchView('home', 'plans-section')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">Plans</button>
             <button type="button" onclick="switchView('home', 'estimator-section')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">Estimator</button>
             <button type="button" onclick="switchView('dashboard')" class="px-2.5 py-1 rounded-lg text-slate-300 shrink-0">My Panel</button>
-            <button type="button" onclick="switchView('admin')" class="px-2.5 py-1 rounded-lg text-amber-300 shrink-0">Admin</button>
+            <button type="button" id="nav-admin-mobile" onclick="switchView('admin')" class="hidden px-2.5 py-1 rounded-lg text-amber-300 shrink-0">Admin</button>
         </div>
     </header>
 
@@ -301,14 +357,14 @@
         <!-- Home Storefront View -->
         <section id="view-home" class="space-y-16">
             <!-- Hero Section -->
-            <div class="nova-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 relative overflow-hidden">
-                <div class="max-w-3xl space-y-5">
+            <div class="nova-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 relative overflow-hidden"><div class="hero-orb hero-orb-a"></div><div class="hero-orb hero-orb-b"></div>
+                <div class="max-w-3xl space-y-5 relative z-10">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-mono text-emerald-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span id="hero-special-badge">Launch Offer: Instant NVMe &amp; NVIDIA GPU Deployment</span>
                     </div>
                     <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                        Next-Gen <span class="accent-text">Ryzen 9, EPYC &amp; NVIDIA GPU</span> Cloud Servers
+                        Next-Gen <span class="grad-text">Ryzen 9, EPYC &amp; NVIDIA GPU</span> Cloud Servers
                     </h1>
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
                         Deploy dedicated-resource NVMe VPS in Noida, Mumbai, Delhi, Taiwan &amp; Germany or spin up hourly NVIDIA RTX 4090, A100 &amp; H200 GPU instances with full root access and 24/7 ticket support.
@@ -322,6 +378,14 @@
                         </button>
                     </div>
                 </div>
+            </div>
+
+            <!-- Feature strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-bolt text-xl accent-text"></i><div class="font-display font-bold text-sm text-white">Instant Deployment</div><p class="text-[11px] text-slate-400">Servers provisioned fast after your ticket is confirmed.</p></div>
+                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-shield-halved text-xl text-amber-300"></i><div class="font-display font-bold text-sm text-white">DDoS Protection</div><p class="text-[11px] text-slate-400">OVH DDoS Shield on Noida Ryzen plans.</p></div>
+                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-hard-drive text-xl text-indigo-300"></i><div class="font-display font-bold text-sm text-white">NVMe Storage</div><p class="text-[11px] text-slate-400">Fast NVMe SSD across every VPS tier.</p></div>
+                <div class="feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-headset text-xl text-cyan-400"></i><div class="font-display font-bold text-sm text-white">24/7 Ticket Support</div><p class="text-[11px] text-slate-400">Live chat inside every support ticket.</p></div>
             </div>
 
             <!-- Regional Plans Catalog -->
@@ -475,6 +539,7 @@
                         </button>
                     </form>
 
+                    <div id="social-login-box" class="hidden space-y-3"></div>
                     <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3 text-[11px] text-slate-400 leading-relaxed">
                         Protected client &amp; administrator authentication. Use your registered account credentials to access your cloud panel.
                     </div>
@@ -486,6 +551,9 @@
                 </div>
             </div>
         </section>
+
+        <!-- Plan Detail Page -->
+        <section id="view-plan" class="hidden space-y-6"><div id="plan-page-content"></div></section>
 
         <!-- Client Panel View -->
         <section id="view-dashboard" class="hidden space-y-6">
@@ -546,6 +614,9 @@
                     </button>
                     <button type="button" id="adm-side-brand" onclick="switchAdminTab('brand')" class="adm-side-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         <i class="fa-solid fa-paintbrush w-4 text-center"></i><span>Branding, BG &amp; Discord</span>
+                    </button>
+                    <button type="button" id="adm-side-auth" onclick="switchAdminTab('auth')" class="adm-side-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                        <i class="fa-solid fa-key w-4 text-center"></i><span>Login Providers</span>
                     </button>
                     <button type="button" id="adm-side-security" onclick="switchAdminTab('security')" class="adm-side-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         <i class="fa-solid fa-shield-halved w-4 text-center"></i><span>Admin Security</span>
@@ -661,6 +732,13 @@
                     <!-- Section: Customers -->
                     <div id="adm-panel-customers" class="hidden nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3">
                         <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-300">Registered Customers &amp; Admins</h3>
+                        <form onsubmit="adminCreateUser(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs bg-surface-950/70 border border-white/[0.07] rounded-xl p-3">
+                            <input type="text" id="adm-new-user-name" required placeholder="Full name" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                            <input type="text" id="adm-new-user-email" required placeholder="Login ID / email" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                            <input type="text" id="adm-new-user-pass" required minlength="4" placeholder="Password" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white">
+                            <select id="adm-new-user-role" class="px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white"><option value="user">Customer</option><option value="admin">Admin</option></select>
+                            <button type="submit" class="py-2 px-3 rounded-xl accent-btn font-bold"><i class="fa-solid fa-user-plus mr-1"></i>Create User</button>
+                        </form>
                         <div id="admin-users-list" class="space-y-2 text-xs"></div>
                     </div>
 
@@ -668,7 +746,7 @@
                     <div id="adm-panel-tickets" class="hidden nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400">Customer Tickets, Plan Details &amp; Admin Reply</h3>
-                            <button type="button" onclick="clearDemoTickets()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-slate-300">Clear Resolved</button>
+                            <button type="button" onclick="clearDemoTickets()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-slate-300">Clear Closed</button>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                             <div id="admin-tickets-list" class="lg:col-span-5 space-y-2 text-xs"></div>
@@ -722,6 +800,40 @@
                         <div class="flex justify-end">
                             <button type="button" onclick="applyAdminCustomization(true)" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-bold">Save &amp; Apply Branding</button>
                         </div>
+                    </div>
+
+                    <!-- Section: Login Providers -->
+                    <div id="adm-panel-auth" class="hidden nova-card-flat rounded-2xl p-5 border border-white/10 space-y-5">
+                        <div>
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-300">Login Providers &amp; Registration</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Turn sign-in methods on or off. Changes show on the login page instantly.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-surface-950/80 border border-white/[0.07] rounded-xl p-4 text-xs">
+                            <div><div class="font-semibold text-white">Allow new registrations</div><div class="text-slate-400 mt-0.5">When off, only admins can create accounts.</div></div>
+                            <label class="switch"><input type="checkbox" id="adm-auth-register-toggle" onchange="saveAuthSettings(false)"><span class="slider"></span></label>
+                        </div>
+                        <div class="bg-surface-950/80 border border-white/[0.07] rounded-xl p-4 space-y-3 text-xs">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white text-slate-900 flex items-center justify-center"><i class="fa-brands fa-google"></i></span><div><div class="font-semibold text-white">Google Login</div><div id="adm-google-status" class="text-[11px] text-slate-400"></div></div></div>
+                                <label class="switch"><input type="checkbox" id="adm-auth-google-toggle" onchange="saveAuthSettings(false)"><span class="slider"></span></label>
+                            </div>
+                            <input type="text" id="adm-google-client-id" onchange="saveAuthSettings(false)" placeholder="Google OAuth Client ID (xxxx.apps.googleusercontent.com)" class="w-full px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white font-mono">
+                        </div>
+                        <div class="bg-surface-950/80 border border-white/[0.07] rounded-xl p-4 space-y-3 text-xs">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl text-white flex items-center justify-center" style="background:#5865F2"><i class="fa-brands fa-discord"></i></span><div><div class="font-semibold text-white">Discord Login</div><div id="adm-discord-status" class="text-[11px] text-slate-400"></div></div></div>
+                                <label class="switch"><input type="checkbox" id="adm-auth-discord-toggle" onchange="saveAuthSettings(false)"><span class="slider"></span></label>
+                            </div>
+                            <input type="text" id="adm-discord-client-id" onchange="saveAuthSettings(false)" placeholder="Discord Application Client ID" class="w-full px-3 py-2 rounded-xl bg-surface-950 border border-white/10 text-white font-mono">
+                        </div>
+                        <div class="rounded-xl bg-indigo-500/10 border border-indigo-400/25 p-4 text-[11px] text-indigo-100 leading-relaxed space-y-1.5">
+                            <div class="font-semibold">Setup notes</div>
+                            <div>Google: create an OAuth Client ID (Web) and add your site URL under <em>Authorized JavaScript origins</em>.</div>
+                            <div>Discord: create an Application, then add this URL under OAuth2 &rarr; Redirects:</div>
+                            <code id="adm-redirect-uri" class="block px-2.5 py-1.5 rounded-lg bg-black/40 text-emerald-300 font-mono break-all"></code>
+                            <div>Both providers only work when the site is served over http(s), not when opened as a local file.</div>
+                        </div>
+                        <div class="flex justify-end"><button type="button" onclick="saveAuthSettings(true)" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-bold">Save Login Settings</button></div>
                     </div>
 
                     <!-- Section: Admin Security -->
@@ -809,8 +921,9 @@
             <!-- Live Ticket Chat Thread -->
             <div id="ticket-chat-box" class="hidden space-y-3">
                 <div id="ticket-plan-banner" class="rounded-xl bg-indigo-500/10 border border-indigo-400/25 p-3 text-xs text-indigo-200"></div>
+                <div id="ticket-actions" class="flex items-center justify-between gap-2 text-xs"></div>
                 <div id="ticket-messages-feed" class="max-h-64 overflow-y-auto space-y-2 p-3 rounded-2xl bg-surface-950/90 border border-white/[0.07] text-xs"></div>
-                <form onsubmit="handleChatMessageSubmit(event)" class="flex gap-2">
+                <form id="ticket-chat-form" onsubmit="handleChatMessageSubmit(event)" class="flex gap-2">
                     <input type="text" id="ticket-chat-input" required placeholder="Type your reply..." class="flex-1 px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-xs text-white">
                     <button type="submit" class="px-4 py-2.5 rounded-xl accent-btn text-xs font-bold">Send</button>
                 </form>
@@ -1020,6 +1133,7 @@
             selectedAdminTicketId: null,
             authMode: 'login',
             currentUser: null,
+            authSettings: { registerEnabled: true, googleEnabled: true, googleClientId: '', discordEnabled: true, discordClientId: '' },
             branding: { ...DEFAULT_BRANDING },
             cart: [],
             users: [
@@ -1088,7 +1202,10 @@
                     users: appState.users,
                     orders: appState.orders,
                     tickets: appState.tickets,
-                    reviews: appState.reviews
+                    reviews: appState.reviews,
+                    authSettings: appState.authSettings,
+                    currentUserId: appState.currentUser ? appState.currentUser.id : null,
+                    plans: Object.fromEntries(LOCATIONS.map(l => [l.id, l.plans]))
                 };
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
             } catch (err) {
@@ -1108,6 +1225,9 @@
                 if (Array.isArray(parsed.orders)) appState.orders = parsed.orders;
                 if (Array.isArray(parsed.tickets)) appState.tickets = parsed.tickets;
                 if (Array.isArray(parsed.reviews) && parsed.reviews.length) appState.reviews = parsed.reviews;
+                if (parsed.authSettings) appState.authSettings = { ...appState.authSettings, ...parsed.authSettings };
+                if (parsed.plans) LOCATIONS.forEach(l => { if (Array.isArray(parsed.plans[l.id])) l.plans = parsed.plans[l.id]; });
+                if (parsed.currentUserId) appState.currentUser = appState.users.find(u => u.id === parsed.currentUserId) || null;
             } catch (err) {
                 console.warn('Could not hydrate state:', err);
             }
@@ -1171,16 +1291,45 @@
             }, 5000);
         }
 
+        let currentView = 'home';
+        let firstLocRender = true;
+
+        function nowTime() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+
+        function updateNavActive(view) {
+            const key = view === 'plan' ? 'home' : view;
+            const map = { home: 'nav-home', dashboard: 'nav-dashboard', admin: 'nav-admin' };
+            ['nav-home', 'nav-dashboard', 'nav-admin'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('bg-white/[0.07]', map[key] === id);
+            });
+        }
+
         function switchView(viewName, scrollTargetId = null) {
             if (viewName === 'admin' && !isAdminUser()) {
                 openAuthModal('login');
                 showToast('Please sign in with your admin account first.', 'info');
                 return;
             }
+            if (viewName === 'dashboard' && !appState.currentUser) {
+                openAuthModal('login');
+                showToast('Please sign in to open your panel.', 'info');
+                return;
+            }
 
-            ['home', 'auth', 'dashboard', 'admin'].forEach(v => {
-                document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== viewName);
+            currentView = viewName;
+            if (viewName !== 'plan' && /^#\/plan\//.test(location.hash)) {
+                try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+            }
+
+            ['home', 'auth', 'dashboard', 'admin', 'plan'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (!el) return;
+                const show = v === viewName;
+                el.classList.toggle('hidden', !show);
+                if (show) { el.classList.remove('view-enter'); void el.offsetWidth; el.classList.add('view-enter'); }
             });
+            updateNavActive(viewName);
 
             if (viewName === 'dashboard') renderDashboard();
             if (viewName === 'admin') renderAdminPanel();
@@ -1188,7 +1337,7 @@
             if (scrollTargetId) {
                 setTimeout(() => {
                     document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth' });
-                }, 40);
+                }, 60);
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -1197,10 +1346,10 @@
         function renderLocationTabs() {
             const cardsGrid = document.getElementById('location-cards-grid');
             if (cardsGrid) {
-                cardsGrid.innerHTML = LOCATIONS.map(loc => {
+                cardsGrid.innerHTML = LOCATIONS.map((loc, li) => {
                     const active = loc.id === appState.activeLocationId;
                     return `
-                        <button type="button" onclick="selectLocation('${loc.id}'); document.getElementById('plans-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });" class="nova-card text-left rounded-2xl p-4 space-y-3 border ${active ? 'border-emerald-400/70 shadow-lg shadow-emerald-500/10' : 'border-white/10 hover:border-white/25'} transition flex flex-col justify-between">
+                        <button type="button" onclick="selectLocation('${loc.id}'); document.getElementById('plans-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });" style="animation-delay:${li * 70}ms" class="${firstLocRender ? 'stagger-in ' : ''}nova-card text-left rounded-2xl p-4 space-y-3 border ${active ? 'border-emerald-400/70 shadow-lg shadow-emerald-500/10' : 'border-white/10 hover:border-white/25'} transition flex flex-col justify-between">
                             <div class="space-y-3">
                                 <img src="${escapeHtml(loc.photo)}" alt="${escapeHtml(loc.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='https://placehold.co/600x240/0a0f1c/10b981?text=${encodeURIComponent(loc.code || 'NOVA')}';" />
                                 <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
@@ -1253,8 +1402,8 @@
             const grid = document.getElementById('plans-grid');
             if (!grid) return;
 
-            grid.innerHTML = loc.plans.map(plan => `
-                <div onclick="triggerPlanShine(this)" class="nova-card plan-card-interactive rounded-2xl p-4 flex flex-col justify-between space-y-4">
+            grid.innerHTML = loc.plans.map((plan, pi) => `
+                <div onclick="triggerPlanShine(this); openPlanPageDelayed('${loc.id}', '${plan.id}')" style="animation-delay:${Math.min(pi, 12) * 45}ms" class="stagger-in nova-card plan-card-interactive rounded-2xl p-4 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <img src="${escapeHtml(plan.photo || loc.photo)}" alt="${escapeHtml(plan.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='https://placehold.co/600x240/0a0f1c/10b981?text=VPS+Node';" />
                         <div class="flex items-start justify-between gap-2">
@@ -1274,8 +1423,9 @@
                             <li><i class="fa-solid fa-shield-halved w-4 text-amber-300"></i> ${escapeHtml(plan.net)}</li>
                         </ul>
                     </div>
+                    <button type="button" onclick="event.stopPropagation(); openPlanPage('${loc.id}', '${plan.id}')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white transition"><i class="fa-solid fa-circle-info mr-1.5 text-cyan-400"></i>View Details</button>
                     <button type="button" onclick="event.stopPropagation(); triggerPlanShine(this.closest('.plan-card-interactive')); addPlanToCart('${loc.id}', '${plan.id}')" class="w-full py-2.5 rounded-xl accent-btn text-xs font-bold transition">
-                        <i class="fa-solid fa-cart-plus mr-1.5"></i>Deploy Plan
+                        <i class="fa-solid fa-cart-plus mr-1.5"></i>Add to Cart
                     </button>
                 </div>
             `).join('');
@@ -1289,30 +1439,32 @@
             setTimeout(() => cardEl.classList.remove('plan-shining'), 820);
         }
 
-        function addPlanToCart(locId, planId) {
+        function addPlanToCart(locId, planId, termIdx = 0, openCart = true) {
             const loc = LOCATIONS.find(l => l.id === locId);
             const plan = loc?.plans.find(p => p.id === planId);
             if (!loc || !plan) return;
+            const t = termsFor(plan)[termIdx] || termsFor(plan)[0];
 
-            const existing = appState.cart.find(item => item.planId === plan.id && item.locId === loc.id);
+            const existing = appState.cart.find(item => item.planId === plan.id && item.locId === loc.id && (item.term || 1) === t.n);
             if (existing) {
                 existing.qty += 1;
             } else {
                 appState.cart.push({
                     locId: loc.id,
                     planId: plan.id,
-                    name: plan.name,
+                    term: t.n,
+                    name: t.n > 1 ? `${plan.name} · ${t.label}` : plan.name,
                     region: loc.city,
                     currency: loc.currency,
-                    price: Number(plan.price),
-                    unit: plan.unit,
+                    price: termTotal(plan, t),
+                    unit: termUnit(plan, t),
                     specs: `${plan.ram} • ${plan.cpu} • ${plan.storage}`,
                     qty: 1
                 });
             }
             persistState();
             renderCartDrawer();
-            toggleCartDrawer(true);
+            if (openCart) toggleCartDrawer(true);
             showToast(`${plan.name} added to deployment cart!`, 'success');
         }
 
@@ -1376,7 +1528,13 @@
                 showToast('Add at least one server plan to your cart first.', 'error');
                 return;
             }
-            const userEmail = appState.currentUser?.email || 'guest@novacloud.io';
+            if (!appState.currentUser) {
+                toggleCartDrawer(false);
+                showToast('Please sign in to place your order.', 'info');
+                openAuthModal('login');
+                return;
+            }
+            const userEmail = appState.currentUser.email;
             const summaryLines = appState.cart.map(i => `${i.qty}x ${i.name} (${i.region}) — ${i.currency}${(i.price * i.qty).toLocaleString('en-IN')}${i.unit}`);
             const subtotal = appState.cart.reduce((s, i) => s + i.price * i.qty, 0);
             const discPct = Math.min(50, Math.max(0, Number(appState.branding.promoDiscount || 0)));
@@ -1389,6 +1547,7 @@
                     planName: `${item.qty}x ${item.name}`,
                     region: item.region,
                     priceLabel: `${item.currency}${(item.price * item.qty).toLocaleString('en-IN')}${item.unit}`,
+                    amount: Math.round(item.price * item.qty * (1 - discPct / 100)),
                     ip: 'Provisioning...',
                     status: 'Pending'
                 });
@@ -1419,6 +1578,11 @@
         }
 
         function openTicketModal(ticketId = null) {
+            if (!appState.currentUser) {
+                showToast('Please sign in to open a support ticket.', 'info');
+                openAuthModal('login');
+                return;
+            }
             const modal = document.getElementById('ticket-modal');
             const newForm = document.getElementById('new-ticket-form');
             const chatBox = document.getElementById('ticket-chat-box');
@@ -1453,19 +1617,87 @@
             document.getElementById('ticket-modal')?.classList.add('hidden');
         }
 
+        function statusPill(status) {
+            const m = {
+                Open: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                Answered: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+                Pending: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                Active: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                Closed: 'bg-slate-500/20 text-slate-300 border-slate-400/30',
+                Resolved: 'bg-slate-500/20 text-slate-300 border-slate-400/30'
+            };
+            return `<span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] border ${m[status] || m.Open}">${escapeHtml(status)}</span>`;
+        }
+
+        function isTicketClosed(t) { return t.status === 'Closed' || t.status === 'Resolved'; }
+
+        function renderTicketActions(ticket) {
+            const box = document.getElementById('ticket-actions');
+            const form = document.getElementById('ticket-chat-form');
+            const closed = isTicketClosed(ticket);
+            const u = appState.currentUser;
+            const canManage = Boolean(u && (u.role === 'admin' || u.email === ticket.userEmail));
+            if (box) {
+                box.innerHTML = `
+                    <div class="flex items-center gap-2">${statusPill(ticket.status)}<span class="text-slate-400">${closed ? 'This ticket is closed.' : 'Issue solved? You can close this ticket.'}</span></div>
+                    ${canManage ? (closed
+                        ? `<button type="button" onclick="reopenTicket('${ticket.id}')" class="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 font-semibold text-white"><i class="fa-solid fa-rotate-left mr-1"></i>Reopen</button>`
+                        : `<button type="button" onclick="closeTicket('${ticket.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 font-semibold text-rose-300"><i class="fa-solid fa-circle-check mr-1"></i>Close Ticket</button>`) : ''}`;
+            }
+            if (form) form.style.display = closed ? 'none' : '';
+            const sub = document.getElementById('ticket-modal-subtitle');
+            if (sub) sub.textContent = `Status: ${ticket.status} • Live Support Thread`;
+        }
+
         function renderTicketChatFeed(ticket) {
             const feed = document.getElementById('ticket-messages-feed');
             if (!feed || !ticket) return;
-            feed.innerHTML = (ticket.messages || []).map(m => `
-                <div class="p-2.5 rounded-xl ${m.sender === 'admin' ? 'bg-indigo-500/15 border border-indigo-400/25 mr-6' : 'bg-emerald-500/15 border border-emerald-400/25 ml-6'}">
-                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-0.5">
-                        <span>${m.sender === 'admin' ? 'Nova Cloud Admin' : 'You'}</span>
-                        <span>${escapeHtml(m.time || '')}</span>
-                    </div>
-                    <div class="text-slate-100">${escapeHtml(m.text)}</div>
-                </div>
-            `).join('');
+            renderTicketActions(ticket);
+            feed.innerHTML = (ticket.messages || []).map(m => {
+                if (m.sender === 'system') {
+                    return `<div class="text-center text-[10px] font-mono text-slate-500 py-1">${escapeHtml(m.text)} • ${escapeHtml(m.time || '')}</div>`;
+                }
+                const isAdmin = m.sender === 'admin';
+                return `
+                    <div class="pop-in p-2.5 rounded-xl ${isAdmin ? 'bg-indigo-500/15 border border-indigo-400/25 mr-6' : 'bg-emerald-500/15 border border-emerald-400/25 ml-6'}">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-0.5">
+                            <span>${isAdmin ? 'Nova Cloud Admin' : 'You'}</span>
+                            <span>${escapeHtml(m.time || '')}</span>
+                        </div>
+                        <div class="text-slate-100">${escapeHtml(m.text)}</div>
+                    </div>`;
+            }).join('');
             feed.scrollTop = feed.scrollHeight;
+        }
+
+        function refreshTicketViews(t) {
+            if (appState.activeChatTicketId === t.id) renderTicketChatFeed(t);
+            if (currentView === 'dashboard') renderDashboard();
+            if (currentView === 'admin') renderAdminPanel();
+        }
+
+        function closeTicket(id) {
+            const t = appState.tickets.find(x => x.id === id);
+            const u = appState.currentUser;
+            if (!t || !u || (u.role !== 'admin' && u.email !== t.userEmail)) { showToast('You cannot close this ticket.', 'error'); return; }
+            t.status = 'Closed';
+            t.messages = t.messages || [];
+            t.messages.push({ sender: 'system', text: `Ticket closed by ${u.role === 'admin' && u.email !== t.userEmail ? 'support' : 'customer'}`, time: nowTime() });
+            persistState();
+            refreshTicketViews(t);
+            showToast(`Ticket ${t.id} closed.`, 'success');
+        }
+
+        function reopenTicket(id) {
+            const t = appState.tickets.find(x => x.id === id);
+            const u = appState.currentUser;
+            if (!t || !u || (u.role !== 'admin' && u.email !== t.userEmail)) { showToast('You cannot reopen this ticket.', 'error'); return; }
+            t.status = 'Open';
+            t.messages = t.messages || [];
+            t.messages.push({ sender: 'system', text: 'Ticket reopened', time: nowTime() });
+            persistState();
+            refreshTicketViews(t);
+            showToast(`Ticket ${t.id} reopened.`, 'info');
         }
 
         function handleTicketSubmit(event) {
@@ -1497,6 +1729,7 @@
             const text = (input?.value || '').trim();
             if (!text || !appState.activeChatTicketId) return;
             const ticket = appState.tickets.find(t => t.id === appState.activeChatTicketId);
+            if (ticket && isTicketClosed(ticket)) { showToast('This ticket is closed. Reopen it to reply.', 'info'); return; }
             if (!ticket) return;
             ticket.messages = ticket.messages || [];
             ticket.messages.push({
@@ -1525,6 +1758,10 @@
         }
 
         function setAuthMode(mode) {
+            if (mode === 'register' && !appState.authSettings.registerEnabled) {
+                showToast('New registrations are currently disabled.', 'info');
+                mode = 'login';
+            }
             appState.authMode = mode;
             const isReg = mode === 'register';
             document.getElementById('auth-name-wrap')?.classList.toggle('hidden', !isReg);
@@ -1541,6 +1778,8 @@
             if (submitLabel) submitLabel.textContent = isReg ? 'Create account' : 'Sign in';
             if (switchPrompt) switchPrompt.textContent = isReg ? 'Already have an account?' : 'New to Nova Cloud?';
             if (switchLink) switchLink.textContent = isReg ? 'Sign in' : 'Create an account';
+            if (switchPrompt && switchPrompt.parentElement) switchPrompt.parentElement.classList.toggle('hidden', !appState.authSettings.registerEnabled && !isReg);
+            renderSocialLogin();
         }
 
         function handleAuthSubmit(event) {
@@ -1552,6 +1791,11 @@
             if (!identifier || !password) return;
 
             if (appState.authMode === 'register') {
+                if (!appState.authSettings.registerEnabled) {
+                    showToast('New registrations are currently disabled.', 'error');
+                    setAuthMode('login');
+                    return;
+                }
                 if (appState.users.some(u => u.email.toLowerCase() === identifier)) {
                     showToast('Account with this email already exists. Please sign in.', 'error');
                     setAuthMode('login');
@@ -1584,6 +1828,7 @@
             }
 
             appState.currentUser = found;
+            persistState();
             updateAuthUi();
             event.target.reset();
             showToast(`Signed in as ${found.name}.`, 'success');
@@ -1601,6 +1846,7 @@
             if (appState.currentUser) {
                 if (authLabel) authLabel.textContent = appState.currentUser.name.split(' ')[0];
                 adminNav?.classList.toggle('hidden', !isAdminUser());
+                document.getElementById('nav-admin-mobile')?.classList.toggle('hidden', !isAdminUser());
                 logoutBtn?.classList.remove('hidden');
             } else {
                 if (authLabel) authLabel.textContent = 'Sign in';
@@ -1611,24 +1857,23 @@
 
         function logoutUser() {
             appState.currentUser = null;
+            persistState();
             updateAuthUi();
             showToast('Signed out successfully.', 'info');
             switchView('home');
         }
 
         function renderDashboard() {
+            const u = appState.currentUser;
+            const email = u?.email;
             const sub = document.getElementById('dashboard-user-subtitle');
             const ordersList = document.getElementById('dashboard-orders-list');
             const ticketsList = document.getElementById('dashboard-tickets-list');
-            const email = appState.currentUser?.email;
+            if (!u) return;
 
-            if (sub) {
-                sub.textContent = appState.currentUser
-                    ? `Signed in as ${appState.currentUser.name} (${appState.currentUser.email})`
-                    : 'Sign in or create a deployment ticket to track your instances.';
-            }
+            if (sub) sub.textContent = `Signed in as ${u.name} (${u.email})`;
 
-            const userOrders = email ? appState.orders.filter(o => o.userEmail === email) : appState.orders.slice(0, 2);
+            const userOrders = appState.orders.filter(o => o.userEmail === email);
             if (ordersList) {
                 ordersList.innerHTML = userOrders.length
                     ? userOrders.map(o => `
@@ -1637,26 +1882,103 @@
                                 <div class="font-bold text-white">${escapeHtml(o.planName)} <span class="font-mono text-[11px] accent-text">[${escapeHtml(o.id)}]</span></div>
                                 <div class="text-[11px] text-slate-400">${escapeHtml(o.region)} • IP: ${escapeHtml(o.ip || 'Assigning...')}</div>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full font-mono text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${escapeHtml(o.status)}</span>
-                        </div>
-                    `).join('')
-                    : `<div class="text-slate-400">No active instances yet.</div>`;
+                            ${statusPill(o.status)}
+                        </div>`).join('')
+                    : `<div class="text-slate-400">No instances yet. Pick a plan from the storefront to get started.</div>`;
             }
 
-            const userTickets = email ? appState.tickets.filter(t => t.userEmail === email) : appState.tickets;
+            const userTickets = appState.tickets.filter(t => t.userEmail === email);
             if (ticketsList) {
                 ticketsList.innerHTML = userTickets.length
                     ? userTickets.map(t => `
-                        <div class="bg-surface-950/85 border border-white/[0.08] rounded-2xl p-3.5 flex items-center justify-between gap-2">
-                            <div class="truncate">
-                                <div class="font-bold text-white truncate">${escapeHtml(t.subject)}</div>
-                                <div class="text-[11px] text-slate-400">${escapeHtml(t.id)} • ${escapeHtml(t.status)}</div>
+                        <div class="bg-surface-950/85 border border-white/[0.08] rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="truncate">
+                                    <div class="font-bold text-white truncate">${escapeHtml(t.subject)}</div>
+                                    <div class="text-[11px] text-slate-400">${escapeHtml(t.id)}</div>
+                                </div>
+                                ${statusPill(t.status)}
                             </div>
-                            <button type="button" onclick="openTicketModal('${t.id}')" class="px-3 py-1.5 rounded-xl accent-btn font-bold shrink-0">Open Chat</button>
-                        </div>
-                    `).join('')
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openTicketModal('${t.id}')" class="px-3 py-1.5 rounded-xl accent-btn font-bold">Open Chat</button>
+                                ${isTicketClosed(t)
+                                    ? `<button type="button" onclick="reopenTicket('${t.id}')" class="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 font-semibold text-white">Reopen</button>`
+                                    : `<button type="button" onclick="closeTicket('${t.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 font-semibold text-rose-300">Close Ticket</button>`}
+                            </div>
+                        </div>`).join('')
                     : `<div class="text-slate-400">No support tickets found.</div>`;
             }
+
+            let acc = document.getElementById('dashboard-account');
+            if (!acc) {
+                acc = document.createElement('div');
+                acc.id = 'dashboard-account';
+                acc.className = 'grid grid-cols-1 lg:grid-cols-2 gap-5';
+                document.getElementById('view-dashboard').appendChild(acc);
+            }
+            const hasPw = Boolean(u.password);
+            const inputCls = 'w-full mt-1 px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white';
+            acc.innerHTML = `
+                <form onsubmit="updateOwnProfile(event)" class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3 text-xs">
+                    <h3 class="font-display font-bold text-sm text-white"><i class="fa-solid fa-id-card accent-text mr-1.5"></i>Profile &amp; Login ID</h3>
+                    <div><label class="text-slate-400">Display name</label><input type="text" id="prof-name" required value="${escapeHtml(u.name)}" class="${inputCls}"></div>
+                    <div><label class="text-slate-400">Login ID / email</label><input type="text" id="prof-login" required value="${escapeHtml(u.email)}" class="${inputCls}"></div>
+                    ${hasPw ? `<div><label class="text-slate-400">Current password (needed only to change login ID)</label><input type="password" id="prof-current" placeholder="••••••••" class="${inputCls}"></div>` : ''}
+                    <button type="submit" class="px-4 py-2.5 rounded-xl accent-btn font-bold">Save Profile</button>
+                </form>
+                <form onsubmit="changeOwnPassword(event)" class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3 text-xs">
+                    <h3 class="font-display font-bold text-sm text-white"><i class="fa-solid fa-key text-amber-300 mr-1.5"></i>${hasPw ? 'Change Password' : 'Set a Password'}</h3>
+                    ${hasPw ? `<div><label class="text-slate-400">Current password</label><input type="password" id="pw-current" required class="${inputCls}"></div>` : `<p class="text-slate-400">You signed in with ${escapeHtml(u.provider || 'a provider')}. Set a password if you also want to sign in with your ID.</p>`}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="text-slate-400">New password</label><input type="password" id="pw-new" required minlength="6" class="${inputCls}"></div>
+                        <div><label class="text-slate-400">Confirm new password</label><input type="password" id="pw-confirm" required minlength="6" class="${inputCls}"></div>
+                    </div>
+                    <button type="submit" class="px-4 py-2.5 rounded-xl accent-btn font-bold">Update Password</button>
+                </form>`;
+        }
+
+        function migrateUserEmail(oldEmail, newEmail) {
+            appState.orders.forEach(o => { if (o.userEmail === oldEmail) o.userEmail = newEmail; });
+            appState.tickets.forEach(t => { if (t.userEmail === oldEmail) t.userEmail = newEmail; });
+        }
+
+        function updateOwnProfile(event) {
+            event.preventDefault();
+            const u = appState.currentUser;
+            if (!u) return;
+            const name = (document.getElementById('prof-name')?.value || '').trim();
+            const login = (document.getElementById('prof-login')?.value || '').trim().toLowerCase();
+            const cur = document.getElementById('prof-current')?.value || '';
+            if (!name || !login) { showToast('Name and login ID are required.', 'error'); return; }
+            if (login !== u.email.toLowerCase()) {
+                if (u.password && cur !== u.password) { showToast('Enter your current password to change your login ID.', 'error'); return; }
+                if (appState.users.some(x => x.id !== u.id && x.email.toLowerCase() === login)) { showToast('That login ID is already taken.', 'error'); return; }
+                migrateUserEmail(u.email, login);
+                u.email = login;
+            }
+            u.name = name;
+            persistState();
+            updateAuthUi();
+            renderDashboard();
+            showToast('Profile updated.', 'success');
+        }
+
+        function changeOwnPassword(event) {
+            event.preventDefault();
+            const u = appState.currentUser;
+            if (!u) return;
+            const cur = document.getElementById('pw-current')?.value || '';
+            const n1 = document.getElementById('pw-new')?.value || '';
+            const n2 = document.getElementById('pw-confirm')?.value || '';
+            if (u.password && cur !== u.password) { showToast('Current password is incorrect.', 'error'); return; }
+            if (n1.length < 6) { showToast('New password must be at least 6 characters.', 'error'); return; }
+            if (n1 !== n2) { showToast('New passwords do not match.', 'error'); return; }
+            if (n1 === u.password) { showToast('New password must be different from the current one.', 'error'); return; }
+            u.password = n1;
+            persistState();
+            event.target.reset();
+            renderDashboard();
+            showToast('Password updated successfully.', 'success');
         }
 
         function updateCalculator() {
@@ -1770,7 +2092,7 @@
 
         function switchAdminTab(tabName) {
             appState.activeAdminTab = tabName;
-            ['overview', 'plans', 'orders', 'customers', 'tickets', 'brand', 'security'].forEach(t => {
+            ['overview', 'plans', 'orders', 'customers', 'tickets', 'brand', 'auth', 'security'].forEach(t => {
                 document.getElementById(`adm-panel-${t}`)?.classList.toggle('hidden', t !== tabName);
                 const btn = document.getElementById(`adm-side-${t}`);
                 if (btn) {
@@ -1858,7 +2180,7 @@
         }
 
         function clearDemoTickets() {
-            appState.tickets = appState.tickets.filter(t => t.status !== 'Resolved');
+            appState.tickets = appState.tickets.filter(t => !isTicketClosed(t));
             persistState();
             renderAdminPanel();
             showToast('Cleared resolved tickets.', 'info');
@@ -1876,10 +2198,10 @@
             controlsBox?.classList.remove('hidden');
 
             const totalPlans = LOCATIONS.reduce((s, l) => s + l.plans.length, 0);
-            const openTickets = appState.tickets.filter(t => t.status !== 'Resolved').length;
+            const openTickets = appState.tickets.filter(t => !isTicketClosed(t)).length;
             const pendingOrders = appState.orders.filter(o => o.status !== 'Active').length;
-            const totalRevenue = appState.orders.reduce((sum, o) => {
-                const numeric = Number(String(o.priceLabel || '0').replace(/[^0-9.]/g, '')) || 0;
+            const totalRevenue = appState.orders.filter(o => o.status === 'Active').reduce((sum, o) => {
+                const numeric = Number(o.amount) || Number(String(o.priceLabel || '0').split('/')[0].replace(/[^0-9.]/g, '')) || 0;
                 return sum + numeric;
             }, 0);
 
@@ -1948,7 +2270,7 @@
                                 <div class="text-[11px] text-slate-400">${escapeHtml(plan.ram)} • ${escapeHtml(plan.cpu)} • ${escapeHtml(plan.storage)}</div>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button type="button" onclick="editPlanPricePrompt('${loc.id}', '${plan.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30">+₹50 Price</button>
+                                <button type="button" onclick="editPlanPricePrompt('${loc.id}', '${plan.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30">Edit Price</button>
                                 <button type="button" onclick="deletePlanFromAdmin('${loc.id}', '${plan.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">Delete</button>
                             </div>
                         </div>
@@ -1976,15 +2298,23 @@
 
             const usersList = document.getElementById('admin-users-list');
             if (usersList) {
-                usersList.innerHTML = appState.users.map(u => `
-                    <div class="flex items-center justify-between bg-surface-950/85 border border-white/[0.07] rounded-xl p-3">
+                usersList.innerHTML = appState.users.map(u => {
+                    const me = appState.currentUser && appState.currentUser.id === u.id;
+                    const btn = 'px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-slate-200';
+                    return `
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 bg-surface-950/85 border border-white/[0.07] rounded-xl p-3">
                         <div>
-                            <div class="font-semibold text-white">${escapeHtml(u.name)}</div>
+                            <div class="font-semibold text-white">${escapeHtml(u.name)} ${me ? '<span class="text-[10px] font-mono text-emerald-300">(you)</span>' : ''} ${u.provider ? `<span class="text-[10px] font-mono text-slate-400">via ${escapeHtml(u.provider)}</span>` : ''}</div>
                             <div class="text-[11px] text-slate-400">${escapeHtml(u.email)}</div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full font-mono text-[10px] uppercase ${u.role === 'admin' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/30' : 'bg-white/[0.07] text-slate-300'}">${escapeHtml(u.role)}</span>
-                    </div>
-                `).join('');
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full font-mono text-[10px] uppercase ${u.role === 'admin' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/30' : 'bg-white/[0.07] text-slate-300'}">${escapeHtml(u.role)}</span>
+                            <button type="button" onclick="adminEditUser('${u.id}')" class="${btn}">Edit ID / Pass</button>
+                            ${me ? '' : `<button type="button" onclick="adminToggleRole('${u.id}')" class="${btn}">Make ${u.role === 'admin' ? 'Customer' : 'Admin'}</button>
+                            <button type="button" onclick="adminDeleteUser('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300">Delete</button>`}
+                        </div>
+                    </div>`;
+                }).join('');
             }
 
             const ticketsList = document.getElementById('admin-tickets-list');
@@ -2034,6 +2364,7 @@
                 }
             }
 
+            renderAdminAuthSettings();
             switchAdminTab(appState.activeAdminTab || 'overview');
         }
 
@@ -2051,7 +2382,7 @@
             if (!ticket) return;
             ticket.messages = ticket.messages || [];
             ticket.messages.push({ sender: 'admin', text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-            ticket.status = 'Answered';
+            if (!isTicketClosed(ticket)) ticket.status = 'Answered';
             persistState();
             renderAdminPanel();
             showToast('Admin reply sent to ticket.', 'success');
@@ -2060,7 +2391,7 @@
         function toggleTicketResolved(ticketId) {
             const ticket = appState.tickets.find(t => t.id === ticketId);
             if (!ticket) return;
-            ticket.status = ticket.status === 'Resolved' ? 'Open' : 'Resolved';
+            ticket.status = isTicketClosed(ticket) ? 'Open' : 'Closed';
             persistState();
             renderAdminPanel();
         }
@@ -2096,14 +2427,20 @@
             const loc = LOCATIONS.find(l => l.id === locId);
             const plan = loc?.plans.find(p => p.id === planId);
             if (!plan) return;
-            plan.price = Number(plan.price) + 50;
+            const v = prompt(`New price for ${plan.name} (current ${loc.currency}${plan.price}${plan.unit}):`, plan.price);
+            if (v === null) return;
+            const n = Number(v);
+            if (!(n > 0)) { showToast('Enter a valid price.', 'error'); return; }
+            plan.price = n;
             persistState();
             renderLocationPlans();
             renderAdminPanel();
-            showToast(`Updated ${plan.name} price to ${loc.currency}${plan.price}.`, 'info');
+            if (currentView === 'plan') renderPlanPage();
+            showToast(`Updated ${plan.name} price to ${loc.currency}${plan.price}.`, 'success');
         }
 
         function deletePlanFromAdmin(locId, planId) {
+            if (!confirm('Delete this plan from the catalog?')) return;
             const loc = LOCATIONS.find(l => l.id === locId);
             if (!loc) return;
             loc.plans = loc.plans.filter(p => p.id !== planId);
@@ -2111,6 +2448,416 @@
             renderLocationPlans();
             renderAdminPanel();
             showToast('Plan removed from catalog.', 'info');
+        }
+
+        
+        /* ===================== Billing terms (edit disc to offer prepay discounts) ===================== */
+        const TERMS_MONTHLY = [
+            { n: 1, label: '1 Month', disc: 0 },
+            { n: 3, label: '3 Months', disc: 0 },
+            { n: 6, label: '6 Months', disc: 0 },
+            { n: 12, label: '12 Months', disc: 0 }
+        ];
+        const TERMS_HOURLY = [
+            { n: 1, label: '1 Hour', disc: 0 },
+            { n: 24, label: '1 Day', disc: 0 },
+            { n: 168, label: '1 Week', disc: 0 },
+            { n: 720, label: '30 Days', disc: 0 }
+        ];
+        function termsFor(plan) { return plan.unit === '/hr' ? TERMS_HOURLY : TERMS_MONTHLY; }
+        function termTotal(plan, t) { return Math.round(plan.price * t.n * (1 - t.disc / 100)); }
+        function termUnit(plan, t) {
+            const hourly = plan.unit === '/hr';
+            if (t.n === 1) return hourly ? '/hr' : '/mo';
+            return hourly ? `/${t.n}h` : `/${t.n}mo`;
+        }
+
+        /* ===================== Plan detail page ===================== */
+        let planPage = { locId: null, planId: null, termIdx: 0 };
+
+        function openPlanPageDelayed(locId, planId) { setTimeout(() => openPlanPage(locId, planId), 380); }
+
+        function openPlanPage(locId, planId) {
+            const target = `#/plan/${encodeURIComponent(locId)}/${encodeURIComponent(planId)}`;
+            if (location.hash === target) showPlanPage(locId, planId);
+            else location.hash = target;
+        }
+
+        function handleRoute() {
+            const m = location.hash.match(/^#\/plan\/([^/]+)\/([^/]+)$/);
+            if (m) { showPlanPage(decodeURIComponent(m[1]), decodeURIComponent(m[2])); return; }
+            if (currentView === 'plan') switchView('home', 'plans-section');
+        }
+
+        function showPlanPage(locId, planId) {
+            const loc = LOCATIONS.find(l => l.id === locId);
+            const plan = loc?.plans.find(p => p.id === planId);
+            if (!plan) {
+                showToast('That plan is no longer available.', 'error');
+                switchView('home', 'plans-section');
+                return;
+            }
+            if (planPage.locId !== locId || planPage.planId !== planId) planPage = { locId, planId, termIdx: 0 };
+            switchView('plan');
+            renderPlanPage();
+        }
+
+        function planFeatureList(loc, plan) {
+            const f = ['Full root access', 'Instant provisioning', '24/7 ticket support with live chat'];
+            if (/ddos/i.test(plan.net)) f.push('OVH DDoS Shield protection');
+            if (/ipv4/i.test(plan.net)) f.push(/nat/i.test(plan.net) ? 'Public IPv4 + NAT ports' : 'Dedicated IPv4 address');
+            if (loc.id.startsWith('india')) f.push('Unmetered bandwidth');
+            if (/taiwan|germany/.test(loc.id)) f.push('Pterodactyl supported', 'Crypto payments accepted');
+            if (loc.id === 'usa-gpu') f.push('Dedicated GPU, not shared', 'Hourly billing, stop any time');
+            return f;
+        }
+
+        function renderPlanPage() {
+            const loc = LOCATIONS.find(l => l.id === planPage.locId);
+            const plan = loc?.plans.find(p => p.id === planPage.planId);
+            const root = document.getElementById('plan-page-content');
+            if (!root || !plan) return;
+
+            const bestFor = {
+                'india-ryzen': 'High-TPS game servers (Minecraft, FiveM), Discord bots, APIs and latency-sensitive apps in North India.',
+                'usa-gpu': 'AI / ML training, LLM inference, rendering and other GPU-heavy workloads.',
+                'india-epyc': 'Web apps, databases, control panels and multi-service stacks with a Mumbai location.',
+                'india-intel': 'Websites, backend services and general-purpose hosting with a Delhi location.',
+                'taiwan-vps': 'Budget hosting, Pterodactyl nodes and crypto-friendly projects.',
+                'germany-vps': 'Budget hosting, Pterodactyl nodes and EU-facing projects.'
+            }[loc.id] || 'General purpose hosting.';
+
+            const specs = [
+                ['fa-memory', 'Memory / VRAM', plan.ram, 'accent-text'],
+                ['fa-microchip', 'Compute', plan.cpu, 'text-cyan-400'],
+                ['fa-hard-drive', 'Storage', plan.storage, 'text-indigo-300'],
+                ['fa-shield-halved', 'Network', plan.net, 'text-amber-300']
+            ];
+            const others = loc.plans.filter(p => p.id !== plan.id).slice(0, 4);
+
+            root.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                        <button type="button" onclick="switchView('home', 'plans-section')" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-semibold transition"><i class="fa-solid fa-arrow-left mr-1.5"></i>All plans</button>
+                        <span class="font-mono">${escapeHtml(loc.name)} / ${escapeHtml(plan.name)}</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-8 space-y-6">
+                            <div class="stagger-in relative rounded-3xl overflow-hidden border border-white/10">
+                                <img src="${escapeHtml(loc.photo)}" alt="${escapeHtml(loc.name)}" class="w-full h-52 sm:h-64 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x500/0a0f1c/10b981?text=NOVA+CLOUD';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/60 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-wrap items-end justify-between gap-3">
+                                    <div>
+                                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 border border-white/15 text-[11px] font-mono text-slate-200 mb-2">${escapeHtml(loc.flag)} ${escapeHtml(loc.city)}</div>
+                                        <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white">${escapeHtml(plan.name)}</h1>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-display text-3xl sm:text-4xl font-extrabold grad-text">${escapeHtml(loc.currency)}${Number(plan.price).toLocaleString('en-IN')}</div>
+                                        <div class="text-[11px] font-mono text-slate-300">${escapeHtml(plan.unit)}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                ${specs.map((sp, i) => `
+                                    <div style="animation-delay:${80 + i * 70}ms" class="stagger-in nova-card rounded-2xl p-4 flex items-center gap-3">
+                                        <span class="w-11 h-11 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0"><i class="fa-solid ${sp[0]} ${sp[3]}"></i></span>
+                                        <div><div class="text-[10px] font-mono uppercase text-slate-400">${sp[1]}</div><div class="text-sm font-semibold text-white">${escapeHtml(sp[2])}</div></div>
+                                    </div>`).join('')}
+                            </div>
+
+                            <div style="animation-delay:360ms" class="stagger-in nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
+                                <h3 class="font-display font-bold text-sm text-white">What's included</h3>
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+                                    ${planFeatureList(loc, plan).map(x => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check accent-text mt-0.5"></i><span>${escapeHtml(x)}</span></li>`).join('')}
+                                </ul>
+                                <div class="border-t border-white/[0.07] pt-4">
+                                    <div class="text-[10px] font-mono uppercase text-slate-400 mb-1">Best for</div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(bestFor)}</p>
+                                </div>
+                            </div>
+
+                            ${others.length ? `
+                            <div style="animation-delay:440ms" class="stagger-in space-y-3">
+                                <h3 class="font-display font-bold text-sm text-white">Other plans in ${escapeHtml(loc.name)}</h3>
+                                <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+                                    ${others.map(o => `
+                                        <button type="button" onclick="openPlanPage('${loc.id}', '${o.id}')" class="feature-tile nova-card text-left rounded-2xl p-3.5 space-y-1">
+                                            <div class="font-display font-bold text-xs text-white truncate">${escapeHtml(o.name)}</div>
+                                            <div class="text-[11px] text-slate-400 truncate">${escapeHtml(o.ram)}</div>
+                                            <div class="font-mono text-sm font-bold accent-text">${escapeHtml(loc.currency)}${Number(o.price).toLocaleString('en-IN')}<span class="text-[10px] text-slate-400">${escapeHtml(o.unit)}</span></div>
+                                        </button>`).join('')}
+                                </div>
+                            </div>` : ''}
+                        </div>
+
+                        <aside id="plan-order-card" class="lg:col-span-4 lg:sticky lg:top-24 nova-card-flat rounded-3xl p-5 border border-white/10 space-y-4 text-xs"></aside>
+                    </div>
+                </div>`;
+            updatePlanOrderCard();
+        }
+
+        function selectPlanTerm(i) { planPage.termIdx = i; updatePlanOrderCard(); }
+
+        function updatePlanOrderCard() {
+            const el = document.getElementById('plan-order-card');
+            const loc = LOCATIONS.find(l => l.id === planPage.locId);
+            const plan = loc?.plans.find(p => p.id === planPage.planId);
+            if (!el || !plan) return;
+            const terms = termsFor(plan);
+            const t = terms[planPage.termIdx] || terms[0];
+            const base = plan.price * t.n;
+            const total = termTotal(plan, t);
+            const save = base - total;
+            el.innerHTML = `
+                <div class="text-[10px] font-mono uppercase text-slate-400">Billing term</div>
+                <div class="grid grid-cols-2 gap-2">
+                    ${terms.map((x, i) => `
+                        <button type="button" onclick="selectPlanTerm(${i})" class="py-2.5 rounded-xl border font-semibold transition ${i === planPage.termIdx ? 'accent-btn border-transparent' : 'bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08]'}">
+                            ${escapeHtml(x.label)}${x.disc ? `<span class="block text-[10px] font-mono opacity-80">Save ${x.disc}%</span>` : ''}
+                        </button>`).join('')}
+                </div>
+                <div class="rounded-2xl bg-surface-950/90 border border-emerald-500/25 p-4 space-y-1.5">
+                    <div class="flex items-center justify-between text-slate-400"><span>${escapeHtml(plan.name)} × ${escapeHtml(t.label)}</span><span class="font-mono">${escapeHtml(loc.currency)}${base.toLocaleString('en-IN')}</span></div>
+                    ${save > 0 ? `<div class="flex items-center justify-between text-emerald-300"><span>Term discount</span><span class="font-mono">-${escapeHtml(loc.currency)}${save.toLocaleString('en-IN')}</span></div>` : ''}
+                    <div class="flex items-center justify-between pt-1.5 border-t border-white/10"><span class="text-white font-semibold">Total</span><span class="font-display text-2xl font-extrabold accent-text">${escapeHtml(loc.currency)}${total.toLocaleString('en-IN')}</span></div>
+                </div>
+                <button type="button" onclick="addPlanToCart('${loc.id}', '${plan.id}', ${planPage.termIdx})" class="w-full py-3 rounded-xl accent-btn text-xs font-bold"><i class="fa-solid fa-cart-plus mr-1.5"></i>Add to Cart</button>
+                <button type="button" onclick="askAboutPlan()" class="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white transition"><i class="fa-solid fa-ticket mr-1.5 text-cyan-400"></i>Ask about this plan</button>
+                <p class="text-[11px] text-slate-500 leading-relaxed">Checkout creates a ticket with your order. Mention your preferred OS there and our team will confirm provisioning.</p>`;
+        }
+
+        function askAboutPlan() {
+            const loc = LOCATIONS.find(l => l.id === planPage.locId);
+            const plan = loc?.plans.find(p => p.id === planPage.planId);
+            if (!plan) return;
+            openTicketModal();
+            const subj = document.getElementById('ticket-subject');
+            if (subj && !document.getElementById('new-ticket-form')?.classList.contains('hidden')) subj.value = `Question about ${plan.name} (${loc.city})`;
+        }
+
+        /* ===================== Social login (Google / Discord) ===================== */
+        let gisPromise = null;
+        function loadGis() {
+            if (!gisPromise) {
+                gisPromise = new Promise((resolve, reject) => {
+                    const sc = document.createElement('script');
+                    sc.src = 'https://accounts.google.com/gsi/client';
+                    sc.async = true;
+                    sc.onload = () => resolve();
+                    sc.onerror = () => { gisPromise = null; reject(new Error('gis')); };
+                    document.head.appendChild(sc);
+                });
+            }
+            return gisPromise;
+        }
+
+        function renderSocialLogin() {
+            const box = document.getElementById('social-login-box');
+            if (!box) return;
+            const s = appState.authSettings;
+            if (!s.googleEnabled && !s.discordEnabled) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+            box.classList.remove('hidden');
+            const both = s.googleEnabled && s.discordEnabled;
+            box.innerHTML = `
+                <div class="flex items-center gap-3 text-[11px] font-mono uppercase text-slate-500"><span class="flex-1 h-px bg-white/10"></span>or continue with<span class="flex-1 h-px bg-white/10"></span></div>
+                <div class="grid ${both ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">
+                    ${s.googleEnabled ? `<button type="button" onclick="socialLogin('google')" class="py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 transition"><i class="fa-brands fa-google"></i>Google</button>` : ''}
+                    ${s.discordEnabled ? `<button type="button" onclick="socialLogin('discord')" class="py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 transition hover:brightness-110" style="background:#5865F2"><i class="fa-brands fa-discord"></i>Discord</button>` : ''}
+                </div>`;
+            if (s.googleEnabled && s.googleClientId.trim() && location.protocol !== 'file:') loadGis().catch(() => {});
+        }
+
+        function socialLogin(provider) {
+            const s = appState.authSettings;
+            const enabled = provider === 'google' ? s.googleEnabled : s.discordEnabled;
+            const clientId = (provider === 'google' ? s.googleClientId : s.discordClientId).trim();
+            if (!enabled) return;
+            if (!clientId) { showToast(`${provider === 'google' ? 'Google' : 'Discord'} login is not set up yet. Admin must add the Client ID in Admin > Login Providers.`, 'info'); return; }
+            if (location.protocol === 'file:') { showToast('Social login needs the site to be hosted on http(s), not opened as a local file.', 'error'); return; }
+            if (provider === 'google') return googleLogin(clientId);
+            const state = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, '0')).join('');
+            try { sessionStorage.setItem('nova_oauth_state', state); } catch (e) {}
+            const redirect = location.origin + location.pathname;
+            window.location.href = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&response_type=token&redirect_uri=${encodeURIComponent(redirect)}&scope=${encodeURIComponent('identify email')}&state=${state}`;
+        }
+
+        async function googleLogin(clientId) {
+            try {
+                await loadGis();
+                const client = google.accounts.oauth2.initTokenClient({
+                    client_id: clientId,
+                    scope: 'openid email profile',
+                    callback: async (resp) => {
+                        if (!resp || resp.error || !resp.access_token) { showToast('Google sign-in was cancelled or failed.', 'error'); return; }
+                        try {
+                            const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${resp.access_token}` } });
+                            if (!r.ok) throw new Error('userinfo');
+                            const p = await r.json();
+                            completeSocialLogin('google', { email: p.email, name: p.name || p.given_name, verified: p.email_verified === true });
+                        } catch (e) { showToast('Could not read your Google profile.', 'error'); }
+                    },
+                    error_callback: () => showToast('Google sign-in window was closed.', 'info')
+                });
+                client.requestAccessToken();
+            } catch (e) {
+                showToast('Could not load Google sign-in. Check your connection.', 'error');
+            }
+        }
+
+        async function handleDiscordCallback() {
+            if (!/access_token=/.test(location.hash)) return;
+            const p = new URLSearchParams(location.hash.slice(1));
+            const token = p.get('access_token');
+            const state = p.get('state');
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+            let saved = null;
+            try { saved = sessionStorage.getItem('nova_oauth_state'); sessionStorage.removeItem('nova_oauth_state'); } catch (e) {}
+            if (!token || !state || state !== saved) { showToast('Discord sign-in could not be verified.', 'error'); return; }
+            if (!appState.authSettings.discordEnabled) { showToast('Discord login is disabled.', 'error'); return; }
+            try {
+                const r = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: `Bearer ${token}` } });
+                if (!r.ok) throw new Error('me');
+                const me = await r.json();
+                completeSocialLogin('discord', { email: me.email, name: me.global_name || me.username, verified: me.verified === true });
+            } catch (e) { showToast('Discord sign-in failed. Please try again.', 'error'); }
+        }
+
+        function completeSocialLogin(provider, profile) {
+            const email = String(profile.email || '').trim().toLowerCase();
+            if (!email) { showToast('Your account did not share an email address.', 'error'); return; }
+            if (!profile.verified) { showToast('Your email is not verified with that provider.', 'error'); return; }
+            let user = appState.users.find(u => u.email.toLowerCase() === email);
+            if (user) {
+                if (user.role === 'admin') { showToast('Admin accounts must sign in with their password.', 'error'); return; }
+            } else {
+                user = { id: `usr-${Date.now()}`, name: profile.name || email.split('@')[0], email, password: '', role: 'user', provider };
+                appState.users.push(user);
+            }
+            appState.currentUser = user;
+            persistState();
+            updateAuthUi();
+            showToast(`Signed in with ${provider === 'google' ? 'Google' : 'Discord'} as ${user.name}.`, 'success');
+            switchView('dashboard');
+        }
+
+        /* ===================== Admin: login providers + users ===================== */
+        function renderAdminAuthSettings() {
+            const s = appState.authSettings;
+            const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setChk('adm-auth-register-toggle', s.registerEnabled);
+            setChk('adm-auth-google-toggle', s.googleEnabled);
+            setChk('adm-auth-discord-toggle', s.discordEnabled);
+            setVal('adm-google-client-id', s.googleClientId);
+            setVal('adm-discord-client-id', s.discordClientId);
+            const status = (en, id) => !en ? 'Disabled' : (id.trim() ? 'Enabled and configured' : 'Enabled, but Client ID is missing (customers will see a setup message)');
+            const gs = document.getElementById('adm-google-status'); if (gs) gs.textContent = status(s.googleEnabled, s.googleClientId);
+            const ds = document.getElementById('adm-discord-status'); if (ds) ds.textContent = status(s.discordEnabled, s.discordClientId);
+            const ru = document.getElementById('adm-redirect-uri'); if (ru) ru.textContent = location.origin === 'null' ? '(host the site on http(s) to get a redirect URL)' : location.origin + location.pathname;
+        }
+
+        function saveAuthSettings(notify) {
+            const s = appState.authSettings;
+            s.registerEnabled = Boolean(document.getElementById('adm-auth-register-toggle')?.checked);
+            s.googleEnabled = Boolean(document.getElementById('adm-auth-google-toggle')?.checked);
+            s.discordEnabled = Boolean(document.getElementById('adm-auth-discord-toggle')?.checked);
+            s.googleClientId = (document.getElementById('adm-google-client-id')?.value || '').trim();
+            s.discordClientId = (document.getElementById('adm-discord-client-id')?.value || '').trim();
+            persistState();
+            renderAdminAuthSettings();
+            renderSocialLogin();
+            showToast(notify ? 'Login settings saved.' : 'Login settings updated.', 'success');
+        }
+
+        function adminCreateUser(event) {
+            event.preventDefault();
+            const name = (document.getElementById('adm-new-user-name')?.value || '').trim();
+            const email = (document.getElementById('adm-new-user-email')?.value || '').trim().toLowerCase();
+            const password = document.getElementById('adm-new-user-pass')?.value || '';
+            const role = document.getElementById('adm-new-user-role')?.value === 'admin' ? 'admin' : 'user';
+            if (!name || !email || password.length < 4) { showToast('Fill all fields (password min 4 characters).', 'error'); return; }
+            if (appState.users.some(u => u.email.toLowerCase() === email)) { showToast('A user with this login ID already exists.', 'error'); return; }
+            appState.users.push({ id: `usr-${Date.now()}`, name, email, password, role });
+            persistState();
+            event.target.reset();
+            renderAdminPanel();
+            showToast(`User ${name} created.`, 'success');
+        }
+
+        function adminEditUser(id) {
+            const u = appState.users.find(x => x.id === id);
+            if (!u) return;
+            const name = prompt('Display name:', u.name);
+            if (name === null) return;
+            const login = prompt('Login ID / email:', u.email);
+            if (login === null) return;
+            const pw = prompt('New password (leave empty to keep the current one):', '');
+            if (pw === null) return;
+            const L = login.trim().toLowerCase();
+            if (!name.trim() || !L) { showToast('Name and login ID are required.', 'error'); return; }
+            if (pw && pw.length < 4) { showToast('Password must be at least 4 characters.', 'error'); return; }
+            if (L !== u.email.toLowerCase()) {
+                if (appState.users.some(x => x.id !== u.id && x.email.toLowerCase() === L)) { showToast('That login ID is already taken.', 'error'); return; }
+                migrateUserEmail(u.email, L);
+                u.email = L;
+            }
+            if (pw) u.password = pw;
+            u.name = name.trim();
+            persistState();
+            updateAuthUi();
+            renderAdminPanel();
+            showToast(`Updated ${u.name}.`, 'success');
+        }
+
+        function adminToggleRole(id) {
+            const u = appState.users.find(x => x.id === id);
+            if (!u || (appState.currentUser && u.id === appState.currentUser.id)) return;
+            u.role = u.role === 'admin' ? 'user' : 'admin';
+            persistState();
+            renderAdminPanel();
+            showToast(`${u.name} is now ${u.role === 'admin' ? 'an admin' : 'a customer'}.`, 'info');
+        }
+
+        function adminDeleteUser(id) {
+            const u = appState.users.find(x => x.id === id);
+            if (!u || (appState.currentUser && u.id === appState.currentUser.id)) return;
+            if (!confirm(`Delete user ${u.name} (${u.email})? Their orders and tickets stay in the system.`)) return;
+            appState.users = appState.users.filter(x => x.id !== id);
+            persistState();
+            renderAdminPanel();
+            showToast('User deleted.', 'info');
+        }
+
+        /* ===================== Visual effects ===================== */
+        function setupExtras() {
+            firstLocRender = false;
+            const sections = document.querySelectorAll('#view-home > div');
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(entries => {
+                    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+                }, { threshold: 0.08 });
+                sections.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+            }
+            document.addEventListener('mousemove', e => {
+                const c = e.target.closest ? e.target.closest('.nova-card') : null;
+                if (!c) return;
+                const r = c.getBoundingClientRect();
+                c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                c.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+            document.addEventListener('click', e => {
+                const b = e.target.closest ? e.target.closest('.accent-btn') : null;
+                if (!b) return;
+                const r = b.getBoundingClientRect();
+                const size = Math.max(r.width, r.height);
+                const sp = document.createElement('span');
+                sp.className = 'ripple';
+                sp.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+                b.appendChild(sp);
+                setTimeout(() => sp.remove(), 650);
+            });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -2123,7 +2870,11 @@
             renderReviews();
             renderCartDrawer();
             updateAuthUi();
+            setupExtras();
+            handleDiscordCallback();
+            handleRoute();
         });
+        window.addEventListener('hashchange', handleRoute);
     </script>
 </body>
 </html>
