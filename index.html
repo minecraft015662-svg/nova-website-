@@ -31,7 +31,7 @@
     </script>
     <style>
         :root {
-            --nova-accent: #10b981;
+            --nova-accent: #3fd16a;
             --nova-bg-blur: 2px;
             --nova-bg-showthrough: 14%;
         }
@@ -312,6 +312,61 @@
         .social-btn { transition: transform .15s ease, box-shadow .2s ease, filter .2s ease; }
         .social-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
         .social-btn:active { transform: scale(.98); }
+    
+        /* ===== Upgrade 3: hosting-storefront layout ===== */
+        .hero-grid-bg {
+            position: absolute; inset: 0; pointer-events: none; opacity: .5;
+            background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: radial-gradient(ellipse 70% 70% at 30% 30%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 70% at 30% 30%, #000 30%, transparent 75%);
+        }
+        .trust-chip { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .75rem; border-radius: 9999px; font-size: 11px; font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #cbd5e1; }
+        .trust-chip i { color: var(--nova-accent); }
+
+        .panel-mock { background: rgba(8, 12, 22, .88); border: 1px solid rgba(255,255,255,.1); border-radius: 1.25rem; box-shadow: 0 25px 60px rgba(0,0,0,.45); backdrop-filter: blur(10px); }
+        .float-a { animation: floaty 7s ease-in-out infinite; }
+        .float-b { animation: floaty 8.5s ease-in-out infinite; animation-delay: -3s; }
+        .bar-track { height: 6px; border-radius: 9999px; background: rgba(255,255,255,.08); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, var(--nova-accent), #22d3ee); animation: barPulse 3.6s ease-in-out infinite; }
+        @keyframes barPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+        .live-dot { width: 8px; height: 8px; border-radius: 9999px; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: livePing 1.8s infinite; }
+        @keyframes livePing { 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+
+        .marquee { overflow: hidden; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .marquee-track { display: flex; width: max-content; gap: 3rem; padding: 1rem 0; animation: marquee 32s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span { display: inline-flex; align-items: center; gap: .6rem; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #94a3b8; white-space: nowrap; }
+        .marquee-track span i { color: var(--nova-accent); }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        .svc-card { text-align: left; display: flex; flex-direction: column; gap: .9rem; padding: 1.25rem; border-radius: 1.25rem; border: 1px solid rgba(255,255,255,.1); transition: transform .25s ease, border-color .25s ease; cursor: pointer; }
+        .svc-card:hover { transform: translateY(-5px); border-color: rgba(63, 209, 106, .45); }
+        .svc-icon { width: 46px; height: 46px; border-radius: .9rem; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); transition: transform .3s ease; }
+        .svc-card:hover .svc-icon { transform: scale(1.1) rotate(-5deg); }
+        .svc-price { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.5rem; color: #fff; }
+
+        .why-card { position: relative; overflow: hidden; }
+        .why-num { position: absolute; right: 1rem; top: .4rem; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 3.4rem; line-height: 1; color: rgba(255,255,255,.05); transition: color .3s ease; }
+        .why-card:hover .why-num { color: rgba(63, 209, 106, .22); }
+
+        .chat-mock .bubble { padding: .55rem .8rem; border-radius: .9rem; font-size: 11.5px; max-width: 85%; opacity: 0; transform: translateY(8px); }
+        .chat-mock.play .bubble { animation: bubbleIn .5s ease forwards; }
+        .chat-mock.play .bubble:nth-child(1) { animation-delay: .1s; }
+        .chat-mock.play .bubble:nth-child(2) { animation-delay: .9s; }
+        .chat-mock.play .bubble:nth-child(3) { animation-delay: 1.8s; }
+        .chat-mock.play .bubble:nth-child(4) { animation-delay: 2.7s; }
+        @keyframes bubbleIn { to { opacity: 1; transform: none; } }
+
+        .pay-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1rem; border-radius: .85rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); font-size: 12px; font-weight: 600; color: #e2e8f0; transition: transform .2s ease, border-color .2s ease; }
+        .pay-chip:hover { transform: translateY(-2px); border-color: rgba(63, 209, 106, .4); }
+
+        .cta-band { position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(63,209,106,.16), rgba(99,102,241,.18)); border: 1px solid rgba(255,255,255,.12); }
+
+        .foot-link { display: block; transition: color .2s ease, transform .2s ease; }
+        .foot-link:hover { color: #fff; transform: translateX(3px); }
+        .social-ico { width: 38px; height: 38px; border-radius: .8rem; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #cbd5e1; transition: transform .2s ease, background .2s ease, color .2s ease; }
+        .social-ico:hover { transform: translateY(-3px); background: var(--nova-accent); color: #04120a; }
     </style>
 </head>
 <body class="nova-grid-bg min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
@@ -369,9 +424,11 @@
             <!-- Center Links -->
             <nav class="hidden md:flex items-center gap-1 text-xs font-medium">
                 <button type="button" id="nav-home" onclick="switchView('home')" class="nav-btn px-3 py-2 rounded-xl bg-white/[0.07] text-white transition">Home</button>
-                <button type="button" onclick="switchView('home', 'plans-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Hosting Plans</button>
+                <button type="button" onclick="switchView('home', 'services-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Services</button>
+                <button type="button" onclick="switchView('home', 'plans-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Pricing</button>
                 <button type="button" onclick="switchView('home', 'estimator-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Estimator</button>
                 <button type="button" onclick="switchView('home', 'reviews-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">Reviews</button>
+                <button type="button" onclick="switchView('home', 'faq-section')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">FAQ</button>
                 <button type="button" id="nav-dashboard" onclick="switchView('dashboard')" class="nav-btn px-3 py-2 rounded-xl text-slate-400 hover:text-white transition">My Panel</button>
                 <button type="button" id="nav-admin" onclick="switchView('admin')" class="nav-btn hidden px-3 py-2 rounded-xl text-amber-300 hover:text-amber-200 transition">Admin Panel</button>
             </nav>
@@ -416,43 +473,80 @@
         <!-- Home Storefront View -->
         <section id="view-home" class="space-y-16">
             <!-- Hero Section -->
-            <div class="nova-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 relative overflow-hidden"><div class="hero-orb hero-orb-a"></div><div class="hero-orb hero-orb-b"></div>
-                <div class="max-w-3xl space-y-5 relative z-10">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-mono text-emerald-300">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span id="hero-special-badge">Launch Offer: Instant NVMe &amp; NVIDIA GPU Deployment</span>
+            <div id="hero" class="no-reveal relative">
+                <div class="hero-grid-bg"></div>
+                <div class="hero-orb hero-orb-a"></div><div class="hero-orb hero-orb-b"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-4 sm:py-8">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs font-mono text-emerald-300">
+                            <span class="live-dot"></span>
+                            <span id="hero-special-badge">Launch Offer: Instant NVMe &amp; NVIDIA GPU Deployment</span>
+                        </div>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
+                            Fast <span class="grad-text">VPS &amp; GPU servers</span> for games, bots and apps
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                            Ryzen 9, EPYC and NVIDIA GPU cloud servers in India, USA, Taiwan and Germany. Full root access, NVMe storage and a real support team behind every ticket.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" onclick="document.getElementById('plans-section')?.scrollIntoView({ behavior: 'smooth' })" class="px-6 py-3.5 rounded-xl accent-btn text-sm font-bold shadow-lg"><i class="fa-solid fa-rocket mr-2"></i>View plans</button>
+                            <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-sm font-semibold text-white transition inline-flex items-center gap-2"><i class="fa-brands fa-discord text-indigo-300"></i>Join Discord</a>
+                            <button type="button" onclick="toggleAiDrawer(true)" class="px-4 py-3.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition"><i class="fa-solid fa-sparkles accent-text mr-1.5"></i>Ask AI advisor</button>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <span class="trust-chip"><i class="fa-solid fa-globe"></i><b id="stat-locations" data-count="6">0</b> locations</span>
+                            <span class="trust-chip"><i class="fa-solid fa-server"></i><b id="stat-plans" data-count="50" data-suffix="+">0</b> plans</span>
+                            <span class="trust-chip"><i class="fa-solid fa-shield-halved"></i>DDoS protection</span>
+                            <span class="trust-chip"><i class="fa-solid fa-headset"></i>24/7 support</span>
+                        </div>
                     </div>
-                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                        Next-Gen <span class="grad-text">Ryzen 9, EPYC &amp; NVIDIA GPU</span> Cloud Servers
-                    </h1>
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                        Deploy dedicated-resource NVMe VPS in Noida, Mumbai, Delhi, Taiwan &amp; Germany or spin up hourly NVIDIA RTX 4090, A100 &amp; H200 GPU instances with full root access and 24/7 ticket support.
-                    </p>
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <button type="button" onclick="document.getElementById('plans-section')?.scrollIntoView({ behavior: 'smooth' })" class="px-5 py-3 rounded-xl accent-btn text-xs sm:text-sm font-bold shadow-lg transition">
-                            <i class="fa-solid fa-rocket mr-1.5"></i>Explore VPS &amp; GPU Plans
-                        </button>
-                        <button type="button" onclick="toggleAiDrawer(true)" class="px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs sm:text-sm font-semibold text-white transition">
-                            <i class="fa-solid fa-sparkles accent-text mr-1.5"></i>Ask Nova AI Advisor
-                        </button>
+
+                    <!-- Live panel mockup -->
+                    <div class="lg:col-span-5 relative hidden sm:block">
+                        <div class="panel-mock float-a p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-white"><i class="fa-solid fa-server accent-text"></i>Server health</div>
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-300"><span class="live-dot"></span>Online</span>
+                            </div>
+                            <div class="space-y-3 text-[11px] text-slate-400">
+                                <div><div class="flex justify-between mb-1"><span>CPU</span><span id="mock-cpu" class="font-mono text-white">18%</span></div><div class="bar-track"><div id="mock-cpu-bar" class="bar-fill" style="width:18%"></div></div></div>
+                                <div><div class="flex justify-between mb-1"><span>Memory</span><span id="mock-ram" class="font-mono text-white">42%</span></div><div class="bar-track"><div id="mock-ram-bar" class="bar-fill" style="width:42%"></div></div></div>
+                                <div><div class="flex justify-between mb-1"><span>NVMe storage</span><span class="font-mono text-white">27%</span></div><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div></div>
+                            </div>
+                            <div class="flex gap-2 pt-1">
+                                <span class="flex-1 text-center py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">Start</span>
+                                <span class="flex-1 text-center py-2 rounded-lg bg-white/[0.06] border border-white/10 text-slate-300 text-[11px] font-semibold">Restart</span>
+                                <span class="flex-1 text-center py-2 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300 text-[11px] font-semibold">Stop</span>
+                            </div>
+                        </div>
+                        <div class="panel-mock float-b p-4 mt-4 ml-8 space-y-2.5">
+                            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Recent activity</div>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-300"><i class="fa-solid fa-circle-check text-emerald-400"></i>Instance deployed in Noida</div>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-300"><i class="fa-solid fa-ticket text-cyan-400"></i>Ticket answered by support</div>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-300"><i class="fa-solid fa-shield-halved text-amber-300"></i>DDoS attack mitigated</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Stats band -->
-            <div id="stats-band" class="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
-                <div class="bg-surface-950/90 px-5 py-7 text-center"><div id="stat-locations" class="font-display text-3xl sm:text-4xl font-extrabold grad-text" data-count="6">0</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Global locations</div></div>
-                <div class="bg-surface-950/90 px-5 py-7 text-center"><div id="stat-plans" class="font-display text-3xl sm:text-4xl font-extrabold grad-text" data-count="50" data-suffix="+">0</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Hosting plans</div></div>
-                <div class="bg-surface-950/90 px-5 py-7 text-center"><div class="font-display text-3xl sm:text-4xl font-extrabold grad-text" data-count="5" data-suffix=" Gbps">0</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Top network speed</div></div>
-                <div class="bg-surface-950/90 px-5 py-7 text-center"><div class="font-display text-3xl sm:text-4xl font-extrabold grad-text">24/7</div><div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1.5">Ticket support</div></div>
+            <!-- Hardware marquee -->
+            <div class="no-reveal marquee -mt-6" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fa-solid fa-microchip"></i>AMD RYZEN 9 9950X</span><span><i class="fa-solid fa-microchip"></i>AMD EPYC</span><span><i class="fa-solid fa-microchip"></i>INTEL XEON</span><span><i class="fa-solid fa-hard-drive"></i>NVME SSD</span><span><i class="fa-solid fa-shield-halved"></i>ANTI-DDOS</span><span><i class="fa-solid fa-gauge-high"></i>5 GBPS PORT</span><span><i class="fa-solid fa-bolt"></i>NVIDIA RTX 4090 / A100 / H200</span><span><i class="fa-solid fa-terminal"></i>FULL ROOT ACCESS</span>
+                    <span><i class="fa-solid fa-microchip"></i>AMD RYZEN 9 9950X</span><span><i class="fa-solid fa-microchip"></i>AMD EPYC</span><span><i class="fa-solid fa-microchip"></i>INTEL XEON</span><span><i class="fa-solid fa-hard-drive"></i>NVME SSD</span><span><i class="fa-solid fa-shield-halved"></i>ANTI-DDOS</span><span><i class="fa-solid fa-gauge-high"></i>5 GBPS PORT</span><span><i class="fa-solid fa-bolt"></i>NVIDIA RTX 4090 / A100 / H200</span><span><i class="fa-solid fa-terminal"></i>FULL ROOT ACCESS</span>
+                </div>
             </div>
 
-            <!-- Feature strip -->
-            <div class="no-reveal feature-strip grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-bolt text-xl accent-text"></i><div class="font-display font-bold text-sm text-white">Instant Deployment</div><p class="text-[11px] text-slate-400">Servers provisioned fast after your ticket is confirmed.</p></div>
-                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-shield-halved text-xl text-amber-300"></i><div class="font-display font-bold text-sm text-white">DDoS Protection</div><p class="text-[11px] text-slate-400">OVH DDoS Shield on Noida Ryzen plans.</p></div>
-                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-hard-drive text-xl text-indigo-300"></i><div class="font-display font-bold text-sm text-white">NVMe Storage</div><p class="text-[11px] text-slate-400">Fast NVMe SSD across every VPS tier.</p></div>
-                <div class="rv feature-tile nova-card rounded-2xl p-4 space-y-2"><i class="fa-solid fa-headset text-xl text-cyan-400"></i><div class="font-display font-bold text-sm text-white">24/7 Ticket Support</div><p class="text-[11px] text-slate-400">Live chat inside every support ticket.</p></div>
+            <!-- What we host -->
+            <div id="services-section" class="no-reveal space-y-6 scroll-mt-24">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+                    <div>
+                        <span class="section-kicker text-xs font-mono uppercase tracking-wider accent-text">What we host</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Pick a server type, we handle the rest</h2>
+                    </div>
+                    <span class="text-xs font-mono text-slate-400">Tap a card to jump to its plans</span>
+                </div>
+                <div id="service-tiles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
 
             <!-- Regional Plans Catalog -->
@@ -545,32 +639,54 @@
                 </div>
             </div>
 
-            <!-- How it works -->
-            <div id="how-section" class="no-reveal space-y-6 scroll-mt-24">
+            <!-- Why us -->
+            <div id="why-section" class="no-reveal space-y-6 scroll-mt-24">
                 <div>
-                    <span class="section-kicker text-xs font-mono uppercase tracking-wider accent-text">How it works</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">From order to live server in 3 steps</h2>
+                    <span class="section-kicker text-xs font-mono uppercase tracking-wider text-cyan-400">Why Nova Cloud</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Built for speed, protected by default</h2>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div class="rv step-card nova-card rounded-3xl p-6 space-y-3"><div class="step-num">01</div><div class="font-display font-bold text-white">Pick your region &amp; plan</div><p class="text-xs text-slate-400 leading-relaxed">Browse Ryzen, EPYC, Intel and NVIDIA GPU plans. Open any plan for full specs and billing terms.</p></div>
-                    <div class="rv step-card nova-card rounded-3xl p-6 space-y-3"><div class="step-num">02</div><div class="font-display font-bold text-white">Checkout creates a ticket</div><p class="text-xs text-slate-400 leading-relaxed">Your cart becomes a deployment ticket with the full order summary, so payment and setup stay in one place.</p></div>
-                    <div class="rv step-card nova-card rounded-3xl p-6 space-y-3"><div class="step-num">03</div><div class="font-display font-bold text-white">We confirm &amp; provision</div><p class="text-xs text-slate-400 leading-relaxed">Chat live with our team in the ticket. Once confirmed your server shows up in My Panel.</p></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">01</span><i class="fa-solid fa-microchip text-xl accent-text"></i><div class="font-display font-bold text-white">Latest processors</div><p class="text-xs text-slate-400 leading-relaxed">Ryzen 9 9950X and EPYC cores with high clocks for game servers, bots and busy web apps.</p></div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">02</span><i class="fa-solid fa-shield-halved text-xl text-amber-300"></i><div class="font-display font-bold text-white">DDoS protection</div><p class="text-xs text-slate-400 leading-relaxed">OVH DDoS Shield on Noida Ryzen plans keeps your service online during attacks.</p></div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">03</span><i class="fa-solid fa-hard-drive text-xl text-indigo-300"></i><div class="font-display font-bold text-white">NVMe storage</div><p class="text-xs text-slate-400 leading-relaxed">Fast NVMe SSD on every VPS tier so installs, backups and databases never wait.</p></div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">04</span><i class="fa-solid fa-globe text-xl text-cyan-400"></i><div class="font-display font-bold text-white">Six locations</div><p class="text-xs text-slate-400 leading-relaxed">Noida, Mumbai, Delhi, USA GPU, Taiwan and Germany. Choose the one closest to your users.</p></div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">05</span><i class="fa-solid fa-terminal text-xl accent-text"></i><div class="font-display font-bold text-white">Full root access</div><p class="text-xs text-slate-400 leading-relaxed">Install any software and manage your server your way, with your preferred OS.</p></div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">06</span><i class="fa-solid fa-headset text-xl text-rose-300"></i><div class="font-display font-bold text-white">24/7 ticket support</div><p class="text-xs text-slate-400 leading-relaxed">Live chat inside every ticket. Close it when you are happy, reopen it any time.</p></div>
                 </div>
             </div>
 
-            <div id="faq-section" class="no-reveal space-y-5 scroll-mt-24">
-                <div>
-                    <span class="section-kicker text-xs font-mono uppercase tracking-wider text-cyan-400">FAQ</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Common questions</h2>
+            <!-- How it works -->
+            <div id="how-section" class="no-reveal grid grid-cols-1 lg:grid-cols-2 gap-8 items-center scroll-mt-24">
+                <div class="space-y-6">
+                    <div>
+                        <span class="section-kicker text-xs font-mono uppercase tracking-wider accent-text">How it works</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Online in three steps</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="rv flex gap-4"><div class="step-num shrink-0 w-16">01</div><div><div class="font-display font-bold text-white">Pick your region and plan</div><p class="text-xs text-slate-400 leading-relaxed mt-1">Open any plan for full specs and billing terms, then add it to your cart.</p></div></div>
+                        <div class="rv flex gap-4"><div class="step-num shrink-0 w-16">02</div><div><div class="font-display font-bold text-white">Checkout opens a ticket</div><p class="text-xs text-slate-400 leading-relaxed mt-1">Your order summary goes into a support ticket so payment and setup stay in one place.</p></div></div>
+                        <div class="rv flex gap-4"><div class="step-num shrink-0 w-16">03</div><div><div class="font-display font-bold text-white">We confirm and provision</div><p class="text-xs text-slate-400 leading-relaxed mt-1">Chat live with our team. Once confirmed, your server appears in My Panel.</p></div></div>
+                    </div>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">How do I order a server?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Pick a plan, add it to your cart and check out. A ticket is created with your order, and our team confirms payment and provisioning with you in the ticket chat.</p></details>
-                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">How are GPU servers billed?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">USA NVIDIA GPU plans are billed hourly. Each plan comes with a dedicated GPU and full root access.</p></details>
-                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Which payment methods are accepted?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Payment details are confirmed in your order ticket. Taiwan and Germany plans accept crypto (BTC, ETH, LTC, USDT, USDC, TRX, BNB).</p></details>
-                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Which operating system can I use?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Mention your preferred OS in the ticket, for example Ubuntu 24.04 or Debian 12, and the team will set it up.</p></details>
-                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Can I close my support ticket?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Yes. Open My Panel, find the ticket and press Close Ticket. You can reopen it any time if you need more help.</p></details>
-                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Can I change my login ID or password?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Yes. In My Panel use the Profile and Change Password cards to update your name, login ID and password.</p></details>
+                <div id="chat-mock" class="chat-mock panel-mock p-5 space-y-3">
+                    <div class="flex items-center gap-2 pb-3 border-b border-white/[0.07] text-xs font-semibold text-white"><i class="fa-solid fa-ticket text-cyan-400"></i>Order ticket<span class="ml-auto inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-300"><span class="live-dot"></span>Live</span></div>
+                    <div class="bubble bg-emerald-500/15 border border-emerald-400/25 text-slate-100 ml-auto">Hi, I want Ryzen - 8 in Noida with Ubuntu 24.04.</div>
+                    <div class="bubble bg-indigo-500/15 border border-indigo-400/25 text-slate-100">Nova Cloud: Got it! Please share your payment confirmation.</div>
+                    <div class="bubble bg-emerald-500/15 border border-emerald-400/25 text-slate-100 ml-auto">Paid. Sending the receipt now.</div>
+                    <div class="bubble bg-indigo-500/15 border border-indigo-400/25 text-slate-100">Nova Cloud: Confirmed. Your server is live in My Panel.</div>
                 </div>
+            </div>
+
+            <!-- Payments -->
+            <div id="pay-section" class="no-reveal space-y-4 text-center">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-500">Flexible payment options</div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="rv pay-chip"><i class="fa-solid fa-qrcode accent-text"></i>UPI</span>
+                    <span class="rv pay-chip"><i class="fa-solid fa-credit-card text-indigo-300"></i>Cards</span>
+                    <span class="rv pay-chip"><i class="fa-solid fa-building-columns text-cyan-400"></i>Net banking</span>
+                    <span class="rv pay-chip"><i class="fa-brands fa-bitcoin text-amber-300"></i>Crypto</span>
+                </div>
+                <div class="text-[11px] text-slate-500">Exact payment methods are confirmed in your order ticket. Crypto is available on Taiwan and Germany plans.</div>
             </div>
 
             <!-- Customer Reviews -->
@@ -596,6 +712,32 @@
                     </div>
                     <button type="submit" class="py-2.5 px-4 rounded-xl accent-btn font-bold">Post Review</button>
                 </form>
+            </div>
+
+            <!-- FAQ -->
+            <div id="faq-section" class="no-reveal space-y-5 scroll-mt-24">
+                <div>
+                    <span class="section-kicker text-xs font-mono uppercase tracking-wider text-cyan-400">FAQ</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Common questions</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">How do I order a server?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Pick a plan, add it to your cart and check out. A ticket is created with your order, and our team confirms payment and provisioning with you in the ticket chat.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">How are GPU servers billed?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">USA NVIDIA GPU plans are billed hourly. Each plan comes with a dedicated GPU and full root access.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Which payment methods are accepted?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Payment details are confirmed in your order ticket. Taiwan and Germany plans accept crypto (BTC, ETH, LTC, USDT, USDC, TRX, BNB).</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Which operating system can I use?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Mention your preferred OS in the ticket, for example Ubuntu 24.04 or Debian 12, and the team will set it up.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Can I close my support ticket?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Yes. Open My Panel, find the ticket and press Close Ticket. You can reopen it any time if you need more help.</p></details>
+                    <details class="rv faq-item nova-card-flat rounded-2xl border border-white/10 p-4"><summary class="flex items-center justify-between gap-3 text-sm font-semibold text-white">Can I change my login ID or password?<i class="fa-solid fa-chevron-down text-xs text-slate-400"></i></summary><p class="faq-body mt-3 text-xs text-slate-400 leading-relaxed">Yes. In My Panel use the Profile and Change Password cards to update your name, login ID and password.</p></details>
+                </div>
+            </div>
+
+            <!-- Closing CTA -->
+            <div class="no-reveal cta-band rounded-3xl p-8 sm:p-12 text-center space-y-5">
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white">Ready to deploy your server?</h2>
+                <p class="text-sm text-slate-300 max-w-xl mx-auto">Pick a plan in under a minute, or talk to our team on Discord if you need help choosing.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" onclick="document.getElementById('plans-section')?.scrollIntoView({ behavior: 'smooth' })" class="px-6 py-3.5 rounded-xl accent-btn text-sm font-bold"><i class="fa-solid fa-rocket mr-2"></i>Deploy now</button>
+                    <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-sm font-semibold text-white transition inline-flex items-center gap-2"><i class="fa-brands fa-discord"></i>Talk to us on Discord</a>
+                </div>
             </div>
         </section>
 
@@ -1045,36 +1187,50 @@
     </div>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t border-white/[0.08] bg-surface-950/90 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-10 text-xs text-slate-400">
-            <div class="md:col-span-2 space-y-3">
+    <footer class="relative z-10 border-t border-white/[0.08] bg-surface-950/95 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 md:grid-cols-12 gap-10 text-xs text-slate-400">
+            <div class="col-span-2 md:col-span-4 space-y-4">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center"><i class="fa-solid fa-bolt text-sm"></i></div>
-                    <div class="font-display font-bold text-base text-white">NOVA <span class="accent-text">CLOUD</span></div>
+                    <div class="w-10 h-10 rounded-xl accent-btn flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="font-display font-bold text-lg text-white">NOVA <span class="accent-text">CLOUD</span></div>
                 </div>
-                <p class="max-w-sm leading-relaxed">High-performance NVMe VPS and NVIDIA GPU cloud servers with full root access and 24/7 ticket support.</p>
-                <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/25 font-semibold transition"><i class="fa-brands fa-discord"></i>Join our Discord</a>
+                <p class="max-w-xs leading-relaxed">NVMe VPS and NVIDIA GPU cloud servers with full root access and 24/7 ticket support.</p>
+                <div class="flex items-center gap-2.5">
+                    <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="social-ico" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <button type="button" onclick="openTicketModal()" class="social-ico" aria-label="Open a ticket"><i class="fa-solid fa-ticket"></i></button>
+                    <button type="button" onclick="toggleAiDrawer(true)" class="social-ico" aria-label="AI advisor"><i class="fa-solid fa-sparkles"></i></button>
+                </div>
             </div>
-            <div class="space-y-2.5">
-                <div class="font-display font-bold text-white text-sm">Quick links</div>
-                <button type="button" onclick="switchView('home', 'plans-section')" class="block hover:text-white transition">Hosting plans</button>
-                <button type="button" onclick="switchView('home', 'estimator-section')" class="block hover:text-white transition">Estimator</button>
-                <button type="button" onclick="switchView('home', 'faq-section')" class="block hover:text-white transition">FAQ</button>
-                <button type="button" onclick="switchView('dashboard')" class="block hover:text-white transition">My Panel</button>
-                <button type="button" onclick="openTicketModal()" class="block hover:text-white transition">Open a ticket</button>
+            <div class="md:col-span-2 space-y-2.5">
+                <div class="font-display font-bold text-white text-sm mb-1">Hosting</div>
+                <button type="button" onclick="selectLocation('india-ryzen'); switchView('home','plans-section')" class="foot-link">Noida Ryzen VPS</button>
+                <button type="button" onclick="selectLocation('usa-gpu'); switchView('home','plans-section')" class="foot-link">NVIDIA GPU cloud</button>
+                <button type="button" onclick="selectLocation('india-epyc'); switchView('home','plans-section')" class="foot-link">Mumbai EPYC VPS</button>
+                <button type="button" onclick="selectLocation('india-intel'); switchView('home','plans-section')" class="foot-link">Delhi Intel VPS</button>
             </div>
-            <div class="space-y-2.5">
-                <div class="font-display font-bold text-white text-sm">Locations</div>
-                <div>🇮🇳 Noida, Mumbai, Delhi</div>
-                <div>🇺🇸 Ashburn (GPU)</div>
-                <div>🇹🇼 Taipei</div>
-                <div>🇩🇪 Frankfurt</div>
+            <div class="md:col-span-2 space-y-2.5">
+                <div class="font-display font-bold text-white text-sm mb-1">Company</div>
+                <button type="button" onclick="switchView('home','why-section')" class="foot-link">Why Nova Cloud</button>
+                <button type="button" onclick="switchView('home','reviews-section')" class="foot-link">Reviews</button>
+                <button type="button" onclick="switchView('home','faq-section')" class="foot-link">FAQ</button>
+                <button type="button" onclick="switchView('home','estimator-section')" class="foot-link">Estimator</button>
+            </div>
+            <div class="md:col-span-2 space-y-2.5">
+                <div class="font-display font-bold text-white text-sm mb-1">Account</div>
+                <button type="button" onclick="openAuthModal('login')" class="foot-link">Sign in</button>
+                <button type="button" onclick="openAuthModal('register')" class="foot-link">Create account</button>
+                <button type="button" onclick="switchView('dashboard')" class="foot-link">My Panel</button>
+                <button type="button" onclick="toggleCartDrawer(true)" class="foot-link">Cart</button>
+            </div>
+            <div class="md:col-span-2 space-y-2.5">
+                <div class="font-display font-bold text-white text-sm mb-1">Locations</div>
+                <div>🇮🇳 Noida, Mumbai, Delhi</div><div>🇺🇸 Ashburn (GPU)</div><div>🇹🇼 Taipei</div><div>🇩🇪 Frankfurt</div>
             </div>
         </div>
         <div class="border-t border-white/[0.06]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                 <div>© <span id="footer-year">2026</span> Nova Cloud Infrastructure. All rights reserved.</div>
-                <div class="font-mono">NVMe • EPYC • Ryzen • NVIDIA GPU</div>
+                <div class="inline-flex items-center gap-2 font-mono"><span class="live-dot"></span>All systems operational</div>
             </div>
         </div>
     </footer>
@@ -1094,7 +1250,7 @@
             logoUrl: '',
             discordUrl: 'https://discord.gg/novacloud',
             bgUrl: '',
-            accentColor: '#10b981',
+            accentColor: '#3fd16a',
             bgBlur: 2,
             bgShowthrough: 14,
             specialTitle: 'Launch Offer: Instant NVMe & NVIDIA GPU Deployment',
@@ -1477,6 +1633,56 @@
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+        }
+
+        const SERVICE_META = {
+            'india-ryzen': { icon: 'fa-bolt', color: 'text-emerald-300', tag: 'Game & app servers', blurb: 'Highest clocks and DDoS shield. Best for Minecraft, FiveM and bots.' },
+            'usa-gpu': { icon: 'fa-microchip', color: 'text-cyan-300', tag: 'GPU cloud', blurb: 'Dedicated NVIDIA GPUs billed hourly for AI, rendering and compute.' },
+            'india-epyc': { icon: 'fa-server', color: 'text-indigo-300', tag: 'Web & databases', blurb: 'Many-core EPYC VPS in Mumbai for web stacks and control panels.' },
+            'india-intel': { icon: 'fa-cloud', color: 'text-amber-300', tag: 'General VPS', blurb: 'Reliable Intel VPS in Delhi for sites and backend services.' },
+            'taiwan-vps': { icon: 'fa-earth-asia', color: 'text-rose-300', tag: 'Budget VPS', blurb: 'Low cost Taiwan VPS with Pterodactyl support and crypto payments.' },
+            'germany-vps': { icon: 'fa-earth-europe', color: 'text-sky-300', tag: 'EU VPS', blurb: 'Budget Germany VPS close to European users, crypto accepted.' }
+        };
+
+        function renderServiceTiles() {
+            const box = document.getElementById('service-tiles');
+            if (!box) return;
+            box.innerHTML = LOCATIONS.map(loc => {
+                const m = SERVICE_META[loc.id] || { icon: 'fa-server', color: 'accent-text', tag: 'VPS', blurb: loc.desc };
+                const min = loc.plans.reduce((a, p) => (a === null || p.price < a.price ? p : a), null);
+                return `
+                    <button type="button" onclick="selectLocation('${loc.id}'); switchView('home', 'plans-section')" class="rv svc-card nova-card">
+                        <div class="flex items-center justify-between">
+                            <span class="svc-icon"><i class="fa-solid ${m.icon} ${m.color}"></i></span>
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">${escapeHtml(m.tag)}</span>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-white">${escapeHtml(loc.flag)} ${escapeHtml(loc.name)}</div>
+                            <div class="text-[11px] text-slate-500 font-mono mt-0.5">${escapeHtml(loc.city)}</div>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed flex-1">${escapeHtml(m.blurb)}</p>
+                        <div class="flex items-end justify-between pt-2 border-t border-white/[0.07]">
+                            <div><div class="text-[10px] font-mono uppercase text-slate-500">From</div><div class="svc-price">${escapeHtml(loc.currency)}${min ? Number(min.price).toLocaleString('en-IN') : '-'}<span class="text-xs font-normal text-slate-400">${min ? escapeHtml(min.unit) : ''}</span></div></div>
+                            <span class="text-xs font-semibold accent-text">View plans <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </button>`;
+            }).join('');
+        }
+
+        function startMockLoops() {
+            const cpu = document.getElementById('mock-cpu'), cpuB = document.getElementById('mock-cpu-bar');
+            const ram = document.getElementById('mock-ram'), ramB = document.getElementById('mock-ram-bar');
+            if (cpu && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                setInterval(() => {
+                    const c = 12 + Math.round(Math.random() * 30), r = 38 + Math.round(Math.random() * 14);
+                    cpu.textContent = c + '%'; cpuB.style.width = c + '%';
+                    ram.textContent = r + '%'; ramB.style.width = r + '%';
+                }, 2200);
+            }
+            const chat = document.getElementById('chat-mock');
+            if (chat && 'IntersectionObserver' in window) {
+                new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { chat.classList.add('play'); o.disconnect(); } }), { threshold: 0.3 }).observe(chat);
+            } else if (chat) { chat.classList.add('play'); }
         }
 
         function renderLocationTabs() {
@@ -2983,8 +3189,8 @@
 
         function spyNav() {
             const btns = Array.from(document.querySelectorAll('#site-header nav .nav-btn'));
-            if (btns.length < 4) return;
-            const ids = [null, 'plans-section', 'estimator-section', 'reviews-section'];
+            if (btns.length < 6) return;
+            const ids = [null, 'services-section', 'plans-section', 'estimator-section', 'reviews-section', 'faq-section'];
             const mid = window.innerHeight * 0.35;
             let active = 0;
             ids.forEach((id, i) => {
@@ -2992,11 +3198,13 @@
                 const el = document.getElementById(id);
                 if (el && el.getBoundingClientRect().top <= mid) active = i;
             });
-            btns.slice(0, 4).forEach((b, i) => b.classList.toggle('bg-white/[0.07]', i === active));
+            btns.slice(0, 6).forEach((b, i) => b.classList.toggle('bg-white/[0.07]', i === active));
         }
 
         function setupExtras() {
             firstLocRender = false;
+            renderServiceTiles();
+            startMockLoops();
             const yr = document.getElementById('footer-year');
             if (yr) yr.textContent = String(new Date().getFullYear());
 
