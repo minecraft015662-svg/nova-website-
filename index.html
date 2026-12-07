@@ -9,6 +9,7 @@
     <meta property="og:title" content="Nova Cloud | NVMe VPS &amp; GPU Hosting">
     <meta property="og:description" content="Ryzen 9, EPYC and NVIDIA GPU cloud servers with full root access and 24/7 support.">
     <meta property="og:type" content="website">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nova Cloud","description":"NVMe VPS and NVIDIA GPU cloud hosting with full root access and 24/7 ticket support."}</script>
     <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H33z' fill='white'/%3E%3C/svg%3E">
     <link id="site-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H33z' fill='white'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -456,9 +457,93 @@
         @keyframes heartPop { 0% { transform: scale(.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
         .chip-toggle { display: inline-flex; align-items: center; gap: .4rem; padding: 0 .9rem; border-radius: .75rem; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #cbd5e1; font-weight: 600; transition: all .2s ease; white-space: nowrap; }
         .chip-toggle.on { color: #fb7185; background: rgba(251,113,133,.12); border-color: rgba(251,113,133,.35); }
+    
+        /* ===== Upgrade 6: cinematic visuals ===== */
+        :focus-visible { outline: 2px solid var(--nova-accent); outline-offset: 2px; }
+        .skip-link { position: fixed; left: 12px; top: -60px; z-index: 500; padding: .6rem 1rem; border-radius: .75rem; background: var(--nova-accent); color: #04120a; font-weight: 700; font-size: 12px; transition: top .2s ease; }
+        .skip-link:focus { top: 12px; }
+
+        #aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        #aurora i { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .34; mix-blend-mode: screen; will-change: transform; }
+        #aurora i:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: -14vw; background: radial-gradient(circle, var(--nova-accent), transparent 65%); animation: drift1 24s ease-in-out infinite alternate; }
+        #aurora i:nth-child(2) { width: 40vw; height: 40vw; right: -10vw; top: 14vh; background: radial-gradient(circle, #6366f1, transparent 65%); animation: drift2 28s ease-in-out infinite alternate; }
+        #aurora i:nth-child(3) { width: 36vw; height: 36vw; left: 28vw; bottom: -20vw; background: radial-gradient(circle, #22d3ee, transparent 65%); opacity: .22; animation: drift3 32s ease-in-out infinite alternate; }
+        @keyframes drift1 { to { transform: translate(14vw, 12vh) scale(1.25); } }
+        @keyframes drift2 { to { transform: translate(-16vw, 10vh) scale(1.15); } }
+        @keyframes drift3 { to { transform: translate(-14vw, -14vh) scale(1.3); } }
+        #noise { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+        .accent-btn::before { content: ''; position: absolute; top: 0; left: -120%; width: 55%; height: 100%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-20deg); transition: left .65s ease; }
+        .accent-btn:hover::before { left: 140%; }
+
+        .wr span { display: inline-block; opacity: 0; transform: translateY(.7em) rotate(2deg); filter: blur(6px); transition: opacity .6s ease, transform .7s cubic-bezier(.22,1,.36,1), filter .6s ease; transition-delay: calc(var(--i) * 55ms); }
+        .wr.in span { opacity: 1; transform: none; filter: none; }
+
+        .svc-card::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+            background: conic-gradient(from var(--ang), transparent 0 55%, var(--nova-accent), #22d3ee, #818cf8, transparent);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spinAng 4s linear infinite; }
+        .svc-card:hover::after { opacity: 1; }
+        .svc-card { position: relative; }
+
+        /* bento visuals */
+        .core-row { display: grid; grid-template-columns: 54px 1fr 38px; align-items: center; gap: .75rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #94a3b8; }
+        .core-bar { height: 6px; border-radius: 9999px; background: rgba(255,255,255,.07); overflow: hidden; }
+        .core-bar > i { display: block; height: 100%; border-radius: 9999px; background: linear-gradient(90deg, var(--nova-accent), #22d3ee); animation: coreLoad var(--d, 3s) ease-in-out infinite alternate; }
+        @keyframes coreLoad { from { width: var(--a, 20%); } to { width: var(--b, 85%); } }
+        .ring { position: absolute; width: 64px; height: 64px; border-radius: 9999px; border: 1.5px solid rgba(251,191,36,.55); animation: ringOut 3s ease-out infinite; }
+        @keyframes ringOut { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.8); opacity: 0; } }
+        .stream { position: relative; height: 64px; overflow: hidden; border-radius: .9rem; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); }
+        .stream i { position: absolute; left: -45%; height: 3px; width: 45%; border-radius: 9999px; background: linear-gradient(90deg, transparent, var(--nova-accent), transparent); animation: streamMove 1.9s linear infinite; }
+        .stream i:nth-child(1) { top: 12px; animation-delay: 0s; } .stream i:nth-child(2) { top: 26px; animation-delay: .5s; width: 60%; } .stream i:nth-child(3) { top: 40px; animation-delay: 1s; } .stream i:nth-child(4) { top: 52px; animation-delay: .25s; width: 35%; }
+        @keyframes streamMove { to { left: 110%; } }
+        .term { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.9; color: #cbd5e1; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.07); border-radius: .9rem; padding: .8rem 1rem; }
+        .term .type-line { width: 0; overflow: hidden; white-space: nowrap; }
+        .play .type-line { animation: typing 1.1s steps(var(--n)) var(--d) forwards; }
+        @keyframes typing { to { width: calc(var(--n) * 1ch); } }
+        .term .ok { color: var(--nova-accent); }
+        .flag-float { font-size: 1.9rem; display: inline-block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+
+        /* review marquee */
+        .rev-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+        .rev-track { display: flex; width: max-content; animation: marquee var(--dur, 45s) linear infinite; }
+        .rev-marquee:hover .rev-track { animation-play-state: paused; }
+        .rev-track > div { width: 320px; flex-shrink: 0; margin-right: 1rem; }
+
+        .foot-mark { font-family: 'Space Grotesk', sans-serif; font-weight: 800; letter-spacing: -.04em; line-height: .9; text-align: center; font-size: clamp(3.2rem, 14vw, 11rem); user-select: none; padding: 1rem 0 .4rem;
+            background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        /* admin charts */
+        .donut { width: 92px; height: 92px; border-radius: 9999px; position: relative; flex-shrink: 0; transition: transform .4s ease; }
+        .donut:hover { transform: rotate(8deg) scale(1.05); }
+        .donut::after { content: ''; position: absolute; inset: 14px; border-radius: 9999px; background: #0a0f1c; }
+        .donut b { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; color: #fff; }
+        .bar-fill { transition: width 1s cubic-bezier(.22,1,.36,1); }
+
+        .modal-solid { background: #070b16 !important; }
+        .stepper { display: flex; align-items: center; gap: .5rem; }
+        .stepper .dot { width: 22px; height: 22px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 10px; background: rgba(255,255,255,.07); color: #94a3b8; border: 1px solid rgba(255,255,255,.1); }
+        .stepper .dot.done { background: var(--nova-accent); color: #04120a; border-color: transparent; }
+        .stepper .dot.now { border-color: var(--nova-accent); color: var(--nova-accent); animation: logoPulse 2s infinite; }
+        .stepper .line { flex: 1; height: 2px; background: rgba(255,255,255,.08); border-radius: 9999px; }
+        .stepper .line.done { background: var(--nova-accent); }
+        .finder-opt { text-align: left; display: flex; gap: .9rem; align-items: center; padding: .9rem 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); transition: transform .18s ease, border-color .18s ease, background .18s ease; width: 100%; }
+        .finder-opt:hover { transform: translateX(4px); border-color: rgba(63,209,106,.5); background: rgba(255,255,255,.06); }
+        .code-block { position: relative; margin-top: .5rem; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.08); border-radius: .8rem; padding: .8rem 3rem .8rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #a7f3d0; white-space: pre-wrap; word-break: break-word; }
+        .code-block button { position: absolute; right: .5rem; top: .5rem; width: 30px; height: 30px; border-radius: .6rem; background: rgba(255,255,255,.08); color: #cbd5e1; font-size: 11px; transition: background .2s ease; }
+        .code-block button:hover { background: var(--nova-accent); color: #04120a; }
+        .badge-tag { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .5rem; border-radius: 9999px; font-size: 9px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; }
+        .badge-best { background: rgba(63,209,106,.15); color: #86efac; border: 1px solid rgba(63,209,106,.35); }
+        .badge-entry { background: rgba(34,211,238,.12); color: #67e8f9; border: 1px solid rgba(34,211,238,.3); }
+        .notif-item { display: flex; gap: .7rem; width: 100%; text-align: left; padding: .6rem .7rem; border-radius: .7rem; font-size: 12px; color: #cbd5e1; transition: background .15s ease; }
+        .notif-item:hover { background: rgba(255,255,255,.08); }
+        .notif-item.unseen { background: rgba(63,209,106,.07); }
+        #notif-menu { animation: menuIn .22s ease; background: #070b16 !important; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
     </style>
 </head>
 <body class="nova-grid-bg min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="noise" aria-hidden="true"></div>
     <!-- Auto-Swift VPS Hardware Photo Background (Switches Every 5 Seconds) -->
     <div id="vps-swift-photo-bg" aria-hidden="true">
         <div id="vps-bg-slide-a" class="vps-swift-slide active" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80');"></div>
@@ -515,6 +600,28 @@
         </div>
     </div>
 
+    <!-- Server / Finder / Guide modals -->
+    <div id="server-modal" class="fixed inset-0 z-[110] hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal('server')"></div>
+        <div class="absolute inset-0 overflow-y-auto p-4 flex items-start sm:items-center justify-center pointer-events-none">
+            <div id="server-body" class="pointer-events-auto panel-mock modal-solid w-full max-w-2xl p-5 sm:p-7 pop-in"></div>
+        </div>
+    </div>
+
+    <div id="finder-modal" class="fixed inset-0 z-[110] hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal('finder')"></div>
+        <div class="absolute inset-0 overflow-y-auto p-4 flex items-start sm:items-center justify-center pointer-events-none">
+            <div id="finder-body" class="pointer-events-auto panel-mock modal-solid w-full max-w-2xl p-5 sm:p-7 pop-in"></div>
+        </div>
+    </div>
+
+    <div id="guide-modal" class="fixed inset-0 z-[110] hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal('guide')"></div>
+        <div class="absolute inset-0 overflow-y-auto p-4 flex items-start sm:items-center justify-center pointer-events-none">
+            <div id="guide-body" class="pointer-events-auto panel-mock modal-solid w-full max-w-3xl p-5 sm:p-7 pop-in"></div>
+        </div>
+    </div>
+
     <!-- Scroll progress + back to top -->
     <div id="scroll-progress" aria-hidden="true"></div>
     <button type="button" id="to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" class="accent-btn shadow-xl"><i class="fa-solid fa-arrow-up"></i></button>
@@ -533,6 +640,9 @@
             <button type="button" onclick="document.getElementById('announce-bar').classList.add('announce-hide')" aria-label="Close announcement" class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-500 hover:text-white hover:bg-white/10 transition"><i class="fa-solid fa-xmark text-[10px]"></i></button>
         </div>
     </div>
+
+    <!-- Maintenance banner -->
+    <div id="maint-banner" class="hidden relative z-20 bg-amber-500/15 border-b border-amber-400/30 text-amber-200 text-xs text-center py-2 px-4"><i class="fa-solid fa-screwdriver-wrench mr-2"></i><span id="maint-text"></span></div>
 
     <!-- Main Top Navigation -->
     <header id="site-header" class="sticky top-0 z-30 border-b border-white/[0.08] bg-surface-950/85 backdrop-blur-xl">
@@ -563,6 +673,13 @@
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" onclick="openPalette()" title="Search (Ctrl K)" class="hdr-btn hidden sm:inline-flex items-center justify-center"><i class="fa-solid fa-magnifying-glass"></i><span class="hidden 2xl:inline text-slate-400">Search</span><kbd class="hidden 2xl:inline">Ctrl K</kbd></button>
                 <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" title="Discord" class="hdr-btn hidden sm:inline-flex items-center justify-center !bg-indigo-500/15 !border-indigo-400/25 !text-indigo-300"><i class="fa-brands fa-discord text-sm"></i><span class="hidden 2xl:inline">Discord</span></a>
+                <div class="relative" id="notif-wrap">
+                    <button type="button" id="notif-btn" onclick="toggleNotifMenu()" title="Notifications" class="hdr-btn hidden inline-flex items-center justify-center relative"><i class="fa-solid fa-bell"></i><span id="notif-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-mono flex items-center justify-center">0</span></button>
+                    <div id="notif-menu" class="hidden absolute right-0 top-[calc(100%+12px)] w-80 panel-mock p-2 z-50">
+                        <div class="flex items-center justify-between px-3 py-2 border-b border-white/[0.08] mb-1"><span class="font-display font-bold text-white text-sm">Notifications</span><button type="button" onclick="markAllNotifs()" class="text-[11px] font-semibold text-indigo-300 hover:text-indigo-200">Mark all read</button></div>
+                        <div id="notif-list" class="max-h-80 overflow-y-auto"></div>
+                    </div>
+                </div>
                 <button type="button" onclick="toggleCartDrawer(true)" class="hdr-btn inline-flex items-center justify-center"><i class="fa-solid fa-cart-shopping accent-text"></i><span class="hidden sm:inline">Cart</span><span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-mono text-[10px] font-bold">0</span></button>
                 <button type="button" onclick="openTicketModal()" title="Support tickets" class="hdr-btn hidden sm:inline-flex items-center justify-center !text-cyan-300"><i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Ticket</span></button>
                 <div class="relative" id="user-wrap">
@@ -602,7 +719,7 @@
     </header>
 
     <!-- Main Container -->
-    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <main id="main" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <!-- Home Storefront View -->
         <section id="view-home" class="space-y-16">
             <!-- Hero Section -->
@@ -611,7 +728,7 @@
                 <canvas id="hero-canvas" aria-hidden="true"></canvas>
                 <div class="hero-orb hero-orb-a"></div><div class="hero-orb hero-orb-b"></div>
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-4 sm:py-8">
-                    <div class="lg:col-span-7 space-y-6">
+                    <div id="hero-copy" class="lg:col-span-7 space-y-6">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs font-mono text-emerald-300">
                             <span class="live-dot"></span>
                             <span id="hero-special-badge">Launch Offer: Instant NVMe &amp; NVIDIA GPU Deployment</span>
@@ -625,7 +742,7 @@
                         <div class="flex flex-wrap items-center gap-3">
                             <button type="button" onclick="document.getElementById('plans-section')?.scrollIntoView({ behavior: 'smooth' })" class="px-6 py-3.5 rounded-xl accent-btn text-sm font-bold shadow-lg"><i class="fa-solid fa-rocket mr-2"></i>View plans</button>
                             <a data-discord-link href="https://discord.gg/novacloud" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-sm font-semibold text-white transition inline-flex items-center gap-2"><i class="fa-brands fa-discord text-indigo-300"></i>Join Discord</a>
-                            <button type="button" onclick="toggleAiDrawer(true)" class="px-4 py-3.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition"><i class="fa-solid fa-sparkles accent-text mr-1.5"></i>Ask AI advisor</button>
+                            <button type="button" onclick="openFinder()" class="px-4 py-3.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition"><i class="fa-solid fa-wand-magic-sparkles accent-text mr-1.5"></i>Find my plan</button>
                         </div>
                         <div class="flex flex-wrap gap-2.5 pt-1">
                             <span class="trust-chip"><i class="fa-solid fa-globe"></i><b id="stat-locations" data-count="6">0</b> locations</span>
@@ -678,7 +795,7 @@
                         <span class="section-kicker text-xs font-mono uppercase tracking-wider accent-text">What we host</span>
                         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Pick a server type, we handle the rest</h2>
                     </div>
-                    <span class="text-xs font-mono text-slate-400">Tap a card to jump to its plans</span>
+                    <button type="button" onclick="openFinder()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white transition"><i class="fa-solid fa-wand-magic-sparkles accent-text"></i>Not sure? Find my plan</button>
                 </div>
                 <div id="service-tiles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
@@ -779,18 +896,63 @@
             </div>
 
             <!-- Why us -->
-            <div id="why-section" class="no-reveal space-y-6 scroll-mt-24">
-                <div>
+            <div id="why-section" class="no-reveal space-y-8 scroll-mt-24">
+                <div class="max-w-2xl">
                     <span class="section-kicker text-xs font-mono uppercase tracking-wider text-cyan-400">Why Nova Cloud</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Built for speed, protected by default</h2>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Built for speed, protected by default</h2>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">Fast hardware, sensible defaults and humans on the other side of every ticket.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">01</span><i class="fa-solid fa-microchip text-xl accent-text"></i><div class="font-display font-bold text-white">Latest processors</div><p class="text-xs text-slate-400 leading-relaxed">Ryzen 9 9950X and EPYC cores with high clocks for game servers, bots and busy web apps.</p></div>
-                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">02</span><i class="fa-solid fa-shield-halved text-xl text-amber-300"></i><div class="font-display font-bold text-white">DDoS protection</div><p class="text-xs text-slate-400 leading-relaxed">OVH DDoS Shield on Noida Ryzen plans keeps your service online during attacks.</p></div>
-                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">03</span><i class="fa-solid fa-hard-drive text-xl text-indigo-300"></i><div class="font-display font-bold text-white">NVMe storage</div><p class="text-xs text-slate-400 leading-relaxed">Fast NVMe SSD on every VPS tier so installs, backups and databases never wait.</p></div>
-                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">04</span><i class="fa-solid fa-globe text-xl text-cyan-400"></i><div class="font-display font-bold text-white">Six locations</div><p class="text-xs text-slate-400 leading-relaxed">Noida, Mumbai, Delhi, USA GPU, Taiwan and Germany. Choose the one closest to your users.</p></div>
-                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">05</span><i class="fa-solid fa-terminal text-xl accent-text"></i><div class="font-display font-bold text-white">Full root access</div><p class="text-xs text-slate-400 leading-relaxed">Install any software and manage your server your way, with your preferred OS.</p></div>
-                    <div class="rv why-card nova-card rounded-3xl p-6 space-y-3"><span class="why-num">06</span><i class="fa-solid fa-headset text-xl text-rose-300"></i><div class="font-display font-bold text-white">24/7 ticket support</div><p class="text-xs text-slate-400 leading-relaxed">Live chat inside every ticket. Close it when you are happy, reopen it any time.</p></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+                    <div class="rv why-card nova-card rounded-3xl p-6 lg:col-span-3 space-y-4">
+                        <div class="flex items-center justify-between"><i class="fa-solid fa-microchip text-xl accent-text"></i><span class="trust-chip">Ryzen 9 · EPYC · Xeon</span></div>
+                        <div class="font-display font-bold text-xl text-white">Latest processors</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">High-clock Ryzen 9 9950X and many-core EPYC for game servers, bots and busy web apps.</p>
+                        <div class="space-y-2.5 pt-1">
+                            <div class="core-row"><span>vCore 1</span><div class="core-bar"><i style="--a:30%;--b:88%;--d:2.6s"></i></div><span>demo</span></div>
+                            <div class="core-row"><span>vCore 2</span><div class="core-bar"><i style="--a:55%;--b:92%;--d:3.4s"></i></div><span>demo</span></div>
+                            <div class="core-row"><span>vCore 3</span><div class="core-bar"><i style="--a:15%;--b:64%;--d:2.9s"></i></div><span>demo</span></div>
+                            <div class="core-row"><span>vCore 4</span><div class="core-bar"><i style="--a:40%;--b:78%;--d:3.8s"></i></div><span>demo</span></div>
+                        </div>
+                    </div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 lg:col-span-3 space-y-4">
+                        <div class="flex items-center justify-between"><i class="fa-solid fa-shield-halved text-xl text-amber-300"></i><span class="trust-chip">OVH DDoS Shield</span></div>
+                        <div class="font-display font-bold text-xl text-white">DDoS protection</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Noida Ryzen plans sit behind the OVH DDoS Shield to keep your service reachable during attacks.</p>
+                        <div class="relative h-32 flex items-center justify-center"><span class="ring"></span><span class="ring" style="animation-delay:1s"></span><span class="ring" style="animation-delay:2s"></span><i class="fa-solid fa-shield-halved text-4xl text-amber-300 relative"></i></div>
+                    </div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 lg:col-span-2 space-y-4">
+                        <i class="fa-solid fa-hard-drive text-xl text-indigo-300"></i>
+                        <div class="font-display font-bold text-lg text-white">NVMe storage</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Fast NVMe SSD on every VPS tier, so installs and databases never wait.</p>
+                        <div class="stream"><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 lg:col-span-2 space-y-4">
+                        <i class="fa-solid fa-globe text-xl text-cyan-400"></i>
+                        <div class="font-display font-bold text-lg text-white">Six locations</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Noida, Mumbai, Delhi, USA GPU, Taiwan and Germany. Pick the closest to your users.</p>
+                        <div class="flex items-center justify-between px-1"><span class="flag-float float-a">🇮🇳</span><span class="flag-float float-b">🇺🇸</span><span class="flag-float float-a" style="animation-delay:-2s">🇹🇼</span><span class="flag-float float-b" style="animation-delay:-5s">🇩🇪</span></div>
+                    </div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 lg:col-span-2 space-y-4">
+                        <i class="fa-solid fa-terminal text-xl accent-text"></i>
+                        <div class="font-display font-bold text-lg text-white">Full root access</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Install anything. Your server, your rules.</p>
+                        <div class="term" data-play>
+                            <div class="type-line" style="--n:21;--d:.1s">$ ssh root@your-server</div>
+                            <div class="type-line" style="--n:19;--d:1.3s">Welcome to Nova Cloud</div>
+                            <div class="type-line" style="--n:24;--d:2.4s">root@nova:~# apt update</div>
+                            <div class="type-line ok" style="--n:15;--d:3.5s">✔ you are in control</div>
+                        </div>
+                    </div>
+                    <div class="rv why-card nova-card rounded-3xl p-6 sm:p-8 lg:col-span-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div class="flex items-start gap-4">
+                            <span class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-headset text-rose-300"></i></span>
+                            <div><div class="font-display font-bold text-xl text-white">24/7 ticket support</div><p class="text-xs text-slate-400 leading-relaxed mt-1 max-w-xl">Live chat inside every ticket. Close it when you are happy, reopen it any time. Not sure where to start? Use the plan finder or browse the guides.</p></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <button type="button" onclick="openTicketModal()" class="px-5 py-3 rounded-xl accent-btn text-xs font-bold"><i class="fa-solid fa-ticket mr-1.5"></i>Open a ticket</button>
+                            <button type="button" onclick="switchView('home','guides-section')" class="px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white transition"><i class="fa-solid fa-book-open mr-1.5 text-cyan-400"></i>Browse guides</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -851,6 +1013,19 @@
                     </div>
                     <button type="submit" class="py-2.5 px-4 rounded-xl accent-btn font-bold">Post Review</button>
                 </form>
+            </div>
+
+            <!-- Guides -->
+            <div id="guides-section" class="no-reveal space-y-6 scroll-mt-24">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="max-w-xl">
+                        <span class="section-kicker text-xs font-mono uppercase tracking-wider accent-text">Help center</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Guides to get you running</h2>
+                        <p class="text-sm text-slate-400 mt-3">Short, copy-paste friendly walkthroughs for Ubuntu and Debian servers.</p>
+                    </div>
+                    <div class="relative w-full md:w-72"><i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input id="guide-search" type="text" oninput="renderGuides()" placeholder="Search guides..." class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white text-xs"></div>
+                </div>
+                <div id="guide-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
 
             <!-- FAQ -->
@@ -993,6 +1168,9 @@
                     <button type="button" id="adm-side-brand" onclick="switchAdminTab('brand')" class="adm-side-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         <i class="fa-solid fa-paintbrush w-4 text-center"></i><span>Branding, BG &amp; Discord</span>
                     </button>
+                    <button type="button" id="adm-side-store" onclick="switchAdminTab('store')" class="adm-side-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
+                        <i class="fa-solid fa-store w-4 text-center"></i><span>Store &amp; Promos</span>
+                    </button>
                     <button type="button" id="adm-side-auth" onclick="switchAdminTab('auth')" class="adm-side-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition">
                         <i class="fa-solid fa-key w-4 text-center"></i><span>Login Providers</span>
                     </button>
@@ -1044,6 +1222,16 @@
 
                     <!-- Section: Overview (Recent Orders + Recent Tickets Side-by-Side) -->
                     <div id="adm-panel-overview" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2 grid grid-cols-1 lg:grid-cols-5 gap-4">
+                            <div class="lg:col-span-3 nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
+                                <div class="flex items-center justify-between"><h3 class="font-display font-bold text-sm text-white">Revenue by region</h3><span class="text-[10px] font-mono text-slate-500">Active orders</span></div>
+                                <div id="adm-chart-revenue" class="space-y-3 text-xs"></div>
+                            </div>
+                            <div class="lg:col-span-2 nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
+                                <h3 class="font-display font-bold text-sm text-white">Status overview</h3>
+                                <div id="adm-chart-status" class="space-y-4 text-xs"></div>
+                            </div>
+                        </div>
                         <div class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3">
                             <div class="flex items-center justify-between">
                                 <h3 class="font-display font-bold text-sm text-white">Recent orders</h3>
@@ -1180,6 +1368,47 @@
                         </div>
                     </div>
 
+                    <!-- Section: Store & Promos -->
+                    <div id="adm-panel-store" class="hidden space-y-5">
+                        <div class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
+                            <div><h3 class="text-xs font-mono uppercase tracking-wider text-indigo-300">Store controls</h3><p class="text-xs text-slate-400 mt-0.5">Maintenance mode shows a banner and pauses new orders.</p></div>
+                            <div class="flex items-center justify-between gap-3 bg-surface-950/80 border border-white/[0.07] rounded-xl p-4 text-xs">
+                                <div><div class="font-semibold text-white">Maintenance mode</div><div class="text-slate-400 mt-0.5">Customers can browse but cannot check out.</div></div>
+                                <label class="switch"><input type="checkbox" id="adm-maint-toggle" onchange="saveStoreSettings(false)"><span class="slider"></span></label>
+                            </div>
+                            <input type="text" id="adm-maint-msg" onchange="saveStoreSettings(false)" placeholder="Banner message, e.g. We are upgrading our network. Orders resume soon." class="w-full px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white text-xs">
+                        </div>
+
+                        <div class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
+                            <div><h3 class="text-xs font-mono uppercase tracking-wider text-indigo-300">Promo codes</h3><p class="text-xs text-slate-400 mt-0.5">Customers enter these in the cart. A code never stacks with the global promo discount, the higher one wins.</p></div>
+                            <form onsubmit="addPromoCode(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+                                <input type="text" id="adm-promo-code" required placeholder="CODE" class="px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white font-mono uppercase">
+                                <input type="number" id="adm-promo-pct" required min="1" max="50" placeholder="Percent off (1-50)" class="px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white">
+                                <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl accent-btn font-bold"><i class="fa-solid fa-plus mr-1.5"></i>Add promo code</button>
+                            </form>
+                            <div id="adm-promo-list" class="space-y-2 text-xs"></div>
+                        </div>
+
+                        <div class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-4">
+                            <div><h3 class="text-xs font-mono uppercase tracking-wider text-indigo-300">Long-term billing discounts</h3><p class="text-xs text-slate-400 mt-0.5">Percent off when customers pre-pay monthly plans for longer terms. Hourly GPU plans are not affected.</p></div>
+                            <div class="grid grid-cols-3 gap-3 text-xs">
+                                <label class="space-y-1"><span class="text-slate-400">3 months</span><input type="number" id="adm-td-3" min="0" max="50" onchange="saveStoreSettings(false)" class="w-full px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white"></label>
+                                <label class="space-y-1"><span class="text-slate-400">6 months</span><input type="number" id="adm-td-6" min="0" max="50" onchange="saveStoreSettings(false)" class="w-full px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white"></label>
+                                <label class="space-y-1"><span class="text-slate-400">12 months</span><input type="number" id="adm-td-12" min="0" max="50" onchange="saveStoreSettings(false)" class="w-full px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white"></label>
+                            </div>
+                        </div>
+
+                        <div class="nova-card-flat rounded-2xl p-5 border border-white/10 space-y-3">
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-300">Export data (CSV)</h3>
+                            <div class="flex flex-wrap gap-2.5 text-xs">
+                                <button type="button" onclick="exportCsv('orders')" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 font-semibold text-white"><i class="fa-solid fa-download mr-1.5 accent-text"></i>Orders</button>
+                                <button type="button" onclick="exportCsv('customers')" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 font-semibold text-white"><i class="fa-solid fa-download mr-1.5 accent-text"></i>Customers</button>
+                                <button type="button" onclick="exportCsv('tickets')" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 font-semibold text-white"><i class="fa-solid fa-download mr-1.5 accent-text"></i>Tickets</button>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Customer export contains names, login IDs and roles only, never passwords.</p>
+                        </div>
+                    </div>
+
                     <!-- Section: Login Providers -->
                     <div id="adm-panel-auth" class="hidden nova-card-flat rounded-2xl p-5 border border-white/10 space-y-5">
                         <div>
@@ -1254,6 +1483,15 @@
             </div>
             <div id="cart-items-list" class="flex-1 overflow-y-auto py-4 space-y-2.5 text-xs"></div>
             <div class="border-t border-white/10 pt-4 space-y-3">
+                <div class="flex gap-2">
+                    <input id="cart-promo-input" type="text" placeholder="Promo code" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode();}" class="flex-1 px-3 py-2.5 rounded-xl bg-surface-900 border border-white/10 text-white text-xs uppercase font-mono">
+                    <button type="button" onclick="applyPromoCode()" class="px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-xs font-semibold text-white transition">Apply</button>
+                </div>
+                <div id="cart-promo-msg" class="text-[11px] min-h-[14px]"></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="cart-os" class="px-3 py-2.5 rounded-xl bg-surface-900 border border-white/10 text-slate-200 text-xs"><option>Ubuntu 24.04 LTS</option><option>Ubuntu 22.04 LTS</option><option>Debian 12</option><option>Other (tell us in notes)</option></select>
+                    <input id="cart-notes" type="text" placeholder="Notes (optional)" class="px-3 py-2.5 rounded-xl bg-surface-900 border border-white/10 text-white text-xs">
+                </div>
                 <div class="flex items-center justify-between text-xs text-slate-400">
                     <span>Promo Discount</span>
                     <span id="cart-discount-label" class="font-mono text-emerald-400">0%</span>
@@ -1368,10 +1606,11 @@
                 <div>🇮🇳 Noida, Mumbai, Delhi</div><div>🇺🇸 Ashburn (GPU)</div><div>🇹🇼 Taipei</div><div>🇩🇪 Frankfurt</div>
             </div>
         </div>
+        <div class="foot-mark" aria-hidden="true">NOVA CLOUD</div>
         <div class="border-t border-white/[0.06]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                 <div>© <span id="footer-year">2026</span> Nova Cloud Infrastructure. All rights reserved.</div>
-                <div class="inline-flex items-center gap-2 font-mono"><span class="live-dot"></span>All systems operational</div>
+                <div id="accent-picker" class="inline-flex items-center gap-2"></div>
             </div>
         </div>
     </footer>
@@ -1553,6 +1792,7 @@
             authMode: 'login',
             currentUser: null,
             authSettings: { registerEnabled: true, googleEnabled: true, googleClientId: '', discordEnabled: true, discordClientId: '' },
+            store: { maintenance: false, maintenanceMsg: 'We are doing maintenance. New orders are paused for now.', promoCodes: [{ code: 'NOVA10', pct: 10, active: true }], termDisc: { 3: 0, 6: 0, 12: 0 } },
             branding: { ...DEFAULT_BRANDING },
             cart: [],
             users: [
@@ -1623,6 +1863,7 @@
                     tickets: appState.tickets,
                     reviews: appState.reviews,
                     authSettings: appState.authSettings,
+                    store: appState.store,
                     currentUserId: appState.currentUser ? appState.currentUser.id : null,
                     plans: Object.fromEntries(LOCATIONS.map(l => [l.id, l.plans]))
                 };
@@ -1645,6 +1886,7 @@
                 if (Array.isArray(parsed.tickets)) appState.tickets = parsed.tickets;
                 if (Array.isArray(parsed.reviews) && parsed.reviews.length) appState.reviews = parsed.reviews;
                 if (parsed.authSettings) appState.authSettings = { ...appState.authSettings, ...parsed.authSettings };
+                if (parsed.store) appState.store = { ...appState.store, ...parsed.store, termDisc: { ...appState.store.termDisc, ...(parsed.store.termDisc || {}) } };
                 if (parsed.plans) LOCATIONS.forEach(l => { if (Array.isArray(parsed.plans[l.id])) l.plans = parsed.plans[l.id]; });
                 if (parsed.currentUserId) appState.currentUser = appState.users.find(u => u.id === parsed.currentUserId) || null;
             } catch (err) {
@@ -1668,7 +1910,7 @@
             const dUrl = ((appState.branding && appState.branding.discordUrl) || '').trim();
             if (/^https?:\/\//i.test(dUrl)) document.querySelectorAll('[data-discord-link]').forEach(a => { a.href = dUrl; });
             const b = appState.branding || DEFAULT_BRANDING;
-            document.documentElement.style.setProperty('--nova-accent', b.accentColor || '#10b981');
+            document.documentElement.style.setProperty('--nova-accent', visitorAccent() || b.accentColor || '#10b981');
             document.documentElement.style.setProperty('--nova-bg-blur', `${Number(b.bgBlur ?? 2)}px`);
             document.documentElement.style.setProperty('--nova-bg-showthrough', `${Number(b.bgShowthrough ?? 14)}%`);
 
@@ -1905,7 +2147,7 @@
                         <img src="${escapeHtml(plan.photo || loc.photo)}" alt="${escapeHtml(plan.name)}" class="card-media-thumb" onerror="this.onerror=null;this.src='https://placehold.co/600x240/0a0f1c/10b981?text=VPS+Node';" />
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <div class="font-display font-bold text-base text-white">${escapeHtml(plan.name)}</div>
+                                <div class="font-display font-bold text-base text-white flex items-center gap-2 flex-wrap">${escapeHtml(plan.name)}${planBadge(loc, plan)}</div>
                                 <div class="text-[11px] font-mono text-slate-400">${escapeHtml(loc.city)}</div>
                             </div>
                             <div class="text-right">
@@ -2020,13 +2262,15 @@
             `).join('');
 
             const subtotal = appState.cart.reduce((s, i) => s + i.price * i.qty, 0);
-            const discPct = Math.min(50, Math.max(0, Number(appState.branding.promoDiscount || 0)));
+            const discPct = currentDiscountPct();
             const finalTotal = Math.round(subtotal * (1 - discPct / 100));
             if (discEl) discEl.textContent = `${discPct}%`;
             if (totalEl) totalEl.textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
+            updateCartExtras(subtotal, discPct);
         }
 
         function checkoutCartToTicket() {
+            if (appState.store.maintenance) { showToast('Orders are paused during maintenance. Please try again soon.', 'info'); return; }
             if (!appState.cart.length) {
                 showToast('Add at least one server plan to your cart first.', 'error');
                 return;
@@ -2038,9 +2282,12 @@
                 return;
             }
             const userEmail = appState.currentUser.email;
+            const osPick = document.getElementById('cart-os')?.value || 'Ubuntu 24.04 LTS';
+            const notePick = (document.getElementById('cart-notes')?.value || '').trim();
+            const promoUsed = appliedPromo ? appliedPromo.code : '';
             const summaryLines = appState.cart.map(i => `${i.qty}x ${i.name} (${i.region}) — ${i.currency}${(i.price * i.qty).toLocaleString('en-IN')}${i.unit}`);
             const subtotal = appState.cart.reduce((s, i) => s + i.price * i.qty, 0);
-            const discPct = Math.min(50, Math.max(0, Number(appState.branding.promoDiscount || 0)));
+            const discPct = currentDiscountPct();
             const finalTotal = Math.round(subtotal * (1 - discPct / 100));
 
             appState.cart.forEach((item, idx) => {
@@ -2052,6 +2299,9 @@
                     priceLabel: `${item.currency}${(item.price * item.qty).toLocaleString('en-IN')}${item.unit}`,
                     amount: Math.round(item.price * item.qty * (1 - discPct / 100)),
                     ip: 'Provisioning...',
+                    createdAt: Date.now(),
+                    os: osPick,
+                    promo: promoUsed,
                     status: 'Pending'
                 });
             });
@@ -2065,7 +2315,7 @@
                 messages: [
                     {
                         sender: 'user',
-                        text: `Deployment ticket created for: ${summaryLines.join(', ')}. Total Payment: ₹${finalTotal.toLocaleString('en-IN')}. Please confirm payment / provisioning details.`,
+                        text: `Deployment ticket created for: ${summaryLines.join(', ')}. Total Payment: ₹${finalTotal.toLocaleString('en-IN')}. Preferred OS: ${osPick}.${promoUsed ? ' Promo code: ' + promoUsed + '.' : ''}${notePick ? ' Notes: ' + notePick + '.' : ''} Please confirm payment / provisioning details.`,
                         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                     }
                 ]
@@ -2078,6 +2328,10 @@
             toggleCartDrawer(false);
             showToast(`Ticket ${newTicket.id} created! Opening live support chat...`, 'success');
             launchConfetti();
+            appliedPromo = null;
+            const np = document.getElementById('cart-notes'); if (np) np.value = '';
+            const pi = document.getElementById('cart-promo-input'); if (pi) pi.value = '';
+            renderCartDrawer();
             openTicketModal(newTicket.id);
         }
 
@@ -2382,12 +2636,18 @@
             if (ordersList) {
                 ordersList.innerHTML = userOrders.length
                     ? userOrders.map(o => `
-                        <div class="bg-surface-950/85 border border-white/[0.08] rounded-2xl p-3.5 flex items-center justify-between gap-2">
-                            <div>
-                                <div class="font-bold text-white">${escapeHtml(o.planName)} <span class="font-mono text-[11px] accent-text">[${escapeHtml(o.id)}]</span></div>
-                                <div class="text-[11px] text-slate-400">${escapeHtml(o.region)} • IP: ${escapeHtml(o.ip || 'Assigning...')}</div>
+                        <div class="bg-surface-950/85 border border-white/[0.08] rounded-2xl p-3.5 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-white truncate">${escapeHtml(o.planName)} <span class="font-mono text-[11px] accent-text">[${escapeHtml(o.id)}]</span></div>
+                                    <div class="text-[11px] text-slate-400">${escapeHtml(o.region)} • IP: ${escapeHtml(o.ip || 'Assigning...')}</div>
+                                </div>
+                                ${statusPill(o.status)}
                             </div>
-                            ${statusPill(o.status)}
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="openServerModal('${escapeHtml(o.id)}')" class="px-3 py-1.5 rounded-xl accent-btn font-bold"><i class="fa-solid fa-sliders mr-1"></i>Manage</button>
+                                <button type="button" onclick="printInvoice('${escapeHtml(o.id)}')" class="px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 font-semibold text-white"><i class="fa-solid fa-file-invoice mr-1 text-cyan-400"></i>Invoice</button>
+                            </div>
                         </div>`).join('')
                     : `<div class="text-slate-400">No instances yet. Pick a plan from the storefront to get started.</div>`;
             }
@@ -2535,7 +2795,7 @@
         function renderReviews() {
             const grid = document.getElementById('reviews-grid');
             if (!grid) return;
-            grid.innerHTML = appState.reviews.map(r => `
+            const cards = appState.reviews.map(r => `
                 <div class="nova-card rounded-2xl p-4 space-y-2 text-xs">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-white">${escapeHtml(r.author)}</span>
@@ -2543,8 +2803,11 @@
                     </div>
                     <div class="text-[11px] font-mono accent-text">${escapeHtml(r.plan)}</div>
                     <p class="text-slate-300 leading-relaxed">${escapeHtml(r.text)}</p>
-                </div>
-            `).join('');
+                </div>`).join('');
+            const loop = appState.reviews.length >= 3;
+            grid.innerHTML = loop
+                ? `<div class="md:col-span-2 rev-marquee"><div class="rev-track" style="--dur:${Math.max(30, appState.reviews.length * 9)}s">${cards}${cards}</div></div>`
+                : cards;
         }
 
         function handleAddReview(event) {
@@ -2598,7 +2861,7 @@
 
         function switchAdminTab(tabName) {
             appState.activeAdminTab = tabName;
-            ['overview', 'plans', 'orders', 'customers', 'tickets', 'brand', 'auth', 'security'].forEach(t => {
+            ['overview', 'plans', 'orders', 'customers', 'tickets', 'brand', 'store', 'auth', 'security'].forEach(t => {
                 document.getElementById(`adm-panel-${t}`)?.classList.toggle('hidden', t !== tabName);
                 const btn = document.getElementById(`adm-side-${t}`);
                 if (btn) {
@@ -2871,6 +3134,8 @@
             }
 
             renderAdminAuthSettings();
+            renderAdminStore();
+            renderAdminCharts();
             switchAdminTab(appState.activeAdminTab || 'overview');
         }
 
@@ -2970,7 +3235,10 @@
             { n: 168, label: '1 Week', disc: 0 },
             { n: 720, label: '30 Days', disc: 0 }
         ];
-        function termsFor(plan) { return plan.unit === '/hr' ? TERMS_HOURLY : TERMS_MONTHLY; }
+        function termsFor(plan) {
+            const hourly = plan.unit === '/hr';
+            return (hourly ? TERMS_HOURLY : TERMS_MONTHLY).map(t => ({ ...t, disc: hourly ? 0 : Math.min(50, Math.max(0, Number((appState.store.termDisc || {})[t.n] || 0))) }));
+        }
         function termTotal(plan, t) { return Math.round(plan.price * t.n * (1 - t.disc / 100)); }
         function termUnit(plan, t) {
             const hourly = plan.unit === '/hr';
@@ -3422,6 +3690,7 @@
                     <tbody>
                         ${field('Price', r => `<span class="font-display text-lg font-extrabold ${r.plan.price === cheapest ? 'accent-text' : 'text-white'}">${escapeHtml(r.loc.currency)}${Number(r.plan.price).toLocaleString('en-IN')}</span><span class="text-slate-400">${escapeHtml(r.plan.unit)}</span>${r.plan.price === cheapest ? ' <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-mono">lowest</span>' : ''}`)}
                         ${field('Memory', r => escapeHtml(r.plan.ram))}
+                        ${field('Price per GB RAM', r => ramGb(r.plan) ? escapeHtml(r.loc.currency) + (r.plan.price / ramGb(r.plan)).toFixed(0) + escapeHtml(r.plan.unit) : '-')}
                         ${field('Compute', r => escapeHtml(r.plan.cpu))}
                         ${field('Storage', r => escapeHtml(r.plan.storage))}
                         ${field('Network', r => escapeHtml(r.plan.net))}
@@ -3444,6 +3713,8 @@
                 { icon: 'fa-user', label: 'My Panel', hint: 'Account', run: () => switchView('dashboard') },
                 { icon: 'fa-ticket', label: 'Open a support ticket', hint: 'Action', run: () => openTicketModal() },
                 { icon: 'fa-cart-shopping', label: 'View cart', hint: 'Action', run: () => toggleCartDrawer(true) },
+                { icon: 'fa-wand-magic-sparkles', label: 'Find my perfect plan', hint: 'Action', run: () => openFinder() },
+                { icon: 'fa-book-open', label: 'Browse guides', hint: 'Help', run: () => switchView('home', 'guides-section') },
                 { icon: 'fa-sparkles', label: 'Ask Nova AI advisor', hint: 'Action', run: () => toggleAiDrawer(true) }
             ];
             if (isAdminUser()) pages.push({ icon: 'fa-shield-halved', label: 'Admin Panel', hint: 'Admin', run: () => switchView('admin') });
@@ -3675,8 +3946,466 @@
             syncUserMenu();
         }
 
+        
+        /* ===================== Shared helpers ===================== */
+        function openModal(id) { document.getElementById(id + '-modal')?.classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id + '-modal')?.classList.add('hidden'); }
+        function copyText(text, msg) {
+            const ok = () => showToast(msg || 'Copied to clipboard.', 'success');
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => showToast('Copy failed. Select the text manually.', 'error'));
+            else showToast('Copy is not available in this browser.', 'error');
+        }
+        function downloadFile(name, text, type) {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
+            a.download = name;
+            document.body.appendChild(a); a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        }
+        function ramGb(p) { const m = /(\d+(?:\.\d+)?)\s*GB/i.exec(p.ram || ''); return m ? Number(m[1]) : 0; }
+        function fmtDate(ts) { return ts ? new Date(ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '-'; }
+
+        function planBadge(loc, plan) {
+            if (loc.plans.length < 3) return '';
+            const per = p => (ramGb(p) ? p.price / ramGb(p) : Infinity);
+            const best = loc.plans.reduce((a, p) => (per(p) < per(a) ? p : a), loc.plans[0]);
+            const cheapest = loc.plans.reduce((a, p) => (p.price < a.price ? p : a), loc.plans[0]);
+            if (best.id === plan.id && isFinite(per(best))) return '<span class="badge-tag badge-best">Best value</span>';
+            if (cheapest.id === plan.id) return '<span class="badge-tag badge-entry">Entry</span>';
+            return '';
+        }
+
+        /* ===================== Promo codes + cart extras ===================== */
+        let appliedPromo = null;
+        function currentDiscountPct() {
+            const g = Math.min(50, Math.max(0, Number(appState.branding.promoDiscount || 0)));
+            if (appliedPromo) {
+                const live = (appState.store.promoCodes || []).find(c => c.active && c.code === appliedPromo.code);
+                if (live) appliedPromo.pct = live.pct; else appliedPromo = null;
+            }
+            return Math.min(50, Math.max(g, appliedPromo ? appliedPromo.pct : 0));
+        }
+        function applyPromoCode() {
+            const inp = document.getElementById('cart-promo-input');
+            const v = (inp?.value || '').trim().toUpperCase();
+            if (!v) { showToast('Enter a promo code first.', 'info'); return; }
+            const p = (appState.store.promoCodes || []).find(c => c.active && c.code === v);
+            if (!p) { appliedPromo = null; setPromoMsg('That code is invalid or expired.', false); renderCartDrawer(); return; }
+            appliedPromo = { code: p.code, pct: p.pct };
+            renderCartDrawer();
+            showToast(`Promo ${p.code} applied: ${p.pct}% off.`, 'success');
+        }
+        function removePromo() { appliedPromo = null; const i = document.getElementById('cart-promo-input'); if (i) i.value = ''; renderCartDrawer(); }
+        function setPromoMsg(t, ok) { const m = document.getElementById('cart-promo-msg'); if (m) m.innerHTML = t ? `<span class="${ok ? 'text-emerald-400' : 'text-rose-400'}">${t}</span>` : ''; }
+        function updateCartExtras(subtotal, discPct) {
+            if (appliedPromo) {
+                const saved = Math.round(subtotal * discPct / 100);
+                setPromoMsg(`<i class="fa-solid fa-circle-check mr-1"></i>${escapeHtml(appliedPromo.code)} applied${saved ? ', you save ₹' + saved.toLocaleString('en-IN') : ''}. <button type="button" onclick="removePromo()" class="underline ml-1 text-slate-400 hover:text-white">Remove</button>`, true);
+            } else if (document.getElementById('cart-promo-msg')?.textContent.includes('applied')) setPromoMsg('', true);
+        }
+
+        /* ===================== Store settings (admin) ===================== */
+        function applyStoreUi() {
+            const on = Boolean(appState.store.maintenance);
+            const b = document.getElementById('maint-banner');
+            const t = document.getElementById('maint-text');
+            if (t) t.textContent = appState.store.maintenanceMsg || 'We are doing maintenance.';
+            b?.classList.toggle('hidden', !on);
+        }
+        function renderAdminStore() {
+            const st = appState.store;
+            const chk = document.getElementById('adm-maint-toggle'); if (chk) chk.checked = Boolean(st.maintenance);
+            const msg = document.getElementById('adm-maint-msg'); if (msg) msg.value = st.maintenanceMsg || '';
+            [3, 6, 12].forEach(n => { const el = document.getElementById('adm-td-' + n); if (el) el.value = Number((st.termDisc || {})[n] || 0); });
+            const list = document.getElementById('adm-promo-list');
+            if (list) list.innerHTML = (st.promoCodes || []).length ? st.promoCodes.map(c => `
+                <div class="flex items-center justify-between gap-3 bg-surface-950/85 border border-white/[0.07] rounded-xl p-3">
+                    <div class="flex items-center gap-3"><span class="font-mono font-bold text-white">${escapeHtml(c.code)}</span><span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">${Number(c.pct)}% off</span>${c.active ? '' : '<span class="text-[10px] font-mono text-slate-500">disabled</span>'}</div>
+                    <div class="flex items-center gap-2">
+                        <label class="switch"><input type="checkbox" ${c.active ? 'checked' : ''} onchange="togglePromo('${escapeHtml(c.code)}')"><span class="slider"></span></label>
+                        <button type="button" onclick="deletePromo('${escapeHtml(c.code)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300">Delete</button>
+                    </div>
+                </div>`).join('') : '<div class="text-slate-400">No promo codes yet.</div>';
+        }
+        function saveStoreSettings(notify) {
+            const st = appState.store;
+            st.maintenance = Boolean(document.getElementById('adm-maint-toggle')?.checked);
+            st.maintenanceMsg = (document.getElementById('adm-maint-msg')?.value || '').trim() || st.maintenanceMsg;
+            [3, 6, 12].forEach(n => { st.termDisc[n] = Math.min(50, Math.max(0, Number(document.getElementById('adm-td-' + n)?.value || 0))); });
+            persistState(); applyStoreUi();
+            if (currentView === 'plan') updatePlanOrderCard();
+            showToast(notify ? 'Store settings saved.' : 'Store settings updated.', 'success');
+        }
+        function addPromoCode(e) {
+            e.preventDefault();
+            const code = (document.getElementById('adm-promo-code')?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            const pct = Math.min(50, Math.max(1, Number(document.getElementById('adm-promo-pct')?.value || 0)));
+            if (!code || !pct) { showToast('Enter a code and a percent between 1 and 50.', 'error'); return; }
+            if (appState.store.promoCodes.some(c => c.code === code)) { showToast('That code already exists.', 'error'); return; }
+            appState.store.promoCodes.push({ code, pct, active: true });
+            persistState(); e.target.reset(); renderAdminStore(); showToast(`Promo ${code} created.`, 'success');
+        }
+        function togglePromo(code) { const c = appState.store.promoCodes.find(x => x.code === code); if (c) { c.active = !c.active; persistState(); renderAdminStore(); } }
+        function deletePromo(code) { if (!confirm(`Delete promo code ${code}?`)) return; appState.store.promoCodes = appState.store.promoCodes.filter(x => x.code !== code); persistState(); renderAdminStore(); }
+
+        function csvCell(v) { const t = String(v == null ? '' : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+        function exportCsv(kind) {
+            let head, rows;
+            if (kind === 'orders') { head = ['id', 'customer', 'plan', 'region', 'price', 'amount', 'status', 'ip', 'os', 'promo', 'created']; rows = appState.orders.map(o => [o.id, o.userEmail, o.planName, o.region, o.priceLabel, o.amount || '', o.status, o.ip, o.os || '', o.promo || '', o.createdAt ? new Date(o.createdAt).toISOString() : '']); }
+            else if (kind === 'customers') { head = ['name', 'login', 'role', 'provider']; rows = appState.users.map(u => [u.name, u.email, u.role, u.provider || '']); }
+            else { head = ['id', 'customer', 'subject', 'status', 'messages']; rows = appState.tickets.map(t => [t.id, t.userEmail, t.subject, t.status, (t.messages || []).length]); }
+            downloadFile(`nova-${kind}-${new Date().toISOString().slice(0, 10)}.csv`, [head].concat(rows).map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv');
+            showToast(`Exported ${rows.length} ${kind}.`, 'success');
+        }
+
+        /* ===================== Admin charts ===================== */
+        function donutCss(parts) {
+            const total = parts.reduce((n, p) => n + p.v, 0);
+            if (!total) return 'conic-gradient(rgba(255,255,255,.08) 0 100%)';
+            let acc = 0;
+            return 'conic-gradient(' + parts.map(p => { const a = acc / total * 100; acc += p.v; return `${p.c} ${a}% ${acc / total * 100}%`; }).join(',') + ')';
+        }
+        function renderAdminCharts() {
+            const rev = document.getElementById('adm-chart-revenue');
+            const st = document.getElementById('adm-chart-status');
+            if (!rev || !st) return;
+            const by = {};
+            appState.orders.filter(o => o.status === 'Active').forEach(o => {
+                const a = Number(o.amount) || Number(String(o.priceLabel || '0').split('/')[0].replace(/[^0-9.]/g, '')) || 0;
+                by[o.region] = (by[o.region] || 0) + a;
+            });
+            const entries = Object.entries(by).sort((a, b) => b[1] - a[1]);
+            const max = entries.length ? entries[0][1] : 1;
+            rev.innerHTML = entries.length ? entries.map(([r, v]) => `
+                <div class="flex items-center gap-3"><span class="w-28 truncate text-slate-300">${escapeHtml(r)}</span><div class="bar-track flex-1"><div class="bar-fill" data-w="${Math.max(4, Math.round(v / max * 100))}" style="width:0"></div></div><span class="font-mono text-white w-20 text-right">₹${v.toLocaleString('en-IN')}</span></div>`).join('')
+                : '<div class="text-slate-400 py-6 text-center">No active orders yet. Revenue shows up here once you activate orders.</div>';
+            requestAnimationFrame(() => requestAnimationFrame(() => rev.querySelectorAll('.bar-fill').forEach(b => { b.style.width = b.dataset.w + '%'; })));
+            const oc = { a: 0, p: 0, o: 0 };
+            appState.orders.forEach(o => { if (o.status === 'Active') oc.a++; else if (o.status === 'Pending') oc.p++; else oc.o++; });
+            const tc = { o: 0, a: 0, c: 0 };
+            appState.tickets.forEach(t => { if (isTicketClosed(t)) tc.c++; else if (t.status === 'Answered') tc.a++; else tc.o++; });
+            const legend = (items) => items.map(i => `<div class="flex items-center gap-2 text-slate-300"><span class="w-2.5 h-2.5 rounded-full" style="background:${i.c}"></span>${i.l}<b class="ml-auto font-mono text-white">${i.v}</b></div>`).join('');
+            const oi = [{ l: 'Active', v: oc.a, c: '#34d399' }, { l: 'Pending', v: oc.p, c: '#fbbf24' }, { l: 'Other', v: oc.o, c: '#64748b' }];
+            const ti = [{ l: 'Open', v: tc.o, c: '#22d3ee' }, { l: 'Answered', v: tc.a, c: '#818cf8' }, { l: 'Closed', v: tc.c, c: '#64748b' }];
+            st.innerHTML = `
+                <div class="flex items-center gap-4"><div class="donut" style="background:${donutCss(oi)}"><b>${appState.orders.length}</b></div><div class="flex-1 space-y-1.5"><div class="text-[10px] font-mono uppercase text-slate-500">Orders</div>${legend(oi)}</div></div>
+                <div class="flex items-center gap-4"><div class="donut" style="background:${donutCss(ti)}"><b>${appState.tickets.length}</b></div><div class="flex-1 space-y-1.5"><div class="text-[10px] font-mono uppercase text-slate-500">Tickets</div>${legend(ti)}</div></div>`;
+        }
+
+        /* ===================== Server manage modal + invoice ===================== */
+        function openServerModal(orderId) {
+            const o = appState.orders.find(x => x.id === orderId);
+            const u = appState.currentUser;
+            if (!o || !u || (u.role !== 'admin' && o.userEmail !== u.email)) { showToast('Order not found.', 'error'); return; }
+            const active = o.status === 'Active';
+            const st = active ? 3 : 1;
+            const steps = ['Ordered', 'Provisioning', 'Active'];
+            const stepper = steps.map((l, i) => {
+                const cls = i + 1 <= st && (i + 1 < st || active) ? 'done' : (i + 1 === st ? 'now' : '');
+                return `<div class="flex flex-col items-center gap-1"><span class="dot ${cls}">${cls === 'done' ? '<i class="fa-solid fa-check"></i>' : i + 1}</span><span class="text-[10px] font-mono text-slate-400">${l}</span></div>${i < 2 ? `<span class="line ${i + 1 < st || (active && i < 2) ? 'done' : ''}"></span>` : ''}`;
+            }).join('');
+            const act = (k, icon, label, color) => `<button type="button" onclick="requestServerAction('${escapeHtml(o.id)}','${k}')" class="finder-opt !p-3"><span class="w-9 h-9 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0"><i class="fa-solid ${icon} ${color}"></i></span><span class="text-xs font-semibold text-white">${label}</span></button>`;
+            document.getElementById('server-body').innerHTML = `
+                <div class="flex items-start justify-between gap-3 mb-5">
+                    <div><div class="text-[10px] font-mono uppercase tracking-wider accent-text">Manage server</div><h3 class="font-display font-bold text-xl text-white">${escapeHtml(o.planName)}</h3><div class="text-[11px] font-mono text-slate-400">${escapeHtml(o.id)}</div></div>
+                    <div class="flex items-center gap-2">${statusPill(o.status)}<button type="button" onclick="closeModal('server')" class="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300"><i class="fa-solid fa-xmark"></i></button></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-5">
+                    <div class="bg-white/[0.04] border border-white/[0.07] rounded-xl p-3"><div class="text-[10px] font-mono uppercase text-slate-500">Region</div><div class="text-white font-semibold mt-1">${escapeHtml(o.region)}</div></div>
+                    <div class="bg-white/[0.04] border border-white/[0.07] rounded-xl p-3"><div class="text-[10px] font-mono uppercase text-slate-500">IP address</div><div class="text-white font-mono mt-1 flex items-center gap-1.5">${escapeHtml(o.ip || '-')}${active && o.ip ? `<button type="button" onclick="copyText('${escapeHtml(o.ip)}','IP copied.')" class="text-slate-400 hover:text-white"><i class="fa-regular fa-copy text-[10px]"></i></button>` : ''}</div></div>
+                    <div class="bg-white/[0.04] border border-white/[0.07] rounded-xl p-3"><div class="text-[10px] font-mono uppercase text-slate-500">Price</div><div class="text-white font-semibold mt-1">${escapeHtml(o.priceLabel || '-')}</div></div>
+                    <div class="bg-white/[0.04] border border-white/[0.07] rounded-xl p-3"><div class="text-[10px] font-mono uppercase text-slate-500">Ordered</div><div class="text-white font-semibold mt-1">${fmtDate(o.createdAt)}</div></div>
+                </div>
+                <div class="stepper mb-6 px-2">${stepper}</div>
+                ${active ? `
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-2">Send a request to support</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${act('restart', 'fa-rotate', 'Restart server', 'accent-text')}
+                        ${act('reinstall', 'fa-compact-disc', 'Reinstall OS', 'text-cyan-400')}
+                        ${act('upgrade', 'fa-arrow-up-right-dots', 'Upgrade or change plan', 'text-indigo-300')}
+                        ${act('backup', 'fa-box-archive', 'Backup / snapshot', 'text-amber-300')}
+                        ${act('cancel', 'fa-ban', 'Cancel service', 'text-rose-300')}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3">
+                        <select id="srv-os" class="px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-slate-200 text-xs"><option>Ubuntu 24.04 LTS</option><option>Ubuntu 22.04 LTS</option><option>Debian 12</option></select>
+                        <input id="srv-notes" type="text" placeholder="Extra details (optional)" class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-surface-950 border border-white/10 text-white text-xs">
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2">The OS choice is only used for Reinstall. Each request goes into a support ticket so our team can confirm it with you.</p>`
+                : `<div class="rounded-xl bg-amber-500/10 border border-amber-400/25 p-4 text-xs text-amber-100 leading-relaxed">Your server is not active yet. Actions unlock once our team confirms payment and finishes provisioning. Use your order ticket to chat with us in the meantime.</div>`}
+                <div class="flex flex-wrap gap-2.5 mt-5 pt-5 border-t border-white/[0.08]">
+                    <button type="button" onclick="printInvoice('${escapeHtml(o.id)}')" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white"><i class="fa-solid fa-file-invoice mr-1.5 text-cyan-400"></i>Invoice</button>
+                    <button type="button" onclick="closeModal('server'); openTicketModal()" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white"><i class="fa-solid fa-ticket mr-1.5 accent-text"></i>Support tickets</button>
+                </div>`;
+            openModal('server');
+        }
+
+        function requestServerAction(orderId, action) {
+            const o = appState.orders.find(x => x.id === orderId);
+            if (!o) return;
+            const label = { restart: 'Restart server', reinstall: 'Reinstall OS', upgrade: 'Upgrade or change plan', backup: 'Backup / snapshot request', cancel: 'Cancel service' }[action];
+            if (action === 'cancel' && !confirm('Send a cancellation request for this server?')) return;
+            const os = document.getElementById('srv-os')?.value || '';
+            const notes = (document.getElementById('srv-notes')?.value || '').trim();
+            const text = `${label}${action === 'reinstall' ? ' (' + os + ')' : ''} for ${o.planName} [${o.id}]${notes ? '. Details: ' + notes : ''}`;
+            let t = appState.tickets.find(x => x.orderId === o.id && !isTicketClosed(x));
+            if (t) { t.messages.push({ sender: 'user', text, time: nowTime() }); t.status = 'Open'; }
+            else {
+                t = { id: `TKT-${Date.now().toString().slice(-4)}`, userEmail: o.userEmail, orderId: o.id, subject: `Server request: ${label} (${o.id})`, planSummary: `${o.planName} • ${o.region}`, status: 'Open', messages: [{ sender: 'user', text, time: nowTime() }] };
+                appState.tickets.unshift(t);
+            }
+            persistState(); closeModal('server');
+            showToast(`${label} request sent.`, 'success');
+            openTicketModal(t.id);
+        }
+
+        function printInvoice(orderId) {
+            const o = appState.orders.find(x => x.id === orderId);
+            const u = appState.currentUser;
+            if (!o || !u || (u.role !== 'admin' && o.userEmail !== u.email)) { showToast('Order not found.', 'error'); return; }
+            const owner = appState.users.find(x => x.email === o.userEmail);
+            const amt = o.amount ? '₹' + Number(o.amount).toLocaleString('en-IN') : escapeHtml(o.priceLabel || '-');
+            const html = `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${escapeHtml(o.id)}</title><style>
+                body{font-family:Inter,Arial,sans-serif;color:#0f172a;max-width:720px;margin:40px auto;padding:0 24px}
+                h1{margin:0;font-size:28px} .muted{color:#64748b;font-size:13px} table{width:100%;border-collapse:collapse;margin-top:28px}
+                th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #e2e8f0;font-size:14px} th{color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+                .total{font-size:22px;font-weight:700;text-align:right;margin-top:24px} .pill{display:inline-block;padding:2px 10px;border-radius:99px;background:#e2e8f0;font-size:12px}
+                .top{display:flex;justify-content:space-between;align-items:flex-start} @media print{button{display:none}}
+            </style></head><body>
+                <div class="top"><div><h1>NOVA CLOUD</h1><div class="muted">NVMe VPS &amp; GPU hosting</div></div><div style="text-align:right"><div style="font-weight:700">Order receipt</div><div class="muted">${escapeHtml(o.id)}<br>${fmtDate(o.createdAt)}</div></div></div>
+                <p class="muted" style="margin-top:28px">Billed to<br><b style="color:#0f172a">${escapeHtml(owner ? owner.name : o.userEmail)}</b><br>${escapeHtml(o.userEmail)}</p>
+                <table><tr><th>Service</th><th>Region</th><th>Status</th><th style="text-align:right">Amount</th></tr>
+                <tr><td>${escapeHtml(o.planName)}</td><td>${escapeHtml(o.region)}</td><td><span class="pill">${escapeHtml(o.status)}</span></td><td style="text-align:right">${amt}</td></tr></table>
+                ${o.promo ? `<p class="muted">Promo code used: ${escapeHtml(o.promo)}</p>` : ''}
+                <div class="total">Total ${amt}</div>
+                <p class="muted" style="margin-top:36px">This is an order receipt generated from your account. Payment is confirmed with our team in your order ticket.</p>
+                <button onclick="window.print()" style="margin-top:12px;padding:10px 18px;border-radius:10px;border:0;background:#0f172a;color:#fff;cursor:pointer">Print / Save as PDF</button>
+            </body></html>`;
+            const w = window.open('', '_blank');
+            if (w) { w.document.write(html); w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 400); }
+            else { downloadFile(`invoice-${o.id}.html`, html, 'text/html'); showToast('Pop-up blocked, so the invoice was downloaded instead.', 'info'); }
+        }
+
+        /* ===================== Notifications ===================== */
+        function seenKey() { return 'nova_seen_' + (appState.currentUser ? appState.currentUser.email : ''); }
+        function loadSeen() { try { return new Set(JSON.parse(localStorage.getItem(seenKey()) || '[]')); } catch (e) { return new Set(); } }
+        function saveSeen(set) { try { localStorage.setItem(seenKey(), JSON.stringify([...set].slice(-200))); } catch (e) {} }
+        function notifList() {
+            const u = appState.currentUser; if (!u) return [];
+            const out = [];
+            appState.tickets.filter(t => t.userEmail === u.email && t.status === 'Answered').forEach(t => out.push({ id: `t:${t.id}:${(t.messages || []).length}`, icon: 'fa-comment-dots', color: 'text-cyan-400', title: 'Support replied', sub: t.subject, run: () => openTicketModal(t.id) }));
+            appState.orders.filter(o => o.userEmail === u.email).forEach(o => {
+                if (o.status === 'Active') out.push({ id: `o:${o.id}:Active`, icon: 'fa-server', color: 'accent-text', title: 'Your server is active', sub: `${o.planName} · ${o.region}`, run: () => openServerModal(o.id) });
+                else if (o.status === 'Pending') out.push({ id: `o:${o.id}:Pending`, icon: 'fa-hourglass-half', color: 'text-amber-300', title: 'Order awaiting confirmation', sub: `${o.planName} [${o.id}]`, run: () => switchView('dashboard') });
+            });
+            return out;
+        }
+        function renderNotifs() {
+            const btn = document.getElementById('notif-btn');
+            if (!btn) return;
+            const signed = Boolean(appState.currentUser);
+            btn.classList.toggle('hidden', !signed);
+            if (!signed) { toggleNotifMenu(false); return; }
+            const seen = loadSeen(), list = notifList();
+            const unseen = list.filter(n => !seen.has(n.id)).length;
+            const badge = document.getElementById('notif-badge');
+            if (badge) { badge.textContent = unseen > 9 ? '9+' : String(unseen); badge.classList.toggle('hidden', unseen === 0); }
+            const box = document.getElementById('notif-list');
+            if (box) {
+                window.__notifs = list;
+                box.innerHTML = list.length ? list.slice(0, 10).map((n, i) => `<button type="button" onclick="openNotif(${i})" class="notif-item ${seen.has(n.id) ? '' : 'unseen'}"><i class="fa-solid ${n.icon} ${n.color} mt-0.5 w-4 text-center"></i><span class="min-w-0"><span class="block font-semibold text-white">${escapeHtml(n.title)}</span><span class="block text-[11px] text-slate-400 truncate">${escapeHtml(n.sub)}</span></span></button>`).join('')
+                    : '<div class="py-8 text-center text-xs text-slate-500">You are all caught up.</div>';
+            }
+        }
+        function openNotif(i) {
+            const n = (window.__notifs || [])[i]; if (!n) return;
+            const seen = loadSeen(); seen.add(n.id); saveSeen(seen);
+            toggleNotifMenu(false); renderNotifs(); n.run();
+        }
+        function markAllNotifs() { const seen = loadSeen(); notifList().forEach(n => seen.add(n.id)); saveSeen(seen); renderNotifs(); }
+        function toggleNotifMenu(force) {
+            const m = document.getElementById('notif-menu'); if (!m) return;
+            const open = force === undefined ? m.classList.contains('hidden') : force;
+            if (open) { toggleUserMenu(false); renderNotifs(); }
+            m.classList.toggle('hidden', !open);
+        }
+        (function wrapPersist() {
+            const orig = persistState;
+            persistState = function () { orig(); try { renderNotifs(); } catch (e) {} };
+        })();
+
+        /* ===================== Plan finder ===================== */
+        const FINDER_Q = [
+            { key: 'use', title: 'What will you run?', sub: 'We will match you with the right hardware.', opts: [['game', 'fa-gamepad', 'Game server', 'Minecraft, FiveM, Rust and similar'], ['bot', 'fa-robot', 'Bot or small app', 'Discord bots, APIs, scripts'], ['web', 'fa-globe', 'Website or database', 'Web apps, panels, databases'], ['ai', 'fa-brain', 'AI, ML or rendering', 'Needs an NVIDIA GPU'], ['test', 'fa-flask', 'Just testing', 'Cheapest way to start']] },
+            { key: 'budget', title: 'What is your monthly budget?', sub: 'Plans are shown in rupees per month.', opts: [['1000', 'fa-seedling', 'Up to ₹1,000', 'Starter'], ['2500', 'fa-leaf', 'Up to ₹2,500', 'Comfortable'], ['6000', 'fa-tree', 'Up to ₹6,000', 'Heavy workloads'], ['999999', 'fa-rocket', 'No limit', 'Best performance']] },
+            { key: 'region', title: 'Where are most of your users?', sub: 'Closer servers mean lower latency.', opts: [['in', 'fa-location-dot', 'India', ''], ['eu', 'fa-earth-europe', 'Europe', ''], ['apac', 'fa-earth-asia', 'Asia Pacific', ''], ['us', 'fa-earth-americas', 'USA / Americas', '']] }
+        ];
+        let finder = { step: 0, a: {}, done: false };
+        function finderSteps() { return finder.a.use === 'ai' ? [FINDER_Q[0]] : FINDER_Q; }
+        function openFinder() { finder = { step: 0, a: {}, done: false }; renderFinder(); openModal('finder'); }
+        function finderPick(key, val) { finder.a[key] = val; finder.step++; if (finder.step >= finderSteps().length) finder.done = true; renderFinder(); }
+        function finderBack() { if (finder.done) { finder.done = false; finder.step = finderSteps().length - 1; } else if (finder.step > 0) finder.step--; renderFinder(); }
+
+        function finderResults(a) {
+            const gpu = LOCATIONS.find(l => l.id === 'usa-gpu');
+            if (a.use === 'ai') return (gpu ? gpu.plans : []).slice().sort((x, y) => x.price - y.price).slice(0, 3).map(p => ({ loc: gpu, plan: p, over: false, reasons: ['Dedicated NVIDIA GPU with its own VRAM', 'Billed hourly, so you only pay while it runs', `About ${gpu.currency}${(p.price * 730).toLocaleString('en-IN')} per month if kept on non-stop`] }));
+            const budget = Number(a.budget) || Infinity;
+            const USE = { game: { 'india-ryzen': 3, 'india-epyc': 1.5, 'india-intel': 1, 'taiwan-vps': .8, 'germany-vps': .8 }, bot: { 'india-ryzen': 2, 'india-epyc': 1.5, 'india-intel': 1.5, 'taiwan-vps': 1.5, 'germany-vps': 1.5 }, web: { 'india-epyc': 3, 'india-intel': 2.5, 'india-ryzen': 1.5, 'taiwan-vps': 1, 'germany-vps': 1 }, test: {} };
+            const REG = { in: { 'india-ryzen': 3, 'india-epyc': 3, 'india-intel': 3, 'taiwan-vps': 1, 'germany-vps': .5 }, eu: { 'germany-vps': 3 }, apac: { 'taiwan-vps': 3, 'india-ryzen': 2, 'india-epyc': 2, 'india-intel': 2, 'germany-vps': .3 }, us: { 'germany-vps': 1.5 } };
+            const useWhy = { game: 'High clock speeds help game server tick rates', bot: 'Plenty of headroom for always-on bots and APIs', web: 'Many cores and RAM suit web stacks and databases', test: 'A low-cost way to try us out' };
+            const out = [];
+            LOCATIONS.filter(l => l.id !== 'usa-gpu').forEach(loc => {
+                const byPrice = loc.plans.slice().sort((x, y) => x.price - y.price);
+                const within = loc.plans.filter(p => p.price <= budget);
+                let plan = byPrice[0], over = byPrice[0].price > budget;
+                if (a.use !== 'test' && within.length) { plan = within.slice().sort((x, y) => ramGb(y) - ramGb(x) || x.price - y.price)[0]; over = false; }
+                const rw = ((REG[a.region] || {})[loc.id]) ?? .5;
+                let score = ((USE[a.use] || {})[loc.id] ?? 1) + rw + (over ? -3 : 0);
+                if (a.use === 'test') score -= plan.price / 1500;
+                const reasons = [useWhy[a.use] || ''];
+                reasons.push(rw >= 3 ? `Located in ${loc.city}, close to your users` : rw >= 1.5 ? `${loc.city} is a reasonable distance from your users` : `${loc.city} is farther away, so expect higher latency`);
+                reasons.push(over ? 'Slightly above your budget, but it is the cheapest here' : 'Fits inside your budget');
+                out.push({ loc, plan, score, over, reasons: reasons.filter(Boolean) });
+            });
+            return out.sort((x, y) => y.score - x.score).slice(0, 3);
+        }
+
+        function renderFinder() {
+            const body = document.getElementById('finder-body');
+            const head = (t, sub, showBack) => `<div class="flex items-start justify-between gap-3 mb-5"><div><div class="text-[10px] font-mono uppercase tracking-wider accent-text"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Plan finder</div><h3 class="font-display font-bold text-xl text-white mt-1">${t}</h3><p class="text-xs text-slate-400 mt-1">${sub}</p></div><button type="button" onclick="closeModal('finder')" class="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 shrink-0"><i class="fa-solid fa-xmark"></i></button></div>`;
+            if (!finder.done) {
+                const steps = finderSteps(), q = steps[finder.step];
+                const dots = steps.map((_, i) => `<span class="h-1 flex-1 rounded-full ${i <= finder.step ? 'bg-emerald-400' : 'bg-white/10'}" style="transition:background .3s"></span>`).join('');
+                body.innerHTML = head(q.title, q.sub) + `<div class="flex gap-1.5 mb-5">${dots}</div><div class="space-y-2.5">${q.opts.map(o => `<button type="button" onclick="finderPick('${q.key}','${o[0]}')" class="finder-opt"><span class="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0"><i class="fa-solid ${o[1]} accent-text"></i></span><span><span class="block text-sm font-semibold text-white">${o[2]}</span>${o[3] ? `<span class="block text-[11px] text-slate-400">${o[3]}</span>` : ''}</span></button>`).join('')}</div>` + (finder.step > 0 ? `<button type="button" onclick="finderBack()" class="mt-5 text-xs font-semibold text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left mr-1.5"></i>Back</button>` : '');
+                return;
+            }
+            const res = finderResults(finder.a);
+            body.innerHTML = head('Your best matches', res.length ? 'Ranked by fit. Click a plan for full details.' : 'No plans available.') + `<div class="space-y-3">${res.map((r, i) => `
+                <div class="${i === 0 ? 'glow-border ' : ''}rounded-2xl p-4 bg-white/[0.04] border border-white/[0.09] space-y-3" style="animation:fadeUp .5s ${i * 100}ms backwards">
+                    <div class="flex items-start justify-between gap-3">
+                        <div><div class="flex items-center gap-2">${i === 0 ? '<span class="badge-tag badge-best">Top pick</span>' : ''}<span class="font-display font-bold text-lg text-white">${escapeHtml(r.plan.name)}</span></div><div class="text-[11px] font-mono text-slate-400">${escapeHtml(r.loc.flag)} ${escapeHtml(r.loc.city)}</div></div>
+                        <div class="text-right"><div class="font-display text-2xl font-extrabold accent-text">${escapeHtml(r.loc.currency)}${Number(r.plan.price).toLocaleString('en-IN')}</div><div class="text-[10px] font-mono text-slate-400">${escapeHtml(r.plan.unit)}</div></div>
+                    </div>
+                    <div class="text-[11px] text-slate-400 font-mono">${escapeHtml(r.plan.ram)} · ${escapeHtml(r.plan.cpu)} · ${escapeHtml(r.plan.storage)}</div>
+                    <ul class="space-y-1 text-xs text-slate-300">${r.reasons.map(t => `<li class="flex gap-2"><i class="fa-solid fa-circle-check accent-text mt-0.5"></i><span>${escapeHtml(t)}</span></li>`).join('')}</ul>
+                    <div class="flex gap-2"><button type="button" onclick="closeModal('finder'); openPlanPage('${r.loc.id}','${r.plan.id}')" class="flex-1 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white">View details</button><button type="button" onclick="addPlanToCart('${r.loc.id}','${r.plan.id}'); closeModal('finder')" class="flex-1 py-2.5 rounded-xl accent-btn text-xs font-bold">Add to cart</button></div>
+                </div>`).join('')}</div>
+                ${finder.a.region === 'us' ? '<p class="text-[11px] text-slate-500 mt-3">We do not have a USA VPS location yet, so Germany is the closest option for the Americas. GPU servers are in the USA.</p>' : ''}
+                <div class="flex items-center justify-between mt-5"><button type="button" onclick="finderBack()" class="text-xs font-semibold text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left mr-1.5"></i>Change answers</button><button type="button" onclick="openFinder()" class="text-xs font-semibold text-indigo-300 hover:text-indigo-200">Start over</button></div>`;
+        }
+
+        /* ===================== Guides / help center ===================== */
+        const GUIDES = [
+            { id: 'ssh', icon: 'fa-terminal', time: '3 min', title: 'Connect to your server with SSH', tags: 'ssh login root password terminal putty', intro: 'SSH is how you log in to your Linux server from your own computer.', steps: [
+                { t: 'Find your server details', d: 'Open My Panel and copy the IP address of your active server. Your login details are shared by our team in your order ticket.' },
+                { t: 'Connect from your computer', d: 'On Windows 10/11, macOS and Linux you can use the built-in terminal.', code: 'ssh root@YOUR_SERVER_IP' },
+                { t: 'Accept the fingerprint', d: 'The first time you connect, type yes when asked to trust the server.' },
+                { t: 'Change your password', d: 'Right after the first login, set your own password.', code: 'passwd' }] },
+            { id: 'secure', icon: 'fa-lock', time: '6 min', title: 'Secure a fresh Ubuntu or Debian server', tags: 'security firewall ufw fail2ban updates sudo user', intro: 'Do these five things on every new server before you install anything else.', steps: [
+                { t: 'Update the system', d: '', code: 'apt update && apt upgrade -y' },
+                { t: 'Create a non-root user', d: 'Replace nova with the username you want.', code: 'adduser nova\nusermod -aG sudo nova' },
+                { t: 'Set up the firewall', d: 'Allow SSH first so you do not lock yourself out.', code: 'apt install -y ufw\nufw allow OpenSSH\nufw enable' },
+                { t: 'Block brute-force attempts', d: '', code: 'apt install -y fail2ban\nsystemctl enable --now fail2ban' },
+                { t: 'Use SSH keys instead of passwords', d: 'On your own computer create a key and copy it to the server. After you confirm key login works, you can set PasswordAuthentication no in /etc/ssh/sshd_config and restart ssh.', code: 'ssh-keygen -t ed25519\nssh-copy-id nova@YOUR_SERVER_IP' }] },
+            { id: 'minecraft', icon: 'fa-cube', time: '8 min', title: 'Host a Minecraft Java server', tags: 'minecraft java server jar game paper', intro: 'A basic vanilla or Paper server on Ubuntu. Recent Minecraft versions need Java 21.', steps: [
+                { t: 'Install Java', d: '', code: 'apt update\napt install -y openjdk-21-jre-headless screen' },
+                { t: 'Download the server jar', d: 'Get the download link for your version from the official Minecraft or Paper website, then download it into a new folder.', code: 'mkdir ~/mc && cd ~/mc\nwget -O server.jar PASTE_DOWNLOAD_LINK_HERE' },
+                { t: 'Accept the EULA and start', d: 'Run once so it creates eula.txt, set eula=true, then start again. Adjust the memory to fit your plan.', code: 'java -jar server.jar nogui\nsed -i "s/eula=false/eula=true/" eula.txt\nscreen -S mc java -Xms2G -Xmx4G -jar server.jar nogui' },
+                { t: 'Open the game port', d: 'Players connect to your IP on port 25565.', code: 'ufw allow 25565/tcp' }] },
+            { id: 'bot', icon: 'fa-robot', time: '5 min', title: 'Keep a Discord bot online 24/7', tags: 'discord bot node python pm2 systemd always on', intro: 'Use a process manager so your bot restarts after crashes and reboots.', steps: [
+                { t: 'Install Node.js', d: 'Use the NodeSource setup for a current LTS version.', code: 'curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -\napt install -y nodejs git' },
+                { t: 'Upload your bot', d: 'Clone your repository or copy the files over, then install dependencies.', code: 'git clone YOUR_REPO_URL bot && cd bot\nnpm install' },
+                { t: 'Run it with PM2', d: '', code: 'npm install -g pm2\npm2 start index.js --name my-bot' },
+                { t: 'Start on boot', d: 'Run the command PM2 prints after the second line.', code: 'pm2 save\npm2 startup' }] },
+            { id: 'docker', icon: 'fa-docker', brand: true, time: '4 min', title: 'Install Docker', tags: 'docker containers compose install', intro: 'The official convenience script works on Ubuntu and Debian.', steps: [
+                { t: 'Run the install script', d: '', code: 'curl -fsSL https://get.docker.com | sh' },
+                { t: 'Let your user run Docker', d: 'Log out and back in afterwards.', code: 'usermod -aG docker $USER' },
+                { t: 'Test it', d: '', code: 'docker run hello-world' }] },
+            { id: 'gpu', icon: 'fa-microchip', time: '6 min', title: 'Check and use your NVIDIA GPU', tags: 'gpu nvidia cuda drivers pytorch nvidia-smi ai', intro: 'Verify the GPU is visible, then test it from Python. If drivers are missing, install them first.', steps: [
+                { t: 'Check the driver', d: 'If this prints a table with your GPU, the driver is working.', code: 'nvidia-smi' },
+                { t: 'Install drivers if missing', d: 'On Ubuntu this picks the recommended driver. Reboot afterwards.', code: 'apt install -y ubuntu-drivers-common\nubuntu-drivers autoinstall\nreboot' },
+                { t: 'Test with PyTorch', d: 'This should print True.', code: 'pip install torch\npython3 -c "import torch; print(torch.cuda.is_available())"' },
+                { t: 'Remember hourly billing', d: 'GPU servers are billed hourly, so ask support to stop or cancel the server when you are done.' }] }
+        ];
+        function renderGuides() {
+            const grid = document.getElementById('guide-grid'); if (!grid) return;
+            const q = (document.getElementById('guide-search')?.value || '').trim().toLowerCase();
+            const list = GUIDES.filter(g => !q || (g.title + ' ' + g.tags + ' ' + g.intro).toLowerCase().includes(q));
+            grid.innerHTML = list.length ? list.map((g, i) => `
+                <button type="button" onclick="openGuide('${g.id}')" style="animation-delay:${i * 60}ms" class="stagger-in svc-card nova-card">
+                    <div class="flex items-center justify-between"><span class="svc-icon"><i class="fa-${g.brand ? 'brands' : 'solid'} ${g.icon} accent-text"></i></span><span class="text-[10px] font-mono uppercase text-slate-500">${g.time} read</span></div>
+                    <div class="font-display font-bold text-white">${escapeHtml(g.title)}</div>
+                    <p class="text-xs text-slate-400 leading-relaxed flex-1">${escapeHtml(g.intro)}</p>
+                    <span class="text-xs font-semibold accent-text">Read guide <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </button>`).join('') : '<div class="col-span-full text-center text-xs text-slate-400 py-10">No guides match your search. Open a ticket and we will help.</div>';
+        }
+        function openGuide(id) {
+            const g = GUIDES.find(x => x.id === id); if (!g) return;
+            document.getElementById('guide-body').innerHTML = `
+                <div class="flex items-start justify-between gap-3 mb-2"><div><div class="text-[10px] font-mono uppercase tracking-wider accent-text">Guide · ${g.time}</div><h3 class="font-display font-bold text-2xl text-white mt-1">${escapeHtml(g.title)}</h3><p class="text-sm text-slate-400 mt-2">${escapeHtml(g.intro)}</p></div><button type="button" onclick="closeModal('guide')" class="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 shrink-0"><i class="fa-solid fa-xmark"></i></button></div>
+                <ol class="mt-6 space-y-6">${g.steps.map((s, i) => `
+                    <li class="flex gap-4"><span class="step-num !text-3xl w-10 shrink-0">${i + 1}</span><div class="min-w-0 flex-1"><div class="font-semibold text-white">${escapeHtml(s.t)}</div>${s.d ? `<p class="text-xs text-slate-400 leading-relaxed mt-1">${escapeHtml(s.d)}</p>` : ''}${s.code ? `<div class="code-block">${escapeHtml(s.code)}<button type="button" data-c="${escapeHtml(s.code)}" onclick="copyText(this.dataset.c, 'Command copied.')" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></div>` : ''}</div></li>`).join('')}</ol>
+                <div class="mt-7 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs"><span class="text-slate-400">Commands target Ubuntu and Debian. Stuck? Our team can help.</span><button type="button" onclick="closeModal('guide'); openTicketModal()" class="px-4 py-2.5 rounded-xl accent-btn font-bold"><i class="fa-solid fa-ticket mr-1.5"></i>Open a ticket</button></div>`;
+            openModal('guide');
+        }
+
+        /* ===================== Visitor accent + cinematic motion ===================== */
+        const ACCENTS = [['#3fd16a', 'Green'], ['#22d3ee', 'Cyan'], ['#a78bfa', 'Violet'], ['#f472b6', 'Pink'], ['#fbbf24', 'Amber']];
+        function visitorAccent() { try { return localStorage.getItem('nova_accent') || ''; } catch (e) { return ''; } }
+        function setVisitorAccent(c) {
+            try { localStorage.setItem('nova_accent', c); } catch (e) {}
+            document.documentElement.style.setProperty('--nova-accent', c);
+            renderAccentPicker();
+        }
+        function renderAccentPicker() {
+            const box = document.getElementById('accent-picker'); if (!box) return;
+            const cur = (getComputedStyle(document.documentElement).getPropertyValue('--nova-accent') || '').trim().toLowerCase();
+            box.innerHTML = '<span class="text-[10px] font-mono uppercase tracking-wider text-slate-500 mr-1">Theme</span>' + ACCENTS.map(a => `<button type="button" onclick="setVisitorAccent('${a[0]}')" aria-label="${a[1]} theme" title="${a[1]}" style="background:${a[0]}" class="w-5 h-5 rounded-full transition hover:scale-125 ${cur === a[0] ? 'ring-2 ring-white ring-offset-2 ring-offset-black' : ''}"></button>`).join('');
+        }
+        function wrapWords(el) {
+            if (el.dataset.wr || el.children.length) return;
+            const t = el.textContent.trim(); if (!t) return;
+            el.dataset.wr = '1'; el.classList.add('wr'); el.setAttribute('aria-label', t);
+            el.innerHTML = t.split(/\s+/).map((w, i) => `<span aria-hidden="true" style="--i:${i}">${escapeHtml(w)}</span>`).join(' ');
+        }
+        function setupCool() {
+            applyStoreUi(); renderGuides(); renderNotifs(); renderAccentPicker();
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('#view-home h2').forEach(wrapWords);
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains('wr') ? 'in' : 'play'); io.unobserve(e.target); } }), { threshold: 0.25 });
+                document.querySelectorAll('.wr, [data-play]').forEach(el => io.observe(el));
+            } else document.querySelectorAll('.wr').forEach(el => el.classList.add('in'));
+            document.addEventListener('click', e => {
+                if (!document.getElementById('notif-wrap')?.contains(e.target)) toggleNotifMenu(false);
+            });
+            if (reduce) return;
+            const hero = document.getElementById('hero');
+            if (hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                hero.addEventListener('mousemove', e => {
+                    const r = hero.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+                    hero.querySelectorAll('.panel-mock').forEach((p, i) => { const d = i ? 26 : 14; p.style.translate = `${(x * d).toFixed(1)}px ${(y * d).toFixed(1)}px`; });
+                    hero.querySelectorAll('.hero-orb').forEach((o, i) => { o.style.translate = `${(-x * 40 * (i + 1)).toFixed(1)}px ${(-y * 30 * (i + 1)).toFixed(1)}px`; });
+                });
+                hero.addEventListener('mouseleave', () => hero.querySelectorAll('.panel-mock, .hero-orb').forEach(p => { p.style.translate = ''; }));
+            }
+            const copy = document.getElementById('hero-copy');
+            let tick = false;
+            window.addEventListener('scroll', () => {
+                if (tick || !copy) return; tick = true;
+                requestAnimationFrame(() => {
+                    tick = false;
+                    const y = window.scrollY || 0;
+                    if (currentView !== 'home' || y > 900) return;
+                    copy.style.transform = `translateY(${(y * .12).toFixed(1)}px)`;
+                    copy.style.opacity = String(Math.max(.15, 1 - y / 800).toFixed(2));
+                });
+            }, { passive: true });
+        }
+
         function setupMotion() {
             setupHeaderUi();
+            setupCool();
             startTyped();
             updateCompareUi();
             const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -3710,7 +4439,7 @@
                 const pal = document.getElementById('palette');
                 const open = pal && !pal.classList.contains('hidden');
                 if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open ? closePalette() : openPalette(); return; }
-                if (e.key === 'Escape') { closePalette(); closeCompare(); toggleUserMenu(false); return; }
+                if (e.key === 'Escape') { closePalette(); closeCompare(); toggleUserMenu(false); toggleNotifMenu(false); ['server', 'finder', 'guide'].forEach(closeModal); closeTicketModal(); return; }
                 if (!open) return;
                 if (e.key === 'ArrowDown') { e.preventDefault(); palSel = Math.min(palItems.length - 1, palSel + 1); renderPalette(); document.querySelector('#palette-list .sel')?.scrollIntoView({ block: 'nearest' }); }
                 if (e.key === 'ArrowUp') { e.preventDefault(); palSel = Math.max(0, palSel - 1); renderPalette(); document.querySelector('#palette-list .sel')?.scrollIntoView({ block: 'nearest' }); }
